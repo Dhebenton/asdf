@@ -54,6 +54,19 @@
             shopEmpty: 'Selles kategoorias pole tehnikat saadaval.',
             shopError: 'Tehnika laadimine ebaõnnestus.',
             loadedOf: (loaded, total) => `Laaditud ${loaded}/${total}`
+        },
+        ru: {
+            promotion: 'Акция',
+            bestseller: 'Хит продаж',
+            priceOnRequest: 'Цена по запросу',
+            learnMore: 'Подробнее',
+            enquire: 'Запросить предложение',
+            loading: 'Загрузка техники…',
+            empty: 'Сейчас акционная техника недоступна.',
+            error: 'Не удалось загрузить акционную технику.',
+            shopEmpty: 'В этой категории нет доступной техники.',
+            shopError: 'Не удалось загрузить технику.',
+            loadedOf: (loaded, total) => `Показано ${loaded} из ${total}`
         }
     };
 
@@ -86,6 +99,29 @@
         { terms: ['material', 'materjal'], en: 'Material', et: 'Materjal' }
     ];
 
+    const russianAliasDetails = {
+        Weight: ['Вес', ['вес', 'рабочая масса']], Power: ['Мощность', ['мощность двигателя', 'номинальная мощность']],
+        'Max Dig Depth': ['Глубина копания', ['максимальная глубина копания', 'глубина копания']],
+        'Max Dig Height': ['Высота копания', ['максимальная высота копания', 'высота копания']],
+        'Dig Reach': ['Радиус копания', ['максимальный радиус копания', 'радиус копания']],
+        Bucket: ['Ковш', ['объём ковша']], Load: ['Грузоподъёмность', ['грузоподъёмность', 'номинальная нагрузка']],
+        'Lift height': ['Высота подъёма', ['максимальная высота подъёма', 'высота подъёма']],
+        Engine: ['Двигатель', ['объём двигателя', 'рабочий объём']], Capacity: ['Производительность', ['производительность']],
+        Pressure: ['Давление', ['рабочее давление', 'давление']], Airflow: ['Расход воздуха', ['расход воздуха', 'подача воздуха']],
+        Size: ['Размеры', ['габаритные размеры', 'размеры']], Length: ['Длина', ['общая длина', 'длина']],
+        Width: ['Ширина', ['общая ширина', 'ширина']], Speed: ['Скорость', ['максимальная скорость', 'скорость']],
+        Fuel: ['Топливо', ['объём топливного бака', 'топливный бак']], Voltage: ['Напряжение', ['номинальное напряжение', 'напряжение']],
+        Clearance: ['Клиренс', ['дорожный просвет', 'клиренс']], Towing: ['Буксировка', ['буксировочная способность']],
+        Diameter: ['Диаметр', ['максимальный диаметр', 'диаметр резки']], Frequency: ['Частота', ['частота']],
+        Height: ['Высота', ['общая высота', 'высота']], Thickness: ['Толщина', ['толщина']], Material: ['Материал', ['материал']]
+    };
+
+    labelAliases.forEach(alias => {
+        const [label, terms] = russianAliasDetails[alias.en] || [alias.en, []];
+        alias.ru = label;
+        alias.terms.push(...terms);
+    });
+
     const escapeHTML = value => String(value ?? '').replace(/[&<>"']/g, character => ({
         '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;'
     })[character]);
@@ -95,7 +131,9 @@
         .replace(/[^\p{L}\p{N}]+/gu, ' ')
         .trim();
 
-    const currentLanguage = () => document.documentElement.lang === 'et' ? 'et' : 'en';
+    const currentLanguage = () => ['en', 'et', 'ru'].includes(document.documentElement.lang)
+        ? document.documentElement.lang
+        : 'et';
 
     const localized = (value, selected = currentLanguage()) => {
         if (typeof value === 'string') return value;
@@ -104,6 +142,7 @@
         return value.find(item => item.language === selected)?.value
             || value.find(item => item.language === 'en')?.value
             || value.find(item => item.language === 'et')?.value
+            || value.find(item => item.language === 'ru')?.value
             || '';
     };
 
@@ -127,7 +166,8 @@
         .flatMap(group => {
             const table = group.table?.find(item => item.language === selected)
                 || group.table?.find(item => item.language === 'en')
-                || group.table?.find(item => item.language === 'et');
+                || group.table?.find(item => item.language === 'et')
+                || group.table?.find(item => item.language === 'ru');
 
             return table?.value?.rows || [];
         })
@@ -167,7 +207,7 @@
     };
 
     const formatPrice = (value, selected) => typeof value === 'number'
-        ? new Intl.NumberFormat(selected === 'et' ? 'et-EE' : 'en-IE', {
+        ? new Intl.NumberFormat(selected === 'et' ? 'et-EE' : selected === 'ru' ? 'ru-RU' : 'en-IE', {
             style: 'currency', currency: 'EUR', minimumFractionDigits: 2, maximumFractionDigits: 2
         }).formatToParts(value).map(part => part.type === 'decimal' ? '.' : part.value).join('')
         : copy[selected].priceOnRequest;
@@ -176,7 +216,7 @@
         const text = copy[selected];
         const category = localized(product.category?.name, selected)
             || localized(product.category?.title, selected)
-            || (selected === 'et' ? 'Tehnika' : 'Equipment');
+            || (selected === 'et' ? 'Tehnika' : selected === 'ru' ? 'Техника' : 'Equipment');
         const brand = localized(product.brand?.name, selected) || product.brand?.name || '';
         const specs = selectSpecs(product, selected);
         const onSale = product.isOnSale === true;
@@ -281,11 +321,11 @@
         ].filter(Boolean).join(' '));
 
         const categoryAliases = {
-            excavators: ['excavator', 'ekskavaator'],
-            loaders: ['loader', 'laadur'],
-            bandsaw: ['bandsaw', 'band saw', 'sawmill', 'saeraam', 'saekaat'],
-            utvs: ['utv', 'side by side', 'side-by-side', 'utility vehicle'],
-            atvs: ['atv', 'quad']
+            excavators: ['excavator', 'ekskavaator', 'экскаватор'],
+            loaders: ['loader', 'laadur', 'погрузчик'],
+            bandsaw: ['bandsaw', 'band saw', 'sawmill', 'saeraam', 'saekaat', 'ленточная пилорама', 'пилорама'],
+            utvs: ['utv', 'side by side', 'side-by-side', 'utility vehicle', 'утилитарный транспорт'],
+            atvs: ['atv', 'quad', 'квадроцикл']
         };
 
         const filteredProducts = () => shopProducts.filter(product =>

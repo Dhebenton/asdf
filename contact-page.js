@@ -10,6 +10,12 @@
 
     if (!wrapper || !form || !success || !resetButton || !submitButton || !formStatus) return;
 
+    const contactCopy = () => ({
+        en: { send: 'Send Message', sending: 'Sending…', error: 'Unable to send your message. Please try again.' },
+        et: { send: 'Saada sõnum', sending: 'Saadan…', error: 'Sõnumi saatmine ebaõnnestus. Palun proovi uuesti.' },
+        ru: { send: 'Отправить сообщение', sending: 'Отправка…', error: 'Не удалось отправить сообщение. Пожалуйста, попробуйте ещё раз.' }
+    })[document.documentElement.lang] || ({ send: 'Send Message', sending: 'Sending…', error: 'Unable to send your message. Please try again.' });
+
     form.addEventListener('submit', async event => {
         event.preventDefault();
         if (!form.reportValidity()) return;
@@ -24,7 +30,7 @@
         };
 
         submitButton.disabled = true;
-        submitButton.textContent = document.documentElement.lang === 'et' ? 'Saadan…' : 'Sending…';
+        submitButton.textContent = contactCopy().sending;
         formStatus.hidden = true;
 
         try {
@@ -44,12 +50,10 @@
             requestAnimationFrame(() => success.querySelector('h2')?.focus({ preventScroll: true }));
         } catch (error) {
             console.error('ETR contact submission failed:', error);
-            formStatus.textContent = document.documentElement.lang === 'et'
-                ? 'Sõnumi saatmine ebaõnnestus. Palun proovi uuesti.'
-                : 'Unable to send your message. Please try again.';
+            formStatus.textContent = contactCopy().error;
             formStatus.hidden = false;
             submitButton.disabled = false;
-            submitButton.textContent = document.documentElement.lang === 'et' ? 'Saada sõnum' : 'Send Message';
+            submitButton.textContent = contactCopy().send;
         }
     });
 
@@ -62,7 +66,7 @@
         formStatus.hidden = true;
         formStatus.textContent = '';
         submitButton.disabled = false;
-        submitButton.textContent = document.documentElement.lang === 'et' ? 'Saada sõnum' : 'Send Message';
+        submitButton.textContent = contactCopy().send;
         requestAnimationFrame(() => form.querySelector('input')?.focus({ preventScroll: true }));
     });
 })();

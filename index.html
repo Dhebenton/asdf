@@ -4,8 +4,8 @@
           <meta charset="utf-8">
           <meta name="viewport" content="width=device-width, initial-scale=1">
           <link rel="icon" type="image/svg+xml" href="/assets/public/favicon/favicon.svg">
-          <link rel="stylesheet" href="/styles.css?v=20261126-1">
-          <link rel="stylesheet" href="/breakpoint.css?v=20261126-1">
+          <link rel="stylesheet" href="/styles.css?v=20261202-ru1">
+          <link rel="stylesheet" href="/breakpoint.css?v=20261202-ru1">
           <title>ETR Tehnika</title>
           <meta name="description" content="">
           <link href="https://unpkg.com/maplibre-gl@5.12.0/dist/maplibre-gl.css" rel="stylesheet">
@@ -66,6 +66,7 @@
                <div class="language-select tra" id="language-select" aria-hidden="true">
                     <button type="button" data-language="en" lang="en">English</button>
                     <button class="active" type="button" data-language="et" lang="et">Eesti</button>
+                    <button type="button" data-language="ru" lang="ru">Русский</button>
                </div>
           </nav>
           <div class="background-blur"></div>
@@ -118,7 +119,7 @@
                </div>
                <div class="fc no-hmobile before">
                     <p class="head">
-                         <span class="no-tablet" data-i18n="ongoingSupport">Ongoing Support</span>
+                         <span class="no-tablet" data-i18n="ongoingSupport">Expert Guidance</span>
                          <span class="yes-tablet" data-i18n="beyondSale">Support Beyond the Sale</span>
                     </p>
                     <p class="sub">
@@ -131,7 +132,7 @@
                     <p class="sub" data-i18n="financeOptions">Finance and trade-in options, to make <br>purchasing your next machine easier.</p>
                </div>
                <div class="fc no-tablet before">
-                    <p class="head" data-i18n="ongoingSupport">Ongoing Support</p>
+                    <p class="head" data-i18n="ongoingSupport">Expert Guidance</p>
                     <p class="sub" data-i18n="serviceEverywhere">Service and assistance across Estonia, <br>wherever the work takes you.</p>
                </div>
           </div>
@@ -1038,8 +1039,8 @@
      <script src="slider.js?v=20261123-3" defer></script>
      <script src="faq.js?v=20261123-3" defer></script>
      <script src="points.js?v=20261123-3" defer></script>
-     <script src="nav.js?v=20261126-1" defer></script>
-     <script src="promotions.js?v=20261123-3" defer></script>
+     <script src="nav.js?v=20261202-ru3" defer></script>
+     <script src="promotions.js?v=20261202-ru2" defer></script>
 
        <script>
      
@@ -1253,7 +1254,7 @@ map.on('load', () => {
     // Estonia boundary source
     map.addSource('estonia-boundary', {
         type: 'geojson',
-        data: '/assets/estonia.geojson'
+        data: 'https://www.geoboundaries.org/data/snapshots/1c423398df24ddf6e730b116567d2181c9782778d0459c3f3b76ca2f9f12b6bc/gbOpen/EST/ADM0/geoBoundaries-EST-ADM0_simplified.geojson'
     });
 
     // Keep map labels above the highlight

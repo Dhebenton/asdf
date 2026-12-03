@@ -31,52 +31,67 @@
             low: 'Alla 25 000 €', mid: '25 000–75 000 €', high: 'Üle 75 000 €', loading: 'Laadin tehnikat…',
             empty: 'Ükski masin ei vasta valitud filtritele.', error: 'Tehnika laadimine ebaõnnestus.', count: n => `${n} masinat`,
             loaded: (n, total) => `Laaditud ${n}/${total}`, learn: 'Vaata lähemalt', enquire: 'Küsi pakkumist', request: 'Hind päringul'
+        },
+        ru: {
+            home: 'Главная', all: 'Вся техника', categories: 'Категории', brands: 'Бренды', industries: 'Отрасли',
+            category: 'Категория', brand: 'Бренд', price: 'Цена', availability: 'Наличие', sale: 'Акция', bestseller: 'Хит продаж',
+            low: 'До 25 000 €', mid: '25 000–75 000 €', high: 'Более 75 000 €', loading: 'Загрузка техники…',
+            empty: 'Нет техники, соответствующей выбранным фильтрам.', error: 'Не удалось загрузить технику.', count: n => `${n} ед. техники`,
+            loaded: (n, total) => `Показано ${n} из ${total}`, learn: 'Подробнее', enquire: 'Запросить предложение', request: 'Цена по запросу'
         }
     };
     const categoryMap = {
-        excavators: ['Excavators', 'Ekskavaatorid', ['excavator', 'ekskavaator']],
-        loaders: ['Loaders', 'Laadurid', ['loader', 'laadur']],
-        compressors: ['Compressors', 'Kompressorid', ['compressor', 'kompressor']],
-        generators: ['Generators', 'Generaatorid', ['generator', 'generaator']],
-        woodworking: ['Woodworking', 'Puidutöö', ['wood', 'forestry', 'chipper', 'sawmill', 'puit', 'mets', 'hakkur']],
-        utvs: ['UTVs', 'UTV-d', ['utv', 'utility vehicle', 'side by side']],
-        atvs: ['ATVs', 'ATV-d', ['atv', 'quad']],
-        'access-ramps': ['Access Ramps', 'Pealesõidurambid', ['access ramp', 'loading ramp', 'pealesõiduramp']],
-        'protection-mats': ['Protection Mats', 'Kaitsematid', ['protection mat', 'ground protection', 'kaitsematt']],
-        'ground-reinforcement': ['Ground Reinforcement', 'Pinnasetugevdus', ['ground reinforcement', 'ground mat', 'grasshopper', 'pinnasetugevdus']]
+        excavators: ['Excavators', 'Ekskavaatorid', 'Экскаваторы', ['excavator', 'ekskavaator', 'экскаватор']],
+        loaders: ['Loaders', 'Laadurid', 'Погрузчики', ['loader', 'laadur', 'погрузчик']],
+        compressors: ['Compressors', 'Kompressorid', 'Компрессоры', ['compressor', 'kompressor', 'компрессор']],
+        generators: ['Generators', 'Generaatorid', 'Генераторы', ['generator', 'generaator', 'генератор']],
+        woodworking: ['Woodworking', 'Puidutöö', 'Деревообработка', ['wood', 'forestry', 'chipper', 'sawmill', 'puit', 'mets', 'hakkur', 'дерево', 'лес', 'измельчитель', 'пилорама']],
+        utvs: ['UTVs', 'UTV-d', 'UTV', ['utv', 'utility vehicle', 'side by side']],
+        atvs: ['ATVs', 'ATV-d', 'ATV', ['atv', 'quad', 'квадроцикл']],
+        'access-ramps': ['Access Ramps', 'Pealesõidurambid', 'Погрузочные рампы', ['access ramp', 'loading ramp', 'pealesõiduramp', 'погрузочная рампа']],
+        'protection-mats': ['Protection Mats', 'Kaitsematid', 'Защитные маты', ['protection mat', 'ground protection', 'kaitsematt', 'защитный мат']],
+        'ground-reinforcement': ['Ground Reinforcement', 'Pinnasetugevdus', 'Укрепление грунта', ['ground reinforcement', 'ground mat', 'grasshopper', 'pinnasetugevdus', 'укрепление грунта']]
     };
     const aliases = {
-        ...Object.fromEntries(Object.entries(categoryMap).map(([key, value]) => [key, value[2]])),
-        'wood-chippers': categoryMap.woodworking[2], 'mini-excavators': ['mini excavator', 'miniekskavaator'], 'compact-loaders': ['compact loader', 'kompaktlaadur']
+        ...Object.fromEntries(Object.entries(categoryMap).map(([key, value]) => [key, value[3]])),
+        'wood-chippers': categoryMap.woodworking[3], 'mini-excavators': ['mini excavator', 'miniekskavaator', 'мини-экскаватор'], 'compact-loaders': ['compact loader', 'kompaktlaadur', 'компактный погрузчик']
     };
     const industryNames = {
         en: { construction: 'Construction & Earthworks', agriculture: 'Agriculture & Farming', forestry: 'Forestry & Timber', infrastructure: 'Infrastructure & Utilities', landscaping: 'Landscaping & Groundskeeping', transport: 'Transport & Material Handling' },
-        et: { construction: 'Ehitus ja pinnasetööd', agriculture: 'Põllumajandus', forestry: 'Metsandus ja puit', infrastructure: 'Taristu ja kommunaalteenused', landscaping: 'Haljastus ja heakord', transport: 'Transport ja materjalikäitlus' }
+        et: { construction: 'Ehitus ja pinnasetööd', agriculture: 'Põllumajandus', forestry: 'Metsandus ja puit', infrastructure: 'Taristu ja kommunaalteenused', landscaping: 'Haljastus ja heakord', transport: 'Transport ja materjalikäitlus' },
+        ru: { construction: 'Строительство и земляные работы', agriculture: 'Сельское хозяйство', forestry: 'Лесное хозяйство и древесина', infrastructure: 'Инфраструктура и коммунальные работы', landscaping: 'Благоустройство территорий', transport: 'Транспорт и перемещение материалов' }
     };
     const specMap = [
-        ['Weight', 'Kaal', ['operating weight', 'operating mass', 'machine weight']],
-        ['Max Dig Depth', 'Kaevesügavus', ['maximum digging depth', 'max digging depth', 'digging depth']],
-        ['Max Dig Height', 'Kaevekõrgus', ['maximum digging height', 'max digging height', 'digging height']],
-        ['Dig Reach', 'Kaeveulatus', ['maximum digging reach', 'digging reach', 'maximum digging radius']],
-        ['Power', 'Võimsus', ['rated power', 'engine power', 'motor power']], ['Bucket', 'Kopp', ['bucket capacity', 'bucket volume']],
-        ['Load', 'Tõstejõud', ['rated load', 'lifting capacity', 'payload capacity', 'load capacity']],
-        ['Lift Height', 'Tõstekõrgus', ['maximum lifting height', 'lifting height']], ['Speed', 'Kiirus', ['travel speed', 'maximum speed']],
-        ['Engine', 'Mootor', ['engine displacement', 'engine capacity', 'displacement']], ['Clearance', 'Kliirens', ['ground clearance']],
-        ['Fuel', 'Kütus', ['fuel capacity', 'fuel tank capacity']], ['Capacity', 'Jõudlus', ['processing capacity', 'production capacity', 'capacity']],
-        ['Pressure', 'Rõhk', ['working pressure', 'operating pressure', 'maximum pressure']], ['Airflow', 'Õhuvool', ['free air delivery', 'air delivery', 'air flow']],
-        ['Size', 'Mõõtmed', ['overall dimensions', 'dimensions']], ['Length', 'Pikkus', ['overall length', 'length']],
-        ['Width', 'Laius', ['overall width', 'width']], ['Height', 'Kõrgus', ['overall height', 'height']]
+        ['Weight', 'Kaal', 'Вес', ['operating weight', 'operating mass', 'machine weight', 'töökaal', 'вес', 'рабочая масса']],
+        ['Max Dig Depth', 'Kaevesügavus', 'Глубина копания', ['maximum digging depth', 'max digging depth', 'digging depth', 'каевесюгавус', 'максимальная глубина копания', 'глубина копания']],
+        ['Max Dig Height', 'Kaevekõrgus', 'Высота копания', ['maximum digging height', 'max digging height', 'digging height', 'максимальная высота копания', 'высота копания']],
+        ['Dig Reach', 'Kaeveulatus', 'Радиус копания', ['maximum digging reach', 'digging reach', 'maximum digging radius', 'максимальный радиус копания', 'радиус копания']],
+        ['Power', 'Võimsus', 'Мощность', ['rated power', 'engine power', 'motor power', 'nimivõimsus', 'мощность', 'мощность двигателя']],
+        ['Bucket', 'Kopp', 'Ковш', ['bucket capacity', 'bucket volume', 'kopa maht', 'объём ковша']],
+        ['Load', 'Tõstejõud', 'Грузоподъёмность', ['rated load', 'lifting capacity', 'payload capacity', 'load capacity', 'грузоподъёмность']],
+        ['Lift Height', 'Tõstekõrgus', 'Высота подъёма', ['maximum lifting height', 'lifting height', 'максимальная высота подъёма']],
+        ['Speed', 'Kiirus', 'Скорость', ['travel speed', 'maximum speed', 'скорость', 'максимальная скорость']],
+        ['Engine', 'Mootor', 'Двигатель', ['engine displacement', 'engine capacity', 'displacement', 'двигатель', 'объём двигателя']],
+        ['Clearance', 'Kliirens', 'Клиренс', ['ground clearance', 'клиренс', 'дорожный просвет']],
+        ['Fuel', 'Kütus', 'Топливо', ['fuel capacity', 'fuel tank capacity', 'топливный бак']],
+        ['Capacity', 'Jõudlus', 'Производительность', ['processing capacity', 'production capacity', 'capacity', 'производительность']],
+        ['Pressure', 'Rõhk', 'Давление', ['working pressure', 'operating pressure', 'maximum pressure', 'давление']],
+        ['Airflow', 'Õhuvool', 'Расход воздуха', ['free air delivery', 'air delivery', 'air flow', 'расход воздуха']],
+        ['Size', 'Mõõtmed', 'Размеры', ['overall dimensions', 'dimensions', 'размеры']],
+        ['Length', 'Pikkus', 'Длина', ['overall length', 'length', 'длина']],
+        ['Width', 'Laius', 'Ширина', ['overall width', 'width', 'ширина']],
+        ['Height', 'Kõrgus', 'Высота', ['overall height', 'height', 'высота']]
     ];
 
-    const language = () => document.documentElement.lang === 'et' ? 'et' : 'en';
+    const language = () => ['en', 'et', 'ru'].includes(document.documentElement.lang) ? document.documentElement.lang : 'et';
     const escape = value => String(value ?? '').replace(/[&<>"']/g, character => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' })[character]);
     const normalize = value => String(value || '').toLowerCase().replace(/[^\p{L}\p{N}]+/gu, ' ').trim();
     const localized = (value, lang = language()) => typeof value === 'string' ? value : Array.isArray(value)
-        ? value.find(item => item.language === lang)?.value || value.find(item => item.language === 'en')?.value || value.find(item => item.language === 'et')?.value || '' : '';
+        ? value.find(item => item.language === lang)?.value || value.find(item => item.language === 'en')?.value || value.find(item => item.language === 'et')?.value || value.find(item => item.language === 'ru')?.value || '' : '';
     const categoryText = product => normalize([localized(product.category?.name), localized(product.category?.title), product.category?.slug, product.name].filter(Boolean).join(' '));
     const categoryMatches = (product, key) => (aliases[key] || [key]).some(term => categoryText(product).includes(normalize(term)));
     const categoryKey = product => Object.keys(categoryMap).find(key => categoryMatches(product, key)) || 'other';
-    const categoryName = (key, lang = language()) => categoryMap[key]?.[lang === 'et' ? 1 : 0] || key.replaceAll('-', ' ').replace(/\b\w/g, letter => letter.toUpperCase());
+    const categoryName = (key, lang = language()) => categoryMap[key]?.[lang === 'et' ? 1 : lang === 'ru' ? 2 : 0] || key.replaceAll('-', ' ').replace(/\b\w/g, letter => letter.toUpperCase());
     const productPrice = product => product.isOnSale && typeof product.salePrice === 'number' ? product.salePrice : product.price;
     const priceMatches = (product, band) => {
         const price = productPrice(product);
@@ -91,8 +106,8 @@
         return categories && brands && prices;
     });
     const shortSpec = (label, lang) => {
-        const found = specMap.find(([, , values]) => values.some(value => normalize(value) === normalize(label)));
-        return found ? found[lang === 'et' ? 1 : 0] : String(label).replace(/\bmaximum\b/gi, 'Max').replace(/\bdigging\b/gi, 'Dig').replace(/\boperating\b|\boverall\b|\brated\b/gi, '').replace(/\s{2,}/g, ' ').trim();
+        const found = specMap.find(item => item[3].some(value => normalize(value) === normalize(label)));
+        return found ? found[lang === 'et' ? 1 : lang === 'ru' ? 2 : 0] : String(label).replace(/\bmaximum\b/gi, 'Max').replace(/\bdigging\b/gi, 'Dig').replace(/\boperating\b|\boverall\b|\brated\b/gi, '').replace(/\s{2,}/g, ' ').trim();
     };
     const specs = (product, lang) => {
         const output = [], used = new Set();
@@ -109,7 +124,7 @@
     };
     const card = (product, lang) => {
         const text = words[lang], brand = localized(product.brand?.name, lang), category = localized(product.category?.name, lang) || localized(product.category?.title, lang) || text.all;
-        const price = productPrice(product), priceText = typeof price === 'number' ? new Intl.NumberFormat(lang === 'et' ? 'et-EE' : 'en-IE', { style: 'currency', currency: 'EUR', minimumFractionDigits: 2, maximumFractionDigits: 2 }).formatToParts(price).map(part => part.type === 'decimal' ? '.' : part.value).join('') : text.request;
+        const price = productPrice(product), priceText = typeof price === 'number' ? new Intl.NumberFormat(lang === 'et' ? 'et-EE' : lang === 'ru' ? 'ru-RU' : 'en-IE', { style: 'currency', currency: 'EUR', minimumFractionDigits: 2, maximumFractionDigits: 2 }).formatToParts(price).map(part => part.type === 'decimal' ? '.' : part.value).join('') : text.request;
         const specHTML = specs(product, lang).map(([label, value]) => `<div class="stat"><p class="sta" title="${escape(label)}">${escape(label)}:</p><p class="ans">${escape(value)}</p></div>`).join('');
         const link = `/pages/product-page.html?slug=${encodeURIComponent(product.slug)}`;
         return `<a href="${link}" class="product${product.isOnSale ? ' sale' : ''} card"><div class="image-wrap fc"><img src="${escape(product.image || '/assets/placeholder-1.png')}" alt="${escape(product.name)}" loading="lazy" decoding="async"></div><div class="content fc"><div class="tagss fr"><span>${escape(brand)}</span><span>/</span><span>${escape(category)}</span></div><div class="product-heading fr jsb"><h3>${escape(product.name)}</h3><p class="price">${escape(priceText)}</p></div>${specHTML ? `<div class="fr stats-wrap">${specHTML}</div>` : ''}<div class="card-actions fr g16"><span>${text.learn}</span><div class="sep"></div><span role="link" tabindex="0" data-enquire-url="${link}&amp;enquire=1">${text.enquire}</span></div></div></a>`;

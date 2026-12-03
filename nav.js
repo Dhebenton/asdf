@@ -32,7 +32,7 @@
             serviceEverywhere: 'Service and assistance across Estonia, <br>wherever the work takes you.',
             guidanceFinance: 'Expert guidance, finance and trade-in options, to <br>support the right decision from selection to purchase.',
             etrCombines: 'ETR combines machinery sales with expert guidance, financing, <br>servicing and nationwide support across Estonia.',
-            ongoingSupport: 'Ongoing Support',
+            ongoingSupport: 'Expert Guidance',
             beyondSale: 'Support Beyond the Sale',
             practicalAdvice: 'Practical advice from machine selection, <br>through to purchase and delivery.',
             warrantySupport: 'Servicing, warranty and nationwide technical support, <br>to keep your equipment performing throughout ownership.',
@@ -242,7 +242,7 @@
             serviceEverywhere: 'Hooldus ja abi kõikjal Eestis, <br>kuhu töö teid ka ei viiks.',
             guidanceFinance: 'Asjatundlik nõu, finantseerimine ja vahetus, et <br>teha õige otsus valikust ostuni.',
             etrCombines: 'ETR ühendab masinate müügi, asjatundliku nõu, finantseerimise, <br>hoolduse ja üleriigilise toe.',
-            ongoingSupport: 'Pidev tugi',
+            ongoingSupport: 'Asjatundlik nõustamine',
             beyondSale: 'Tugi ka pärast ostu',
             practicalAdvice: 'Praktiline nõu masina valikust <br>kuni ostu ja tarneni.',
             warrantySupport: 'Hooldus, garantii ja üleriigiline tehniline tugi, <br>et teie masin töötaks kogu kasutusaja.',
@@ -311,7 +311,7 @@
             teamProductSalesRole: 'Toote- ja müügijuht',
             phoneLabel: 'Telefon:',
             emailLabel: 'E-post:',
-            waysHeading: 'Rohkem võimalusi tehnika ostmiseks,<br> finantseerimiseks ja haldamiseks',
+            waysHeading: 'Rohkem võimalusi tehnika ostmiseks, <br class="no-tablet">finantseerimiseks ja <br class="yes-tablet"/> haldamiseks',
             tradeInTitle: 'Anna olemasolev masin vahetusse',
             tradeInText: 'Kasuta olemasoleva tehnika väärtust järgmise ostu sissemaksena lihtsa vahetusprotsessi kaudu.',
             financingTitle: 'Tutvu tehnika finantseerimisvõimalustega',
@@ -436,6 +436,217 @@
         }
     };
 
+    translations.ru = {
+        navMachinery: 'Техника',
+        navBrands: 'Бренды',
+        navIndustries: 'Отрасли',
+        navServicing: 'Сервис',
+        navFinance: 'Финансирование',
+        navAbout: 'О нас',
+        navContact: 'Контакты',
+        navMessage: 'Написать нам',
+        heroTitle: 'Надёжная техника для сложных задач <br>с экспертной поддержкой по всей Эстонии.',
+        browseCategories: 'Смотреть категории',
+        speakExpert: 'Связаться со специалистом',
+        nationwideSupport: 'Поддержка по всей стране',
+        rightEquipment: 'Выбор подходящей техники',
+        equipmentAdvice: 'Техника, консультации и поддержка',
+        serviceEverywhere: 'Сервис и помощь по всей Эстонии, <br>где бы ни велись работы.',
+        guidanceFinance: 'Экспертная консультация, финансирование и trade-in, <br>чтобы принять верное решение — от выбора до покупки.',
+        etrCombines: 'ETR объединяет продажу техники, экспертные консультации, финансирование, <br>сервис и поддержку по всей Эстонии.',
+        ongoingSupport: 'Экспертная консультация',
+        beyondSale: 'Поддержка после покупки',
+        practicalAdvice: 'Практические рекомендации от выбора машины <br>до покупки и доставки.',
+        warrantySupport: 'Сервис, гарантия и техническая поддержка по всей стране, <br>чтобы ваша техника работала надёжно.',
+        flexibleFinance: 'Гибкое финансирование',
+        financeOptions: 'Финансирование и trade-in, которые упрощают <br>покупку следующей машины.',
+        categoriesHeading: 'Техника по категориям',
+        browseMoreCategories: 'Другие категории',
+        categoryExcavators: 'Экскаваторы',
+        categoryExcavatorsDescription: 'Земляные и строительные работы',
+        categoryLoaders: 'Погрузчики',
+        categoryLoadersDescription: 'Подъём и перемещение материалов',
+        categoryUtvs: 'UTV',
+        categoryUtvsDescription: 'Транспорт, работа и хозяйственные задачи',
+        categoryAtvs: 'Квадроциклы',
+        categoryAtvsDescription: 'Работа и передвижение по бездорожью',
+        categoryWoodworking: 'Деревообработка',
+        categoryWoodworkingDescription: 'Лесное хозяйство и обработка древесины',
+        categoryGenerators: 'Генераторы',
+        categoryGeneratorsDescription: 'Надёжное электроснабжение в любом месте',
+        brandsHeading: 'Техника по брендам.',
+        brandAflatekLabel: 'Смотреть технику Aflatek',
+        brandHeraclesLabel: 'Смотреть технику Heracles',
+        brandLantzmannLabel: 'Смотреть технику Lantzmann',
+        brandGeoworksLabel: 'Смотреть технику Geoworks',
+        brandShantuiLabel: 'Смотреть технику Shantui',
+        brandLoncinLabel: 'Смотреть технику Loncin',
+        brandCastloadersLabel: 'Смотреть технику Castloaders',
+        promotionsHeading: 'Акции и популярные модели',
+        previousSlide: 'Предыдущий товар',
+        nextSlide: 'Следующий товар',
+        industriesHeading: 'Техника по отраслям',
+        industryConstruction: 'Строительство и земляные работы',
+        industryConstructionProducts: 'Экскаваторы, погрузчики, компрессоры, генераторы',
+        industryAgriculture: 'Сельское хозяйство',
+        industryAgricultureProducts: 'Погрузчики, ATV, UTV, погрузочные рампы',
+        industryForestry: 'Лесное хозяйство и древесина',
+        industryForestryProducts: 'Измельчители древесины, погрузчики, UTV, генераторы',
+        industryInfrastructure: 'Инфраструктура и коммунальные работы',
+        industryInfrastructureProducts: 'Экскаваторы, компрессоры, генераторы, защитные маты',
+        industryLandscaping: 'Благоустройство и уход за территориями',
+        industryLandscapingProducts: 'Мини-экскаваторы, компактные погрузчики, ATV, укрепление грунта',
+        industryTransport: 'Транспорт и перемещение материалов',
+        industryTransportProducts: 'Погрузчики, UTV, погрузочные рампы, защитные маты',
+        shopHeading: 'Техника по категориям',
+        shopExcavators: 'Экскаваторы',
+        shopLoaders: 'Погрузчики',
+        shopBandsaws: 'Ленточные пилорамы',
+        shopUtvs: 'UTV',
+        shopAtvs: 'Квадроциклы',
+        loadMore: 'Показать ещё',
+        shantuiBannerTitle: 'Экскаваторы и погрузчики Shantui — <br>эксклюзивно в ETR.',
+        shantuiBannerButton: 'Смотреть технику Shantui',
+        aboutHeading: 'Люди, опыт и знания, которые лежат <br>в основе работы ETR с каждым клиентом.',
+        aboutExperience: 'Многолетний опыт поставок строительной и землеройной техники по всей Эстонии',
+        aboutBrands: 'Бренды техники, собранные вместе для удобного сравнения и выбора',
+        aboutMachines: 'Машины, поставленные предприятиям и клиентам по всей Эстонии',
+        aboutSpecialists: 'Специалисты, готовые помочь с выбором, финансированием и обслуживанием техники',
+        leadershipHeading: 'С кем вы будете работать',
+        teamAfterSales: 'Послепродажное обслуживание',
+        teamSales: 'Продажи',
+        teamProductSales: 'Продукция и продажи',
+        teamJoosepDescription: 'Йоосеп Хейн руководит послепродажным обслуживанием и помогает клиентам с ремонтом, технической поддержкой и эксплуатацией техники.',
+        teamMarisDescription: 'Марис Ристал отвечает за продукцию и продажи, помогая сравнивать технику, характеристики и условия покупки.',
+        teamAveDescription: 'Аве Пярн помогает клиентам с выбором техники, информацией о продукции и организацией покупки.',
+        teamJoosepRole: 'Генеральный директор и руководитель послепродажного обслуживания | Член правления',
+        teamProductSalesRole: 'Менеджер по продукции и продажам',
+        phoneLabel: 'Телефон:',
+        emailLabel: 'Эл. почта:',
+        waysHeading: 'Больше возможностей для покупки, финансирования <br class="no-tablet">и управления <br class="yes-tablet"/> техникой',
+        tradeInTitle: 'Сдайте имеющуюся технику в trade-in',
+        tradeInText: 'Используйте стоимость имеющейся техники при покупке новой благодаря понятному процессу trade-in.',
+        financingTitle: 'Варианты финансирования техники',
+        financingText: 'Гибкие финансовые решения позволяют распределить стоимость техники с учётом потребностей вашего бизнеса.',
+        pointersHeading: 'Почему клиенты по всей Эстонии <br>выбирают технику ETR',
+        pointerAdviceTitle: 'Консультация перед покупкой',
+        pointerAdviceText: 'Мы поможем подобрать машину и навесное оборудование, чтобы техника соответствовала вашим задачам с первого дня.',
+        pointerFinanceTitle: 'Гибкие варианты финансирования',
+        pointerFinanceText: 'Финансовые решения с кредитными организациями помогают приобрести необходимую технику при разном бюджете и масштабе бизнеса.',
+        pointerServiceTitle: 'Сервис и гарантия',
+        pointerServiceText: 'Наша команда выполняет обслуживание и ремонт с гарантией на работы и гарантией производителя на запасные части.',
+        pointerSupportTitle: 'Поддержка по всей Эстонии',
+        pointerSupportText: 'Техническая поддержка и сервис доступны по всей стране, поэтому помощь всегда рядом.',
+        faqHeading: 'Частые вопросы',
+        faqMachinery: 'Техника',
+        faqService: 'Сервис и гарантия',
+        faqTeam: 'Наша команда',
+        faqChooseQ: 'Как выбрать подходящую машину?',
+        faqChooseA: 'Наша команда поможет сравнить технику с учётом объёма работ, условий эксплуатации и бюджета.',
+        faqViewQ: 'Можно ли посмотреть технику перед покупкой?',
+        faqViewA: 'Свяжитесь с нами, чтобы договориться об осмотре доступной техники в Пеэтри, Эстония. Наличие моделей может отличаться.',
+        faqFinanceQ: 'Предлагаете ли вы финансирование и trade-in?',
+        faqFinanceA: 'Да, мы помогаем подобрать варианты финансирования и принять имеющуюся технику в trade-in.',
+        faqRepairsQ: 'Какие виды обслуживания и ремонта вы выполняете?',
+        faqRepairsA: 'Мы выполняем обслуживание, диагностику и ремонт техники, а также предоставляем технические консультации для сокращения простоев.',
+        faqWarrantyQ: 'Предоставляется ли гарантия на приобретённую технику?',
+        faqWarrantyA: 'Гарантия зависит от машины, производителя и условий покупки. Наша команда разъяснит применимые условия до покупки.',
+        faqPartsQ: 'Можете ли вы помочь с запасными частями?',
+        faqPartsA: 'Мы поможем определить и заказать подходящие запасные части для поддерживаемых брендов с учётом наличия и совместимости.',
+        faqLocationQ: 'Где находится ETR и какие регионы вы обслуживаете?',
+        faqLocationA: 'Главный офис находится по адресу Läike tee 1, Пеэтри, уезд Харью. Мы поставляем и обслуживаем технику по всей Эстонии.',
+        faqContactQ: 'Как связаться со специалистом по технике?',
+        faqContactA: 'Обратитесь к нашей команде через страницу контактов по вопросам выбора, наличия, финансирования и технической поддержки.',
+        faqAdviceQ: 'Поможет ли ваша команда выбрать технику и навесное оборудование?',
+        faqAdviceA: 'Да, наши специалисты помогут разобраться в характеристиках, сравнить модели и подобрать навесное оборудование для ваших задач.',
+        coverageHeading: 'Сервисное покрытие по всей Эстонии',
+        coverageText: 'ETR выполняет обслуживание, ремонт и техническую поддержку, чтобы техника клиентов надёжно работала по всей Эстонии.',
+        coverageButton: 'Подробнее о сервисе',
+        headOffice: 'Главный офис',
+        officeAddress: 'Läike tee 1, Пеэтри, волость Раэ, 75312 уезд Харью, Эстония',
+        ctaHeading: 'Обсудите с нашими специалистами подходящую <br>технику и поддержку для вашего проекта',
+        footerEquipment: 'Техника',
+        footerAllCategories: 'Все категории',
+        footerAllBrands: 'Все бренды',
+        footerResources: 'Ресурсы',
+        footerService: 'Сервис и гарантия',
+        footerFinancing: 'Финансирование',
+        footerTradeIn: 'Trade-in',
+        footerAbout: 'О компании ETR',
+        footerContact: 'Связаться с нами',
+        footerLocation: 'Наш адрес',
+        footerCopyright: '© 2026 ETR Tehnika. Все права защищены.',
+        breadcrumbHome: 'Главная',
+        aboutPageMetaTitle: 'О компании ETR Tehnika | Эксперты по технике в Эстонии',
+        aboutPageMetaDescription: 'Познакомьтесь с ETR Tehnika и специалистами, которые помогают выбирать, финансировать и обслуживать надёжную технику в Эстонии.',
+        aboutPageHero: 'Мы уверены: правильный выбор техники начинается с понимания <br class="mobile-no">работы и людей, которые ежедневно от неё зависят.',
+        aboutPageIntroHeading: 'Помогаем выбрать подходящую технику благодаря практическим рекомендациям<br> и пониманию ваших задач.',
+        aboutPageIntroHeadingMobile: 'Правильный выбор техники начинается с понимания ваших задач.',
+        aboutPageIntroTextOne: 'ETR выполняет обслуживание, ремонт и техническую поддержку, помогая сохранять надёжную работу техники. Мы понимаем важность исправных машин и сопровождаем их на протяжении всего срока эксплуатации.',
+        aboutPageIntroTextOneMobile: 'ETR выполняет обслуживание, ремонт и техническую поддержку, помогая сохранять надёжную работу техники.',
+        aboutPageIntroTextTwo: 'Наша опытная команда предлагает помощь с учётом задач каждого клиента: от диагностики до ремонта и обслуживания. Мы также консультируем по эксплуатации, сервису и запасным частям, помогая сохранять производительность и принимать обоснованные решения.',
+        aboutPageIntroTextTwoMobile: 'Наша команда помогает с диагностикой и ремонтом, а также консультирует по эксплуатации, обслуживанию и запасным частям.',
+        aboutWhyHeading: 'Почему выбирают ETR',
+        aboutWhySupportTitle: 'Надёжная поддержка техники',
+        aboutWhySupportText: 'Получите практическую помощь в обслуживании и ремонте от опытной команды, знакомой с поставляемой нами техникой.',
+        aboutWhyGuidanceTitle: 'Опытная техническая консультация',
+        aboutWhyGuidanceText: 'Получите квалифицированные рекомендации по обслуживанию, эксплуатации и техническим вопросам с учётом вашей техники и задач.',
+        aboutWhyWarrantyTitle: 'Гарантия и уверенность',
+        aboutWhyWarrantyText: 'Гарантия на выполненные работы и гарантия производителя на запасные части обеспечивают уверенность в поддержке вашей техники.',
+        allCategoriesHeading: 'Все категории',
+        allIndustriesHeading: 'Все отрасли',
+        allBrandsHeading: 'Все бренды',
+        categoriesMetaTitle: 'Категории техники | ETR Tehnika',
+        categoriesMetaDescription: 'Категории техники ETR Tehnika: экскаваторы, погрузчики, генераторы, компрессоры, рампы и защита грунта.',
+        industriesMetaTitle: 'Отраслевые решения | ETR Tehnika',
+        industriesMetaDescription: 'Техника для строительства, сельского и лесного хозяйства, инфраструктуры, благоустройства и перемещения материалов.',
+        brandsMetaTitle: 'Бренды техники | ETR Tehnika',
+        brandsMetaDescription: 'Надёжные бренды техники ETR Tehnika, включая Shantui, Heracles, Loncin, Lantzmann, Geoworks и другие.',
+        categoryCompressors: 'Компрессоры',
+        categoryCompressorsDescription: 'Сжатый воздух и работа на объекте',
+        categoryGrasshoppers: 'Системы укрепления грунта',
+        categoryGrasshoppersDescription: 'Стабилизация и укрепление основания',
+        categoryAccessRamps: 'Погрузочные рампы',
+        categoryAccessRampsDescription: 'Безопасный доступ и удобная погрузка',
+        categoryProtectionMats: 'Защитные маты',
+        categoryProtectionMatsDescription: 'Защита грунта и поверхностей',
+        brandShantuiDescription: 'Мощная строительная техника для сложных задач.',
+        brandHeraclesDescription: 'Универсальные погрузчики для ежедневной работы.',
+        brandLoncinDescription: 'Надёжные квадроциклы и утилитарная техника для работы и отдыха.',
+        brandLantzmannDescription: 'Практичная техника для лесного хозяйства и деревообработки.',
+        brandGeoworksDescription: 'Долговечные решения для укрепления грунта и доступа.',
+        brandBertzDescription: 'Компактные экскаваторы для точной и универсальной работы.',
+        brandCastloadersDescription: 'Компактные шарнирно-сочленённые погрузчики для сложных условий.',
+        brandAflatekDescription: 'Надёжное пневматическое оборудование для профессиональных задач.',
+        allEquipmentHeading: 'Вся техника',
+        catalogueMetaTitle: 'Вся техника | ETR Tehnika',
+        catalogueMetaDescription: 'Каталог техники ETR Tehnika с фильтрами по категории, бренду, наличию и цене.',
+        filtersHeading: 'Фильтры',
+        applyFilters: 'Применить фильтры',
+        showFilters: 'Показать фильтры',
+        servicePageHeading: 'Сервис и гарантия',
+        financingPageHeading: 'Варианты финансирования',
+        tradeInPageHeading: 'Варианты trade-in',
+        contactPageHeading: 'Связаться с нами',
+        contactMetaTitle: 'Контакты ETR Tehnika | Продажи и поддержка',
+        contactMetaDescription: 'Свяжитесь с ETR Tehnika по вопросам продажи, финансирования, обслуживания и поддержки техники в Эстонии.',
+        contactStart: 'Начните разговор',
+        contactIntro: 'Свяжитесь с нашей командой по вопросам техники, финансирования или сервиса <br>и получите практическую консультацию.',
+        contactPhone: 'Номер телефона',
+        contactPhoneShort: 'Телефон',
+        contactEmail: 'Эл. почта',
+        contactSocial: 'Социальные сети',
+        contactOffice: 'Офис',
+        contactAddressRegion: 'уезд Харью, Эстония',
+        contactSpecialist: 'Связаться со специалистом',
+        formName: 'Имя',
+        formMessage: 'Сообщение',
+        formSend: 'Отправить сообщение',
+        formSuccessHeading: 'Сообщение отправлено',
+        formSuccessText: 'Спасибо. Наш специалист скоро свяжется с вами.',
+        formSendAnother: 'Отправить ещё одно сообщение'
+    };
+
     const readStoredLanguage = () => {
         try {
             return window.localStorage.getItem('etr-language');
@@ -452,8 +663,15 @@
         }
     };
 
+    const navigationLabels = language => ({
+        en: { language: 'Choose language, English selected', open: 'Open navigation', close: 'Close navigation', main: 'Main navigation' },
+        et: { language: 'Vali keel, valitud eesti keel', open: 'Ava navigeerimine', close: 'Sulge navigeerimine', main: 'Põhinavigeerimine' },
+        ru: { language: 'Выбрать язык, выбран русский', open: 'Открыть меню', close: 'Закрыть меню', main: 'Главная навигация' }
+    })[language] || { language: 'Choose language', open: 'Open navigation', close: 'Close navigation', main: 'Main navigation' };
+
     const setLanguage = language => {
         const selected = translations[language] ? language : 'et';
+        const labels = navigationLabels(selected);
 
         document.documentElement.lang = selected;
         document.querySelectorAll('[data-i18n]').forEach(element => {
@@ -482,19 +700,11 @@
             option.setAttribute('aria-pressed', String(isSelected));
         });
 
-        languageButton?.setAttribute(
-            'aria-label',
-            selected === 'en' ? 'Choose language, English selected' : 'Vali keel, valitud eesti keel'
-        );
+        languageButton?.setAttribute('aria-label', labels.language);
         const mobileMenuOpen = mobileMenu?.classList.contains('active');
-        menuButton?.setAttribute(
-            'aria-label',
-            selected === 'en'
-                ? (mobileMenuOpen ? 'Close navigation' : 'Open navigation')
-                : (mobileMenuOpen ? 'Sulge navigeerimine' : 'Ava navigeerimine')
-        );
-        closeButton?.setAttribute('aria-label', selected === 'en' ? 'Close navigation' : 'Sulge navigeerimine');
-        mobileMenu?.setAttribute('aria-label', selected === 'en' ? 'Main navigation' : 'Põhinavigeerimine');
+        menuButton?.setAttribute('aria-label', mobileMenuOpen ? labels.close : labels.open);
+        closeButton?.setAttribute('aria-label', labels.close);
+        mobileMenu?.setAttribute('aria-label', labels.main);
         storeLanguage(selected);
         document.dispatchEvent(new CustomEvent('etr:languagechange', {
             detail: { language: selected }
@@ -515,7 +725,7 @@
         backgroundBlur?.classList.remove('active');
         document.body.classList.remove('nav-open');
         menuButton?.setAttribute('aria-expanded', 'false');
-        menuButton?.setAttribute('aria-label', document.documentElement.lang === 'et' ? 'Ava navigeerimine' : 'Open navigation');
+        menuButton?.setAttribute('aria-label', navigationLabels(document.documentElement.lang).open);
         mobileMenu.setAttribute('aria-hidden', 'true');
 
         if (restoreFocus) menuButton?.focus({ preventScroll: true });
@@ -529,7 +739,7 @@
         backgroundBlur?.classList.add('active');
         document.body.classList.add('nav-open');
         menuButton?.setAttribute('aria-expanded', 'true');
-        menuButton?.setAttribute('aria-label', document.documentElement.lang === 'et' ? 'Sulge navigeerimine' : 'Close navigation');
+        menuButton?.setAttribute('aria-label', navigationLabels(document.documentElement.lang).close);
         mobileMenu.setAttribute('aria-hidden', 'false');
         closeButton?.focus({ preventScroll: true });
     };

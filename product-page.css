@@ -153,6 +153,10 @@ main {
 ============================================================ */
 
 #spec-table {
+     .spec-heading {
+          width: 100%;
+     }
+
      h3 {
           font-size: 15px;
           font-weight: 450;
@@ -160,9 +164,29 @@ main {
      }
 
      .down {
-               flex: 1;
-               align-items: start;
-          }
+          flex: 1;
+          align-items: start;
+     }
+
+     .spec-content {
+          max-width: 100%;
+     }
+
+     .spec-groups {
+          gap: var(--g52);
+     }
+
+     .spec-group {
+          min-width: 0;
+     }
+
+     .spec-group-heading {
+          padding: 0 0 var(--g16);
+     }
+
+     .table {
+          padding: var(--g4) 0;
+     }
 
      .spec-sheet {
           background-color: #EDEDED;
@@ -183,13 +207,18 @@ main {
 
      .table-row {
           padding: var(--g10) var(--g12);
-          border-radius: 2px;
+          border-radius: 3px;
           display: grid;
           grid-template-columns: 2.5fr 2fr;
+          column-gap: var(--g24);
+          align-items: baseline;
 
           p {
+               min-width: 0;
                font-size: 13px;
                font-weight: 420;
+               line-height: 1.65;
+               overflow-wrap: anywhere;
           }
 
           .spec {
@@ -198,11 +227,24 @@ main {
 
           .unit {
                color: var(--text);
-               line-height: 1.8;
           }
 
           &.bgr {
-               background-color: #F8F8F8;
+               background-color: #f8f8f8;
+          }
+
+          &.single-value {
+               grid-template-columns: 1fr;
+
+               .spec {
+                    color: var(--text);
+               }
+          }
+
+          &.value-only {
+               .unit {
+                    grid-column: 2;
+               }
           }
      }
 
@@ -1020,6 +1062,10 @@ label {
                gap: var(--g60);
 
           }
+
+          .spec-content {
+               width: 100%;
+          }
      }
 }
 
@@ -1136,7 +1182,11 @@ label {
                grid-template-columns: 2.2fr 2fr;
 
                p {
-                    font-size: 10.5px;
+                    font-size: 11px;
+               }
+
+               &.single-value {
+                    grid-template-columns: 1fr;
                }
           }
      }

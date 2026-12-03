@@ -9,9 +9,10 @@
      const PROJECT_ID = 'jqlee81t';
      const DATASET = 'production';
      const API_VERSION = '2026-10-21';
-     const currentLanguage = () => document.documentElement.lang === 'en' ? 'en' : 'et';
+     const currentLanguage = () => ['en', 'et', 'ru'].includes(document.documentElement.lang)
+          ? document.documentElement.lang
+          : 'et';
 
-     const MAX_SPECS = 11;
      const INITIAL_ATTACHMENTS = 4;
      const ATTACHMENTS_PER_PAGE = 2;
 
@@ -85,6 +86,7 @@
                size
           },
           "technicalInfo": technicalInfo[]{
+               title,
                "tables": table[]{
                     language,
                     "rows": value.rows[]{
@@ -133,6 +135,7 @@
                     value.find(item => item.language === language && item.value)?.value ||
                     value.find(item => item.language === 'et' && item.value)?.value ||
                     value.find(item => item.language === 'en' && item.value)?.value ||
+                    value.find(item => item.language === 'ru' && item.value)?.value ||
                     value.find(item => item.value)?.value ||
                     ''
                );
@@ -142,6 +145,51 @@
      }
 
      function productWords() {
+          if (currentLanguage() === 'ru') {
+               return {
+                    equipment: 'Техника',
+                    home: 'Главная',
+                    productDescriptionFallback: 'Описание товара будет добавлено.',
+                    longDescriptionFallback: 'Подробное описание товара будет добавлено.',
+                    specification: 'Характеристика',
+                    toBeConfirmed: 'Уточняется',
+                    priceOnRequest: 'Цена по запросу',
+                    vat: 'НДС включён',
+                    viewSpecificationSheet: 'Открыть технический лист',
+                    features: 'Особенности',
+                    specifications: 'Характеристики',
+                    media: 'Медиа',
+                    attachments: 'Навесное оборудование',
+                    playVideo: 'Воспроизвести видео',
+                    equipmentSpecifications: 'Технические характеристики',
+                    specificationSheet: 'Технический лист',
+                    productSpecifications: 'Характеристики товара',
+                    previousSlide: 'Предыдущий слайд',
+                    nextSlide: 'Следующий слайд',
+                    getInTouch: 'Связаться с нами',
+                    sendEnquiry: 'Отправить запрос',
+                    closeEnquiry: 'Закрыть запрос',
+                    selectedEquipment: 'Выбранная техника',
+                    selectedAttachments: 'Выбранное оборудование',
+                    yourDetails: 'Ваши данные',
+                    firstName: 'Имя',
+                    lastName: 'Фамилия',
+                    emailRequired: 'Эл. почта (обязательно)',
+                    phoneRequired: 'Телефон (обязательно)',
+                    purchasingFor: 'Покупатель',
+                    business: 'Компания',
+                    personal: 'Частное лицо',
+                    intendedPayment: 'Способ оплаты',
+                    fullPayment: 'Полная оплата',
+                    finance: 'Финансирование',
+                    message: 'Сообщение',
+                    typeMessage: 'Введите сообщение',
+                    enquirySent: 'Запрос отправлен',
+                    enquiryThanks: 'Спасибо. Наш специалист скоро свяжется с вами.',
+                    sendMessage: 'Отправить сообщение'
+               };
+          }
+
           return currentLanguage() === 'et'
                ? {
                     equipment: 'Masinad',
@@ -314,7 +362,7 @@
 
      function formatPrice(amount) {
           return typeof amount === 'number' && Number.isFinite(amount)
-               ? `€${new Intl.NumberFormat(currentLanguage() === 'et' ? 'et-EE' : 'en-IE', {
+               ? `€${new Intl.NumberFormat(currentLanguage() === 'et' ? 'et-EE' : currentLanguage() === 'ru' ? 'ru-RU' : 'en-IE', {
                     minimumFractionDigits: 2,
                     maximumFractionDigits: 2
                }).formatToParts(amount).map(part => part.type === 'decimal' ? '.' : part.value).join('')}`
@@ -573,10 +621,10 @@
         SPECIFICATIONS
      ============================================================ */
 
-     function getSpecs(product) {
-          const specs = [];
+     function getSpecGroups(product) {
+          const groups = [];
 
-          for (const group of product.technicalInfo || []) {
+          for (const [groupIndex, group] of (product.technicalInfo || []).entries()) {
                const tables = group.tables || [];
 
                const table =
@@ -587,28 +635,50 @@
 
                if (!table) continue;
 
-               for (const row of table.rows || []) {
-                    const [label, value] = row.cells || [];
+               const rows = [];
 
-                    if (!String(label ?? '').trim() || !String(value ?? '').trim()) {
-                         continue;
-                    }
+               for (const row of table.rows || []) {
+                    const [firstCell, secondCell] = row.cells || [];
+                    const firstValue = String(firstCell ?? '').trim();
+                    const secondValue = String(secondCell ?? '').trim();
+
+                    if (!firstValue && !secondValue) continue;
+
+                    const valueOnly = Boolean(firstValue) !== Boolean(secondValue);
+                    const label = valueOnly ? '' : firstValue;
+                    const value = valueOnly ? (firstValue || secondValue) : secondValue;
 
                     if (
-                         ['n a', 'none', 'null'].includes(normalize(value)) ||
-                         String(value).trim() === '-'
+                         value && (
+                              ['n a', 'none', 'null'].includes(normalize(value)) ||
+                              value === '-'
+                         )
                     ) {
                          continue;
                     }
 
-                    specs.push({
-                         label: String(label).trim(),
-                         value: String(value).trim()
+                    rows.push({
+                         label,
+                         value,
+                         valueOnly
                     });
                }
+
+               if (!rows.length) continue;
+
+               groups.push({
+                    title: localized(group.title) || `${productWords().productSpecifications} ${groupIndex + 1}`,
+                    rows
+               });
           }
 
-          return specs;
+          return groups;
+     }
+
+     function getSpecs(product) {
+          return getSpecGroups(product)
+               .flatMap(group => group.rows)
+               .filter(spec => spec.label && spec.value);
      }
 
      function getHeroStats(product, specs) {
@@ -803,38 +873,45 @@
         SPECIFICATION TABLE
      ============================================================ */
 
-     function renderSpecs(product, allSpecs) {
+     function specRowsMarkup(rows) {
+          return rows.map((spec, index) => `
+               <div class="table-row${index % 2 === 0 ? ' bgr' : ''}${spec.valueOnly ? ' value-only' : spec.value ? '' : ' single-value'}">
+                    ${spec.label ? `<p class="spec">${escapeHTML(spec.label)}</p>` : ''}
+                    ${spec.value ? `<p class="unit">${escapeHTML(spec.value)}</p>` : ''}
+               </div>
+          `).join('');
+     }
+
+     function renderSpecGroups(section, groups) {
+          const target = $('.spec-groups', section);
+
+          if (!target) return;
+
+          target.innerHTML = groups.map(group => `
+               <section class="spec-group">
+                    <div class="spec-group-heading">
+                         <h3>${escapeHTML(group.title)}</h3>
+                    </div>
+                    <div class="fc table">${specRowsMarkup(group.rows)}</div>
+               </section>
+          `).join('');
+     }
+
+     function renderSpecs(product, groups) {
           const words = productWords();
           const section = $('#spec-table');
 
           if (!section) return false;
 
-          const specs = allSpecs.slice(0, MAX_SPECS);
+          section.hidden = groups.length === 0;
 
-          section.hidden = specs.length === 0;
+          if (!groups.length) return false;
 
-          if (!specs.length) return false;
+          renderSpecGroups(section, groups);
 
-          const table = $('.table', section);
-
-          if (table) {
-               table.innerHTML = specs.map((spec, index) => `
-                    <div class="table-row${index % 2 === 0 ? ' bgr' : ''}">
-                         <p class="spec">${escapeHTML(spec.label)}</p>
-                         <p class="unit">${escapeHTML(spec.value)}</p>
-                    </div>
-               `).join('');
-          }
-
-          const heading = $('.wrapper > h2', section);
           const brochure = product.brochure;
 
           section.classList.toggle('ae', !brochure?.url);
-          heading?.classList.toggle('column', !brochure?.url);
-
-          if (heading?.nextElementSibling) {
-               heading.nextElementSibling.classList.add('je');
-          }
 
           const button = $('.spec-sheet', section);
           const downloadColumn = button?.parentElement;
@@ -1279,6 +1356,13 @@ function renderMedia(product) {
                          loadMore: 'Laadi juurde',
                          showing: (shown, total) => `Kuvatud ${shown}/${total} lisavarustust`
                     }
+                    : currentLanguage() === 'ru'
+                    ? {
+                         heading: 'Навесное оборудование',
+                         include: 'Добавить',
+                         loadMore: 'Показать ещё',
+                         showing: (shown, total) => `Показано ${shown} из ${total}`
+                    }
                     : {
                          heading: 'Attachments',
                          include: 'Include',
@@ -1523,6 +1607,7 @@ function renderMedia(product) {
      function refreshProductLanguage(product) {
           const words = productWords();
           const specs = getSpecs(product);
+          const specGroups = getSpecGroups(product);
           const productName = localized(product.name) || product.name || words.equipment;
           const setText = (selector, value) => {
                const element = $(selector);
@@ -1531,9 +1616,9 @@ function renderMedia(product) {
 
           renderHero(product, specs);
           renderLongDescription(product);
-          renderSpecs(product, specs);
+          renderSpecs(product, specGroups);
 
-          setText('#spec-table .wrapper > h2', words.equipmentSpecifications);
+          setText('#spec-table .spec-heading > h2', words.equipmentSpecifications);
           setText('#spec-table .down > h3', words.specificationSheet);
           setText('#spec-table .column > h3', words.productSpecifications);
 
@@ -1645,6 +1730,7 @@ function renderMedia(product) {
                });
 
                const specs = getSpecs(product);
+               const specGroups = getSpecGroups(product);
 
                /*
                   Image loads separately, so text does not
@@ -1656,7 +1742,7 @@ function renderMedia(product) {
                renderHero(product, specs);
                renderLongDescription(product);
 
-               const hasSpecs = renderSpecs(product, specs);
+               const hasSpecs = renderSpecs(product, specGroups);
                const hasMedia = renderMedia(product);
 
                refreshProductLanguage(product);

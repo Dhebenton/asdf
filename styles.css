@@ -11,6 +11,14 @@
     font-display: swap;
 }
 
+@font-face {
+    font-family: 'Geist';
+    src: url('https://raw.githubusercontent.com/vercel/geist-font/main/fonts/Geist/webfonts/Geist%5Bwght%5D.woff2') format('woff2');
+    font-weight: 100 900;
+    font-style: normal;
+    font-display: swap;
+}
+
 /* ============================================================
    VARIABLES
 ============================================================ */
@@ -84,6 +92,21 @@ body::-webkit-scrollbar {
     font-stretch: 101%;
     line-height: 1;
     letter-spacing: 0.015em;
+}
+
+html[lang="ru"] *,
+html[lang="ru"] *::before,
+html[lang="ru"] *::after {
+    font-family: 'Geist', sans-serif;
+    font-stretch: normal;
+    letter-spacing: 0.01em;
+}
+
+html[lang="ru"] h1,
+html[lang="ru"] h2,
+html[lang="ru"] h3,
+html[lang="ru"] .heading {
+    letter-spacing: -0.005em;
 }
 
 body {

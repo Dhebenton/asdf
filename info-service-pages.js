@@ -27,6 +27,16 @@
                 list: ['Masinate hooldus ja korrashoid', 'Tehnika diagnostika ja rikete tuvastamine', 'Mehaanilised remonditööd', 'Tehniline nõustamine ja abi', 'Varuosade nõustamine ja tugi', 'Masinate kasutamise juhendamine', 'Garantiiga seotud päringud', 'Töögarantiiga kaetud remonditööd'],
                 whyHeading: 'Miks valida ETR', whyTitles: ['Usaldusväärne tehnikatugi', 'Kogenud tehniline nõustamine', 'Garantii ja meelerahu'],
                 whyTexts: ['Saate praktilist hooldus- ja remondiabi kogenud meeskonnalt, kes tunneb meie tarnitavaid masinaid ning aitab neid töökorras hoida.', 'Saate asjatundlikku nõu masinate hoolduse, kasutamise ja tehniliste küsimuste kohta vastavalt teie tehnikale ja vajadustele.', 'Remonditööde garantii ja tootja varuosagarantii annavad kindluse, et teie tehnika taga on usaldusväärne tugi.']
+            },
+            ru: {
+                title: 'Сервис и гарантия', metaTitle: 'Сервис и гарантия | ETR Tehnika', metaDescription: 'ETR Tehnika выполняет обслуживание, ремонт и техническую поддержку техники по всей Эстонии.', contact: 'Связаться с нами',
+                introHeading: 'Обслуживание и поддержка техники',
+                intro: ['ETR выполняет обслуживание, ремонт и техническую поддержку, помогая клиентам сохранять надёжную работу техники. Мы понимаем важность исправных машин и обеспечиваем практическую поддержку на протяжении всего срока эксплуатации.', 'ETR выполняет обслуживание, ремонт и техническую поддержку, помогая сохранять надёжную работу техники.', 'Наша опытная команда помогает с учётом задач каждого клиента: от диагностики до ремонта и технического обслуживания. Мы также консультируем по эксплуатации, сервису и запасным частям.', 'Наша команда помогает выявлять технические неисправности, выполнять ремонт и консультирует по эксплуатации и запасным частям.'],
+                listHeading: 'Сервисные услуги и поддержка',
+                list: ['Техническое обслуживание машин', 'Диагностика и поиск неисправностей', 'Механический ремонт', 'Технические консультации и помощь', 'Подбор запасных частей', 'Консультации по эксплуатации', 'Гарантийные обращения', 'Ремонт с гарантией на выполненные работы'],
+                whyHeading: 'Почему выбирают ETR',
+                whyTitles: ['Надёжная поддержка техники', 'Опытная техническая консультация', 'Гарантия и уверенность'],
+                whyTexts: ['Получите практическую помощь от опытной команды, знакомой с поставляемой нами техникой.', 'Получите квалифицированные рекомендации по обслуживанию, эксплуатации и техническим вопросам.', 'Гарантия на выполненные работы и гарантия производителя на запасные части обеспечивают уверенность в поддержке техники.']
             }
         },
         'financing-options.html': {
@@ -47,6 +57,16 @@
                 list: ['Masinaostu finantseerimispäringud', 'Info saadaolevate finantseerimisvõimaluste kohta', 'Abi taotluse alustamisel', 'Abi sobiva tehnika leidmisel', 'Ostuprotsessiga seotud küsimused', 'Suhtlus finantseerimispartneritega', 'Info võimalike järgmiste sammude kohta', 'Partneri tingimuste selgitamine'],
                 whyHeading: 'Miks valida ETR', whyTitles: ['Finantseerimine väliste partnerite kaudu', 'Selge nõustamine kogu protsessi jooksul', 'Teie päringul põhinevad võimalused'],
                 whyTexts: ['Tutvuge võimalike finantseerimislahendustega väliste partnerite kaudu. ETR aitab mõista, kuidas valitud tehnika kohta päringut alustada.', 'Saate praktilist teavet protsessi, vajalike andmete ja finantseerimispartneriga arutatavate järgmiste sammude kohta.', 'Finantseerimisvõimalused sõltuvad tehnikast ja taotleja olukorrast ning kõik taotlused ja tingimused hindab vastav partner.']
+            },
+            ru: {
+                title: 'Варианты финансирования', metaTitle: 'Финансирование техники | ETR Tehnika', metaDescription: 'Узнайте о вариантах финансирования техники с помощью ETR Tehnika и внешних финансовых партнёров.', contact: 'Связаться с нами',
+                introHeading: 'Финансирование техники и консультации',
+                intro: ['ETR помогает клиентам рассмотреть варианты финансирования покупки машин и оборудования через внешних финансовых партнёров. Мы понимаем важность такого решения и помогаем выяснить доступные возможности.', 'ETR помогает рассмотреть варианты финансирования техники через внешних партнёров и объясняет, как начать оформление запроса.', 'Наша команда обсудит интересующую технику и расскажет о следующих шагах. Решение, стоимость и условия погашения определяются соответствующим финансовым партнёром.', 'Наша команда объяснит процесс и поможет изучить доступные варианты. Одобрение и условия зависят от финансового партнёра.'],
+                listHeading: 'Информация и помощь по финансированию',
+                list: ['Запросы на финансирование покупки техники', 'Информация о доступных вариантах', 'Помощь при подаче заявки', 'Помощь в выборе подходящей техники', 'Вопросы о процессе покупки', 'Взаимодействие с финансовыми партнёрами', 'Информация о следующих шагах', 'Разъяснение условий партнёра'],
+                whyHeading: 'Почему выбирают ETR',
+                whyTitles: ['Финансирование через внешних партнёров', 'Понятное сопровождение процесса', 'Варианты с учётом вашего запроса'],
+                whyTexts: ['Рассмотрите возможные варианты через внешних партнёров, а ETR поможет начать запрос по выбранной технике.', 'Получите практическую информацию о процессе, необходимых данных и следующих шагах.', 'Возможности зависят от техники и обстоятельств заявителя; решение и условия определяет финансовый партнёр.']
             }
         },
         'trade-in-options.html': {
@@ -67,6 +87,16 @@
                 list: ['Esmased vahetuspäringud', 'Tehnika andmete ülevaatus', 'Seisukorra ja hooldusajaloo arutamine', 'Juhised fotode ja vajaliku info kohta', 'Tehnika esialgne väärtuse hindamine', 'Asendusmasina valimine', 'Vahetusväärtuse kasutamine ostul', 'Selged järgmised sammud päringust kokkuleppeni'],
                 whyHeading: 'Miks valida ETR', whyTitles: ['Lihtne tehnika ülevaatus', 'Väärtus järgmise masina ostuks', 'Praktiline tugi kogu protsessi jooksul'],
                 whyTexts: ['Jagage olemasoleva masina andmeid meeskonnaga, kes tunneb tehnikat ja selgitab selle vahetusväärtust mõjutavaid tegureid.', 'Kasutage praeguse tehnika kokkulepitud väärtust sobiva asendusmasina ostuks meie valikust.', 'Saate selged juhised vajaliku info, hindamisprotsessi ja vahetuse lõpuleviimise järgmiste sammude kohta.']
+            },
+            ru: {
+                title: 'Варианты trade-in', metaTitle: 'Trade-in техники | ETR Tehnika', metaDescription: 'Сдайте имеющуюся технику в trade-in и используйте её стоимость при следующей покупке с помощью ETR Tehnika.', contact: 'Связаться с нами',
+                introHeading: 'Помощь с trade-in техники',
+                intro: ['ETR помогает клиентам сдавать имеющуюся технику в trade-in и использовать её стоимость при покупке новой. Мы предлагаем понятный первый шаг для обсуждения вашей машины и следующей покупки.', 'ETR помогает сдать имеющуюся технику в trade-in и использовать её стоимость при следующей покупке.', 'Наша команда рассмотрит данные машины, обсудит её состояние и объяснит дальнейшие шаги. Стоимость зависит от типа, возраста, состояния, истории обслуживания и спроса.', 'Наша команда обсудит вашу машину и объяснит процесс trade-in. Итоговая стоимость зависит от состояния, истории и рыночного спроса.'],
+                listHeading: 'Информация и помощь по trade-in',
+                list: ['Первичный запрос на trade-in', 'Проверка данных техники', 'Обсуждение состояния и истории обслуживания', 'Рекомендации по фотографиям и информации', 'Предварительная оценка', 'Выбор новой техники', 'Учёт стоимости trade-in при покупке', 'Понятные шаги от запроса до соглашения'],
+                whyHeading: 'Почему выбирают ETR',
+                whyTitles: ['Понятная оценка техники', 'Стоимость в счёт следующей машины', 'Практическое сопровождение'],
+                whyTexts: ['Передайте данные машины команде, которая разбирается в технике и объяснит факторы оценки.', 'Используйте согласованную стоимость имеющейся техники при покупке подходящей замены из нашего ассортимента.', 'Получите понятные рекомендации по необходимым данным, оценке и дальнейшим шагам.']
             }
         }
     };
@@ -88,7 +118,7 @@
 
     const valueAt = (source, path) => path.split('.').reduce((value, part) => value?.[Number.isNaN(Number(part)) ? part : Number(part)], source);
     const apply = () => {
-        const language = document.documentElement.lang === 'et' ? 'et' : 'en';
+        const language = ['en', 'et', 'ru'].includes(document.documentElement.lang) ? document.documentElement.lang : 'et';
         const text = config[language];
         document.querySelectorAll('[data-info-key]').forEach(element => {
             const value = valueAt(text, element.dataset.infoKey);

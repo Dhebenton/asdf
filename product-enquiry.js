@@ -39,11 +39,15 @@
           let scrollPosition = 0;
           let previousStyles = null;
 
+          const enquiryCopy = () => ({
+               en: { close: 'Close enquiry', send: 'Send Message', sending: 'Sending…', error: 'Unable to send your enquiry. Please try again.' },
+               et: { close: 'Sulge päring', send: 'Saada sõnum', sending: 'Saadan…', error: 'Päringu saatmine ebaõnnestus. Palun proovi uuesti.' },
+               ru: { close: 'Закрыть запрос', send: 'Отправить сообщение', sending: 'Отправка…', error: 'Не удалось отправить запрос. Пожалуйста, попробуйте ещё раз.' }
+          })[document.documentElement.lang] || ({ close: 'Close enquiry', send: 'Send Message', sending: 'Sending…', error: 'Unable to send your enquiry. Please try again.' });
+
           const enquiryActionText = action => {
-               const estonian = document.documentElement.lang === 'et';
-               return action === 'close'
-                    ? (estonian ? 'Sulge päring' : 'Close enquiry')
-                    : (estonian ? 'Saada sõnum' : 'Send Message');
+               const words = enquiryCopy();
+               return action === 'close' ? words.close : words.send;
           };
 
           function selectRadio(option) {
@@ -509,7 +513,7 @@
                };
 
                submitButton.disabled = true;
-               submitButton.textContent = document.documentElement.lang === 'et' ? 'Saadan…' : 'Sending…';
+               submitButton.textContent = enquiryCopy().sending;
                formStatus.hidden = true;
 
                try {
@@ -531,12 +535,10 @@
                     showSuccess();
                } catch (error) {
                     console.error('ETR enquiry submission failed:', error);
-                    formStatus.textContent = document.documentElement.lang === 'et'
-                         ? 'Päringu saatmine ebaõnnestus. Palun proovi uuesti.'
-                         : 'Unable to send your enquiry. Please try again.';
+                    formStatus.textContent = enquiryCopy().error;
                     formStatus.hidden = false;
                     submitButton.disabled = false;
-                    submitButton.textContent = document.documentElement.lang === 'et' ? 'Saada sõnum' : 'Send Message';
+                    submitButton.textContent = enquiryCopy().send;
                }
           });
 
