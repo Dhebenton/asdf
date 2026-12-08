@@ -88,20 +88,30 @@
     const normalize = value => String(value || '').toLowerCase().replace(/[^\p{L}\p{N}]+/gu, ' ').trim();
     const localized = (value, lang = language()) => typeof value === 'string' ? value : Array.isArray(value)
         ? value.find(item => item.language === lang)?.value || value.find(item => item.language === 'en')?.value || value.find(item => item.language === 'et')?.value || value.find(item => item.language === 'ru')?.value || '' : '';
-    const categoryText = product => normalize([localized(product.category?.name), localized(product.category?.title), product.category?.slug, product.name].filter(Boolean).join(' '));
-    const categoryMatches = (product, key) => (aliases[key] || [key]).some(term => categoryText(product).includes(normalize(term)));
-    const categoryKey = product => Object.keys(categoryMap).find(key => categoryMatches(product, key)) || 'other';
-    const categoryName = (key, lang = language()) => categoryMap[key]?.[lang === 'et' ? 1 : lang === 'ru' ? 2 : 0] || key.replaceAll('-', ' ').replace(/\b\w/g, letter => letter.toUpperCase());
+    const categoryIds = {excavators:'cat-ekskavaatorid',loaders:'cat-laadurid',compressors:'cat-kompressorid',generators:'cat-generaatorid',woodworking:'cat-puidutoo',utvs:'cat-utv',atvs:'cat-atv','access-ramps':'cat-pealesoiduteed','protection-mats':'cat-pinnasekaitsematid','ground-reinforcement':'cat-murukarjed','wood-chippers':'cat-wood-chippers'};
+    const categoryId = key => categoryIds[key] || key;
+    const categoryMatches = (product, key) => ['mini-excavators','compact-loaders'].includes(key) ? product.productSubtype === key : [product.category?._id, product.category?.parent?._id].includes(categoryId(key));
+    const categoryName = (key, lang = language()) => {
+        const subtypeNames = {'mini-excavators': {en:'Mini excavators',et:'Miniekskavaatorid',ru:'????-???????????'}, 'compact-loaders': {en:'Compact loaders',et:'Kompaktlaadurid',ru:'?????????? ??????????'}};
+        if (subtypeNames[key]) return subtypeNames[key][lang];
+        const id = categoryId(key);
+        const category = state.products.flatMap(p => [p.category, p.category?.parent]).find(c => c?._id === id);
+        return localized(category?.name, lang) || categoryMap[key]?.[lang === 'et' ? 1 : lang === 'ru' ? 2 : 0] || key.replace(/^cat-/, '').replaceAll('-', ' ');
+    };
+    const brandId = value => {
+        const brand = state.products.map(p => p.brand).find(b => b?._id === value || normalize(localized(b?.name)) === normalize(value));
+        return brand?._id || value;
+    };
+    const brandName = (value, lang = language()) => localized(state.products.find(p => p.brand?._id === brandId(value))?.brand?.name, lang) || value;
     const productPrice = product => product.isOnSale && typeof product.salePrice === 'number' ? product.salePrice : product.price;
     const priceMatches = (product, band) => {
         const price = productPrice(product);
-        return typeof price === 'number' && (band === 'low' ? price < 25000 : band === 'mid' ? price >= 25000 && price <= 75000 : price > 75000);
+        return typeof price === 'number' && (band === 'low' ? price < 25000 : band === 'mid' ? price >= 25000 && price <= 75000 : band === 'high' && price > 75000);
     };
 
     const filtered = () => state.products.filter(product => {
         const categories = !state.categories.size || [...state.categories].some(key => categoryMatches(product, key));
-        const productBrand = localized(product.brand?.name);
-        const brands = !state.brands.size || [...state.brands].some(value => normalize(value) === normalize(productBrand));
+        const brands = !state.brands.size || [...state.brands].some(value => brandId(value) === product.brand?._id);
         const prices = !state.prices.size || [...state.prices].some(value => priceMatches(product, value));
         return categories && brands && prices;
     });
@@ -134,19 +144,19 @@
     const group = (label, type, content, open) => `<div class="filters-wrap fc${open ? '' : ' close'}"><button type="button" class="asd fr jsb" aria-expanded="${open}"><span class="filt-cat">${escape(label)}</span><svg viewBox="0 0 9 9" class="svg" fill="currentColor"><use href="#plus"></use></svg></button><div class="wrap fc as g12"><div class="spacer"></div>${content}</div></div>`;
     const renderFilters = () => {
         const lang = language(), text = words[lang];
-        const source = initialBrand
-            ? state.products.filter(product => normalize(localized(product.brand?.name)) === normalize(initialBrand))
-            : initialCategories.length
-                ? state.products.filter(product => initialCategories.some(key => categoryMatches(product, key)))
-                : state.products;
-        const categoryOptions = [...new Set(source.map(categoryKey))].filter(key => key !== 'other').sort((a, b) => categoryName(a, lang).localeCompare(categoryName(b, lang))).map(key => option('categories', key, categoryName(key, lang), state.categories.has(key))).join('');
-        const brands = [...new Set(source.map(product => localized(product.brand?.name, lang)).filter(Boolean))].sort().map(brand => option('brands', brand, brand, [...state.brands].some(value => normalize(value) === normalize(brand)))).join('');
+        const source = state.products;
+        const categories = new Map();
+        source.forEach(p => [p.category?.parent, p.category].forEach(c => { if (c?._id) categories.set(c._id, c); }));
+        const categoryOptions = [...categories.values()].sort((a,b) => localized(a.name,lang).localeCompare(localized(b.name,lang))).map(c => option('categories', c._id, localized(c.name,lang), [...state.categories].some(key => categoryId(key) === c._id))).join('') + ['mini-excavators','compact-loaders'].filter(key => source.some(p => p.productSubtype === key)).map(key => option('categories', key, categoryName(key, lang), state.categories.has(key))).join('');
+        const brandOptions = new Map(source.filter(p => p.brand?._id).map(p => [p.brand._id, localized(p.brand.name,lang)]));
+        const brands = [...brandOptions].sort((a,b) => a[1].localeCompare(b[1])).map(([id,name]) => option('brands', id, name, [...state.brands].some(value => brandId(value) === id))).join('');
         const priceOptions = ['low', 'mid', 'high'].filter(band => source.some(product => priceMatches(product, band))).map(band => option('prices', band, text[band], state.prices.has(band))).join('');
-        drawer.querySelector('.main-wrap').innerHTML = group(text.category, 'categories', categoryOptions, true) + group(text.brand, 'brands', brands, true) + group(text.price, 'prices', priceOptions, false);
+        const expanded = [...drawer.querySelectorAll('.filters-wrap')].map(el => !el.classList.contains('close'));
+        drawer.querySelector('.main-wrap').innerHTML = group(text.category, 'categories', categoryOptions, expanded[0] ?? true) + group(text.brand, 'brands', brands, expanded[1] ?? true) + group(text.price, 'prices', priceOptions, expanded[2] ?? false);
         drawer.querySelectorAll('.filters-wrap:not(.close) .wrap').forEach(wrap => wrap.style.maxHeight = `${wrap.scrollHeight}px`);
     };
     const selectedSet = type => state[type];
-    const activeLabel = (type, value, lang) => type === 'categories' ? categoryName(value, lang) : type === 'prices' ? words[lang][value] : type === 'availability' ? words[lang][value] : value;
+    const activeLabel = (type, value, lang) => type === 'categories' ? categoryName(value, lang) : type === 'prices' ? words[lang][value] : type === 'availability' ? words[lang][value] : brandName(value, lang);
     const render = () => {
         const lang = language(), text = words[lang], results = filtered(), shown = results.slice(0, state.visible);
         grid.innerHTML = state.loading ? `<p class="catalogue-empty">${text.loading}</p>` : state.failed ? `<p class="catalogue-empty">${text.error}</p>` : shown.length ? shown.map(product => card(product, lang)).join('') : `<p class="catalogue-empty">${text.empty}</p>`;
@@ -157,7 +167,9 @@
         const chips = [['categories', state.categories], ['brands', state.brands], ['prices', state.prices]].flatMap(([type, set]) => [...set].map(value => [type, value]));
         document.querySelector('.act-filter-wrap').innerHTML = chips.map(([type, value]) => `<button type="button" class="filter-display fr g10" data-remove="${type}" data-value="${escape(value)}"><svg viewBox="0 0 9 9" fill="currentColor"><use href="#plus"></use></svg>${escape(activeLabel(type, value, lang))}</button>`).join('');
     };
-    const context = lang => initialBrand ? [words[lang].brands, '/pages/all-brands.html', initialBrand] : industry && industryNames[lang]?.[industry] ? [words[lang].industries, '/pages/all-industries.html', industryNames[lang][industry]] : initialCategories.length === 1 ? [words[lang].categories, '/pages/categories.html', categoryName(initialCategories[0], lang)] : [null, null, words[lang].all];
+    const industryPresets = {construction:['excavators','loaders','compressors','generators'],agriculture:['loaders','atvs','utvs','access-ramps'],forestry:['wood-chippers','loaders','utvs','generators'],infrastructure:['excavators','compressors','generators','protection-mats'],landscaping:['mini-excavators','compact-loaders','atvs','ground-reinforcement'],transport:['loaders','utvs','access-ramps','protection-mats']};
+    const presetActive = () => { const preset = industryPresets[industry]; return preset && preset.every(key => [...state.categories].some(value => categoryId(value) === categoryId(key))); };
+    const context = lang => presetActive() && industryNames[lang]?.[industry] ? [words[lang].industries, '/pages/all-industries.html', industryNames[lang][industry]] : state.brands.size === 1 && !state.categories.size && !state.prices.size ? [words[lang].brands, '/pages/all-brands.html', brandName([...state.brands][0], lang)] : state.categories.size === 1 && !state.brands.size && !state.prices.size ? [words[lang].categories, '/pages/categories.html', categoryName([...state.categories][0], lang)] : [null, null, words[lang].all];
     const renderContext = () => {
         const lang = language(), [parent, href, label] = context(lang), target = document.querySelector('.breadcrumbs .content');
         target.innerHTML = `<a href="/">${words[lang].home}</a><svg viewBox="0 0 5 8" fill="currentColor"><use href="#chevron-right"></use></svg>${parent ? `<a href="${href}">${parent}</a><svg viewBox="0 0 5 8" fill="currentColor"><use href="#chevron-right"></use></svg>` : ''}<a class="active">${escape(label)}</a>`;
@@ -166,6 +178,7 @@
     const syncURL = () => {
         const url = new URL(window.location.href);
         ['category', 'categories', 'brand', 'brands', 'price', 'availability'].forEach(key => url.searchParams.delete(key));
+        if (presetActive()) url.searchParams.set('industry', industry); else url.searchParams.delete('industry');
         const categories = [...state.categories];
         const brands = [...state.brands];
         if (categories.length === 1) url.searchParams.set('category', categories[0]);
@@ -175,9 +188,9 @@
         if (state.prices.size) url.searchParams.set('price', [...state.prices].join(','));
         window.history.replaceState({}, '', url);
     };
-    const update = () => { state.visible = BATCH; renderFilters(); render(); };
+    const update = () => { state.visible = BATCH; renderContext(); renderFilters(); render(); };
     const toggle = (type, value) => {
-        const set = selectedSet(type), found = [...set].find(item => normalize(item) === normalize(value));
+        const set = selectedSet(type), found = [...set].find(item => type === 'categories' ? categoryId(item) === categoryId(value) : type === 'brands' ? brandId(item) === brandId(value) : item === value);
         found !== undefined ? set.delete(found) : set.add(value);
         syncURL();
         update();
@@ -197,11 +210,11 @@
     document.addEventListener('etr:languagechange', () => { renderContext(); renderFilters(); render(); });
 
     renderContext(); renderFilters(); render();
-    const fields = `{_id,name,price,salePrice,isOnSale,isBestseller,"slug":slug.current,"image":images[0].asset->url,"brand":brand->{name},"category":category->{name,title,"slug":slug.current},mainFeature,technicalInfo[]{table[]{language,value{rows[]{cells}}}}}`;
+    const fields = `{_id,name,price,salePrice,isOnSale,isBestseller,"slug":slug.current,"image":images[0].asset->url,productSubtype,"brand":brand->{_id,name},"category":category->{_id,name,title,"parent":parent->{_id,name}},mainFeature,technicalInfo[]{table[]{language,value{rows[]{cells}}}}}`;
     const query = `*[_type=="product"&&!(_id in path("drafts.**"))&&defined(slug.current)]|order(category->order asc,name asc)${fields}`;
     fetch(`https://jqlee81t.api.sanity.io/v2026-10-21/data/query/staging?query=${encodeURIComponent(query)}`)
         .then(response => { if (!response.ok) throw new Error(`Sanity HTTP ${response.status}`); return response.json(); })
         .then(data => { if (!Array.isArray(data.result)) throw new Error('Invalid Sanity response'); state.products = data.result.filter(product => product.slug && product.name); })
         .catch(error => { state.failed = true; console.error('ETR catalogue failed:', error); })
-        .finally(() => { state.loading = false; renderFilters(); render(); });
+        .finally(() => { state.loading = false; renderContext(); renderFilters(); render(); });
 })();

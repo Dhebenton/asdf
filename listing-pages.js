@@ -109,6 +109,31 @@
         if (description) description.dataset.i18n = descriptionKey;
     });
 
+    if (page === 'categories.html') {
+        const section = document.querySelector('#categories-section');
+        const template = section?.querySelectorAll('.card')[4];
+        const query = '*[_type=="product" && defined(category._ref) && defined(slug.current)]{"category":category->{_id,name,"parent":parent->{_id,name}}}';
+        fetch(`https://jqlee81t.api.sanity.io/v2026-10-21/data/query/staging?query=${encodeURIComponent(query)}`)
+            .then(response => { if (!response.ok) throw new Error('Category request failed'); return response.json(); })
+            .then(data => {
+                const known = new Set(['cat-ekskavaatorid','cat-laadurid','cat-utv','cat-atv','cat-puidutoo','cat-generaatorid','cat-kompressorid','cat-murukarjed','cat-pealesoiduteed','cat-pinnasekaitsematid']);
+                const all = new Map((data.result || []).flatMap(p => [p.category, p.category?.parent]).filter(c => c?._id).map(c => [c._id,c]));
+                const categories = new Map([...all].filter(([id]) => !known.has(id)));
+                const ids = ['cat-ekskavaatorid','cat-laadurid','cat-utv','cat-atv','cat-puidutoo','cat-generaatorid','cat-kompressorid','cat-murukarjed','cat-pealesoiduteed','cat-pinnasekaitsematid'];
+                const added = ids.flatMap((id,index) => { const label = section.querySelectorAll('.card')[index]?.querySelector('span'), category = all.get(id); if (!label || !category) return []; label.removeAttribute('data-i18n'); return [[label,category]]; });
+                for (const category of categories.values()) {
+                    const card = template.cloneNode(true);
+                    card.href = `/pages/all-products.html?category=${encodeURIComponent(category._id)}`;
+                    const label = card.querySelector('span'), description = card.querySelector('h3');
+                    label.removeAttribute('data-i18n'); description.removeAttribute('data-i18n');
+                    description.remove();
+                    section.append(card); added.push([label,category]);
+                }
+                const translate = () => added.forEach(([label,category]) => { const lang = document.documentElement.lang; label.textContent = category.name?.find(n => n.language === lang)?.value || category.name?.find(n => n.language === 'en')?.value || category._id; });
+                translate(); document.addEventListener('etr:languagechange', translate);
+            }).catch(error => console.error('Category navigation failed:', error));
+    }
+
     const ways = document.querySelector('#way-to-buy');
     if (ways) {
         const waysHeading = ways.querySelector('h2');

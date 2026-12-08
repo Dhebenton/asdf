@@ -74,6 +74,7 @@
                _id,
                name,
                title,
+               "parent": parent->{_id,name},
                "slug": slug.current
           },
           "images": images[]{
@@ -306,22 +307,7 @@
      }
 
      function getCategoryFilter(category) {
-          const mappedFilter = CATEGORY_FILTERS[category?._id];
-
-          if (mappedFilter) return mappedFilter;
-
-          const categoryText = normalize([
-               localized(category?.name),
-               localized(category?.title),
-               category?.slug
-          ].filter(Boolean).join(' '));
-          const paddedCategoryText = ` ${categoryText} `;
-
-          const aliasedFilter = Object.entries(CATEGORY_FILTER_ALIASES).find(([, aliases]) =>
-               aliases.some(alias => paddedCategoryText.includes(` ${normalize(alias)} `))
-          )?.[0];
-
-          return aliasedFilter || String(category?.slug || '').trim();
+          return CATEGORY_FILTERS[category?._id] || category?._id || '';
      }
 
      async function fetchSanity(query, variables = {}) {
@@ -835,6 +821,7 @@
                     ${separator}
                     <a href="/pages/all-products.html">${words.equipment}</a>
                     ${separator}
+                    ${product.category?.parent ? `<a href="/pages/all-products.html?category=${encodeURIComponent(getCategoryFilter(product.category.parent))}">${escapeHTML(localized(product.category.parent.name))}</a>${separator}` : ''}
                     <a href="${escapeHTML(categoryURL)}">${escapeHTML(category)}</a>
                     ${separator}
                     <span class="active">${escapeHTML(name)}</span>
