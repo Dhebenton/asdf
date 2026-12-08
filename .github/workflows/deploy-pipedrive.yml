@@ -1,0 +1,102 @@
+name: Deploy Pipedrive backend
+on:
+  workflow_dispatch:
+    inputs:
+      target:
+        description: Deployment target
+        required: true
+        type: choice
+        options:
+          - staging
+          - production
+      staging_digest:
+        description: Server-approved staging SHA-256 (production only)
+        type: string
+permissions: {}
+concurrency:
+  group: pipedrive-backend-deploy
+  cancel-in-progress: false
+
+jobs:
+  package:
+    if: github.ref == format('refs/heads/{0}', github.event.repository.default_branch) && inputs.target == 'staging'
+    permissions:
+      contents: read
+    runs-on: ubuntu-24.04
+    timeout-minutes: 10
+    outputs:
+      digest: ${{ steps.package.outputs.digest }}
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683 # v4.2.2
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020 # v4.4.0
+        with:
+          node-version: '22'
+      - name: Test backend, browser client and rollback
+        run: |
+          node --test backend/*.test.mjs
+          bash -n deploy/etr-enquiries-deploy.sh
+          bash deploy/etr-enquiries-deploy.test.sh
+          bash deploy/staging-probe.test.sh
+      - name: Package backend
+        id: package
+        run: |
+          tar --format=ustar --sort=name --mtime='UTC 1970-01-01' --owner=0 --group=0 --numeric-owner -cf backend.tar backend/app.mjs backend/server.mjs
+          sha256sum backend.tar
+          printf 'digest=%s\n' "$(sha256sum backend.tar | cut -d' ' -f1)" >> "$GITHUB_OUTPUT"
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02 # v4.6.2
+        with:
+          name: pipedrive-backend
+          path: backend.tar
+          if-no-files-found: error
+          retention-days: 7
+
+  deploy:
+    needs: package
+    if: >-
+      always() && !cancelled() &&
+      github.ref == format('refs/heads/{0}', github.event.repository.default_branch) &&
+      ((inputs.target == 'staging' && needs.package.result == 'success') || inputs.target == 'production')
+    runs-on: ubuntu-24.04
+    timeout-minutes: 10
+    environment: pipedrive-${{ inputs.target }}
+    steps:
+      - uses: actions/download-artifact@d3f86a106a0bac45b974a628896c90dbdf5c8093 # v4.3.0
+        if: inputs.target == 'staging'
+        with:
+          name: pipedrive-backend
+      - name: Deploy through restricted SSH key
+        env:
+          TARGET: ${{ inputs.target }}
+          PACKAGE_DIGEST: ${{ needs.package.outputs.digest }}
+          STAGING_DIGEST: ${{ inputs.staging_digest }}
+          DEPLOY_KEY: ${{ secrets.DEPLOY_SSH_KEY }}
+          KNOWN_HOSTS: ${{ secrets.DEPLOY_KNOWN_HOSTS }}
+          DEPLOY_USER: ${{ secrets.DEPLOY_SSH_USER }}
+        run: |
+          set -euo pipefail
+          umask 077
+          case "$TARGET" in
+            staging)
+              [[ "$DEPLOY_USER" == etr-deploy-stage && "$PACKAGE_DIGEST" =~ ^[0-9a-f]{64}$ ]]
+              printf '%s  backend.tar\n' "$PACKAGE_DIGEST" | sha256sum --check
+              payload=backend.tar
+              ;;
+            production)
+              [[ "$DEPLOY_USER" == etr-deploy-prod && "$STAGING_DIGEST" =~ ^[0-9a-f]{64}$ ]]
+              printf '%s\n' "$STAGING_DIGEST" > promotion
+              payload=promotion
+              ;;
+            *) exit 2 ;;
+          esac
+          test -n "$DEPLOY_KEY" && test -n "$KNOWN_HOSTS"
+          ssh_dir=$(mktemp -d)
+          trap 'rm -rf -- "$ssh_dir"' EXIT
+          printf '%s\n' "$DEPLOY_KEY" > "$ssh_dir/deploy_key"
+          printf '%s\n' "$KNOWN_HOSTS" > "$ssh_dir/known_hosts"
+          unset DEPLOY_KEY
+          ssh -T -F /dev/null -i "$ssh_dir/deploy_key" -o IdentitiesOnly=yes \
+            -o StrictHostKeyChecking=yes -o UserKnownHostsFile="$ssh_dir/known_hosts" \
+            -o GlobalKnownHostsFile=/dev/null -o BatchMode=yes -o ConnectTimeout=15 \
+            -o ServerAliveInterval=15 -o ServerAliveCountMax=3 "$DEPLOY_USER@46.62.221.145" < "$payload"

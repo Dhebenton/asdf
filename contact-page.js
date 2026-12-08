@@ -26,7 +26,7 @@
             email: String(data.get('email') || '').trim(),
             phone: String(data.get('phone') || '').trim(),
             message: String(data.get('message') || '').trim(),
-            pageURL: location.href
+            pagePath: location.pathname
         };
 
         submitButton.disabled = true;
@@ -34,13 +34,7 @@
         formStatus.hidden = true;
 
         try {
-            await window.ETRSupabase.insert('contact_enquiries', {
-                name: payload.name,
-                email: payload.email,
-                phone: payload.phone,
-                message: payload.message || null,
-                page_url: payload.pageURL
-            });
+            await window.ETRForms.submit('contact', payload);
 
             document.dispatchEvent(new CustomEvent('etrContactSubmit', { detail: payload }));
             wrapper.classList.add('success');
@@ -50,7 +44,7 @@
             requestAnimationFrame(() => success.querySelector('h2')?.focus({ preventScroll: true }));
         } catch (error) {
             console.error('ETR contact submission failed:', error);
-            formStatus.textContent = contactCopy().error;
+            formStatus.textContent = window.ETRForms?.errorMessage(error) || contactCopy().error;
             formStatus.hidden = false;
             submitButton.disabled = false;
             submitButton.textContent = contactCopy().send;

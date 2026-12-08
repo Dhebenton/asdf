@@ -1,0 +1,37 @@
+[Unit]
+Description=ETR Pipedrive enquiries (%i)
+After=network-online.target
+Wants=network-online.target
+
+[Service]
+Type=exec
+User=etr-enquiries-%i
+Group=etr-enquiries-%i
+WorkingDirectory=/opt/etr-enquiries/%i/current
+EnvironmentFile=/etc/etr-enquiries/%i.env
+LoadCredential=pipedrive-token:/etc/etr-enquiries/%i.token
+ExecStart=/usr/bin/node /opt/etr-enquiries/%i/current/backend/server.mjs
+Restart=on-failure
+RestartSec=5
+TimeoutStopSec=45
+StateDirectory=etr-enquiries-%i
+StateDirectoryMode=0700
+NoNewPrivileges=true
+PrivateTmp=true
+ProtectSystem=strict
+ProtectHome=true
+PrivateDevices=true
+ProtectKernelTunables=true
+ProtectKernelModules=true
+ProtectControlGroups=true
+RestrictSUIDSGID=true
+RestrictAddressFamilies=AF_UNIX AF_INET AF_INET6
+InaccessiblePaths=/etc/etr-enquiries /var/backups/etr-enquiries
+UMask=0077
+MemoryMax=256M
+CPUQuota=50%
+TasksMax=32
+LimitCORE=0
+
+[Install]
+WantedBy=multi-user.target

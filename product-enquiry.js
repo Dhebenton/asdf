@@ -509,7 +509,7 @@
                          message: String(data.get('message') || '').trim()
                     },
 
-                    pageURL: location.href
+                    pagePath: location.pathname
                };
 
                submitButton.disabled = true;
@@ -517,25 +517,13 @@
                formStatus.hidden = true;
 
                try {
-                    await window.ETRSupabase.insert('equipment_enquiries', {
-                         product_name: payload.product.name,
-                         product_slug: payload.product.slug || null,
-                         attachments: payload.attachments,
-                         first_name: payload.customer.firstName,
-                         last_name: payload.customer.lastName,
-                         email: payload.customer.email,
-                         phone: payload.customer.phone,
-                         purchasing_for: payload.customer.purchasingFor || null,
-                         payment_method: payload.customer.payment || null,
-                         message: payload.customer.message || null,
-                         page_url: payload.pageURL
-                    });
+                    await window.ETRForms.submit('equipment', payload);
 
                     document.dispatchEvent(new CustomEvent('etrEnquirySubmit', { detail: payload }));
                     showSuccess();
                } catch (error) {
                     console.error('ETR enquiry submission failed:', error);
-                    formStatus.textContent = enquiryCopy().error;
+                    formStatus.textContent = window.ETRForms?.errorMessage(error) || enquiryCopy().error;
                     formStatus.hidden = false;
                     submitButton.disabled = false;
                     submitButton.textContent = enquiryCopy().send;

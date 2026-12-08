@@ -469,19 +469,19 @@
 
                <div class="fc g32">
                     <div class="fr g12">
-                         <input type="text" name="firstName" placeholder="First Name" autocomplete="given-name" required>
-                         <input type="text" name="lastName" placeholder="Last Name" autocomplete="family-name" required>
+                         <input type="text" name="firstName" maxlength="100" placeholder="First Name" autocomplete="given-name" required>
+                         <input type="text" name="lastName" maxlength="100" placeholder="Last Name" autocomplete="family-name" required>
                     </div>
 
                     <div class="fr two g12">
                          <div class="fc flex">
                               <label for="enquiry-email">Email (Required)</label>
-                              <input id="enquiry-email" type="email" name="email" placeholder="anthonyread@gmail.com" autocomplete="email" required>
+                              <input id="enquiry-email" type="email" name="email" maxlength="320" placeholder="anthonyread@gmail.com" autocomplete="email" required>
                          </div>
 
                          <div class="fc flex">
                               <label for="enquiry-phone">Phone Number (Required)</label>
-                              <input id="enquiry-phone" type="tel" name="phone" placeholder="+372 53703341" autocomplete="tel" required>
+                              <input id="enquiry-phone" type="tel" name="phone" maxlength="60" placeholder="+372 53703341" autocomplete="tel" required>
                          </div>
                     </div>
 
@@ -521,7 +521,7 @@
 
                     <div class="fc flex">
                          <label for="enquiry-message">Message</label>
-                         <textarea id="enquiry-message" name="message" placeholder="Type your message here"></textarea>
+                         <textarea id="enquiry-message" name="message" maxlength="10000" placeholder="Type your message here"></textarea>
                     </div>
                </div>
           </form>
@@ -546,10 +546,9 @@
           <script src="/info-table.js?v=20261123-3" defer></script>
           <script src="/slider.js?v=20261123-3" defer></script>
           <script src="/product-media-lightbox.js?v=20261123-3" defer></script>
-          <script src="/supabase-config.js?v=20261123-3" defer></script>
-          <script src="/supabase-client.js?v=20261123-3" defer></script>
+          <script src="/form-client.js?v=20261208" defer></script>
           <script src="/product-page-cms.js?v=20261202-ru1" defer></script>
-          <script src="/product-enquiry.js?v=20261202-ru1" defer></script>
+          <script src="/product-enquiry.js?v=20261208-pd2" defer></script>
           <script src="/nav.js?v=20261202-ru3" defer></script>
 
           <script>
