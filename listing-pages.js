@@ -112,23 +112,28 @@
     if (page === 'categories.html') {
         const section = document.querySelector('#categories-section');
         const template = section?.querySelectorAll('.card')[4];
-        const query = '*[_type=="product" && defined(category._ref) && defined(slug.current)]{"category":category->{_id,name,"parent":parent->{_id,name}}}';
+        const query = '*[_type=="product" && defined(category._ref) && defined(slug.current)]{"image":images[0].asset->url,"category":category->{_id,name,order,"parent":parent->{_id,name,order}}}';
         fetch(`https://jqlee81t.api.sanity.io/v2026-10-21/data/query/staging?query=${encodeURIComponent(query)}`)
             .then(response => { if (!response.ok) throw new Error('Category request failed'); return response.json(); })
             .then(data => {
-                const known = new Set(['cat-ekskavaatorid','cat-laadurid','cat-utv','cat-atv','cat-puidutoo','cat-generaatorid','cat-kompressorid','cat-murukarjed','cat-pealesoiduteed','cat-pinnasekaitsematid']);
+                const ids = ['cat-ekskavaatorid','cat-laadurid','cat-utv','cat-atv','cat-puidutoo','cat-generaatorid','cat-kompressorid','cat-murukarjed','cat-pealesoiduteed','cat-pinnasekaitsematid'];
+                const known = new Set(ids);
                 const all = new Map((data.result || []).flatMap(p => [p.category, p.category?.parent]).filter(c => c?._id).map(c => [c._id,c]));
                 const categories = new Map([...all].filter(([id]) => !known.has(id)));
-                const ids = ['cat-ekskavaatorid','cat-laadurid','cat-utv','cat-atv','cat-puidutoo','cat-generaatorid','cat-kompressorid','cat-murukarjed','cat-pealesoiduteed','cat-pinnasekaitsematid'];
                 const added = ids.flatMap((id,index) => { const label = section.querySelectorAll('.card')[index]?.querySelector('span'), category = all.get(id); if (!label || !category) return []; label.removeAttribute('data-i18n'); return [[label,category]]; });
+                const categoryCards = ids.map((id, index) => ({category: all.get(id), card: section.querySelectorAll('.card')[index], index}));
                 for (const category of categories.values()) {
                     const card = template.cloneNode(true);
                     card.href = `/pages/all-products.html?category=${encodeURIComponent(category._id)}`;
                     const label = card.querySelector('span'), description = card.querySelector('h3');
                     label.removeAttribute('data-i18n'); description.removeAttribute('data-i18n');
                     description.remove();
+                    const image = (data.result || []).find(product => product.category?._id === category._id && product.image)?.image;
+                    if (image) card.querySelector('img').src = image;
                     section.append(card); added.push([label,category]);
+                    categoryCards.push({category, card, index: categoryCards.length});
                 }
+                categoryCards.sort((a,b) => (a.category?.order ?? Infinity) - (b.category?.order ?? Infinity) || a.index - b.index).forEach(({card}) => card && section.append(card));
                 const translate = () => added.forEach(([label,category]) => { const lang = document.documentElement.lang; label.textContent = category.name?.find(n => n.language === lang)?.value || category.name?.find(n => n.language === 'en')?.value || category._id; });
                 translate(); document.addEventListener('etr:languagechange', translate);
             }).catch(error => console.error('Category navigation failed:', error));

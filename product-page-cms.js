@@ -29,17 +29,6 @@
           'cat-utv': 'utvs'
      });
 
-     const CATEGORY_FILTER_ALIASES = Object.freeze({
-          woodworking: [
-               'woodworking',
-               'wood processing',
-               'woodprocessing',
-               'forestry',
-               'puidutoo',
-               'puidutootlus'
-          ]
-     });
-
      const API = `https://${PROJECT_ID}.api.sanity.io/v${API_VERSION}/data/query/${DATASET}`;
 
      const $ = (selector, parent = document) => parent.querySelector(selector);

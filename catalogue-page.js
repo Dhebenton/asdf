@@ -9,7 +9,6 @@
     const params = new URLSearchParams(location.search);
     const initialCategories = (params.get('categories') || params.get('category') || '').split(',').map(value => value.trim().toLowerCase()).filter(Boolean);
     const initialBrands = (params.get('brands') || params.get('brand') || '').split(',').map(value => value.trim()).filter(Boolean);
-    const initialBrand = initialBrands[0] || '';
     const industry = (params.get('industry') || '').trim().toLowerCase();
     const BATCH = 6;
     const state = {
@@ -41,20 +40,16 @@
         }
     };
     const categoryMap = {
-        excavators: ['Excavators', 'Ekskavaatorid', 'Экскаваторы', ['excavator', 'ekskavaator', 'экскаватор']],
-        loaders: ['Loaders', 'Laadurid', 'Погрузчики', ['loader', 'laadur', 'погрузчик']],
-        compressors: ['Compressors', 'Kompressorid', 'Компрессоры', ['compressor', 'kompressor', 'компрессор']],
-        generators: ['Generators', 'Generaatorid', 'Генераторы', ['generator', 'generaator', 'генератор']],
-        woodworking: ['Woodworking', 'Puidutöö', 'Деревообработка', ['wood', 'forestry', 'chipper', 'sawmill', 'puit', 'mets', 'hakkur', 'дерево', 'лес', 'измельчитель', 'пилорама']],
-        utvs: ['UTVs', 'UTV-d', 'UTV', ['utv', 'utility vehicle', 'side by side']],
-        atvs: ['ATVs', 'ATV-d', 'ATV', ['atv', 'quad', 'квадроцикл']],
-        'access-ramps': ['Access Ramps', 'Pealesõidurambid', 'Погрузочные рампы', ['access ramp', 'loading ramp', 'pealesõiduramp', 'погрузочная рампа']],
-        'protection-mats': ['Protection Mats', 'Kaitsematid', 'Защитные маты', ['protection mat', 'ground protection', 'kaitsematt', 'защитный мат']],
-        'ground-reinforcement': ['Ground Reinforcement', 'Pinnasetugevdus', 'Укрепление грунта', ['ground reinforcement', 'ground mat', 'grasshopper', 'pinnasetugevdus', 'укрепление грунта']]
-    };
-    const aliases = {
-        ...Object.fromEntries(Object.entries(categoryMap).map(([key, value]) => [key, value[3]])),
-        'wood-chippers': categoryMap.woodworking[3], 'mini-excavators': ['mini excavator', 'miniekskavaator', 'мини-экскаватор'], 'compact-loaders': ['compact loader', 'kompaktlaadur', 'компактный погрузчик']
+        excavators: ['Excavators', 'Ekskavaatorid', 'Экскаваторы'],
+        loaders: ['Loaders', 'Laadurid', 'Погрузчики'],
+        compressors: ['Compressors', 'Kompressorid', 'Компрессоры'],
+        generators: ['Generators', 'Generaatorid', 'Генераторы'],
+        woodworking: ['Woodworking', 'Puidutöö', 'Деревообработка'],
+        utvs: ['UTVs', 'UTV-d', 'UTV'],
+        atvs: ['ATVs', 'ATV-d', 'ATV'],
+        'access-ramps': ['Access Ramps', 'Pealesõidurambid', 'Погрузочные рампы'],
+        'protection-mats': ['Protection Mats', 'Kaitsematid', 'Защитные маты'],
+        'ground-reinforcement': ['Ground Reinforcement', 'Pinnasetugevdus', 'Укрепление грунта']
     };
     const industryNames = {
         en: { construction: 'Construction & Earthworks', agriculture: 'Agriculture & Farming', forestry: 'Forestry & Timber', infrastructure: 'Infrastructure & Utilities', landscaping: 'Landscaping & Groundskeeping', transport: 'Transport & Material Handling' },
@@ -92,7 +87,7 @@
     const categoryId = key => categoryIds[key] || key;
     const categoryMatches = (product, key) => ['mini-excavators','compact-loaders'].includes(key) ? product.productSubtype === key : [product.category?._id, product.category?.parent?._id].includes(categoryId(key));
     const categoryName = (key, lang = language()) => {
-        const subtypeNames = {'mini-excavators': {en:'Mini excavators',et:'Miniekskavaatorid',ru:'????-???????????'}, 'compact-loaders': {en:'Compact loaders',et:'Kompaktlaadurid',ru:'?????????? ??????????'}};
+        const subtypeNames = {'mini-excavators': {en:'Mini excavators',et:'Miniekskavaatorid',ru:'\u041c\u0438\u043d\u0438-\u044d\u043a\u0441\u043a\u0430\u0432\u0430\u0442\u043e\u0440\u044b'}, 'compact-loaders': {en:'Compact loaders',et:'Kompaktlaadurid',ru:'\u041a\u043e\u043c\u043f\u0430\u043a\u0442\u043d\u044b\u0435 \u043f\u043e\u0433\u0440\u0443\u0437\u0447\u0438\u043a\u0438'}};
         if (subtypeNames[key]) return subtypeNames[key][lang];
         const id = categoryId(key);
         const category = state.products.flatMap(p => [p.category, p.category?.parent]).find(c => c?._id === id);
@@ -144,16 +139,18 @@
     const group = (label, type, content, open) => `<div class="filters-wrap fc${open ? '' : ' close'}"><button type="button" class="asd fr jsb" aria-expanded="${open}"><span class="filt-cat">${escape(label)}</span><svg viewBox="0 0 9 9" class="svg" fill="currentColor"><use href="#plus"></use></svg></button><div class="wrap fc as g12"><div class="spacer"></div>${content}</div></div>`;
     const renderFilters = () => {
         const lang = language(), text = words[lang];
+        const focused = drawer.contains(document.activeElement) && document.activeElement.matches('[data-filter]') ? [document.activeElement.dataset.filter, document.activeElement.dataset.value] : null;
         const source = state.products;
         const categories = new Map();
         source.forEach(p => [p.category?.parent, p.category].forEach(c => { if (c?._id) categories.set(c._id, c); }));
-        const categoryOptions = [...categories.values()].sort((a,b) => localized(a.name,lang).localeCompare(localized(b.name,lang))).map(c => option('categories', c._id, localized(c.name,lang), [...state.categories].some(key => categoryId(key) === c._id))).join('') + ['mini-excavators','compact-loaders'].filter(key => source.some(p => p.productSubtype === key)).map(key => option('categories', key, categoryName(key, lang), state.categories.has(key))).join('');
+        const categoryOptions = [...categories.values()].sort((a,b) => (a.order ?? Infinity) - (b.order ?? Infinity) || localized(a.name,lang).localeCompare(localized(b.name,lang))).map(c => option('categories', c._id, localized(c.name,lang), [...state.categories].some(key => categoryId(key) === c._id))).join('') + ['mini-excavators','compact-loaders'].filter(key => source.some(p => p.productSubtype === key)).map(key => option('categories', key, categoryName(key, lang), state.categories.has(key))).join('');
         const brandOptions = new Map(source.filter(p => p.brand?._id).map(p => [p.brand._id, localized(p.brand.name,lang)]));
         const brands = [...brandOptions].sort((a,b) => a[1].localeCompare(b[1])).map(([id,name]) => option('brands', id, name, [...state.brands].some(value => brandId(value) === id))).join('');
         const priceOptions = ['low', 'mid', 'high'].filter(band => source.some(product => priceMatches(product, band))).map(band => option('prices', band, text[band], state.prices.has(band))).join('');
         const expanded = [...drawer.querySelectorAll('.filters-wrap')].map(el => !el.classList.contains('close'));
         drawer.querySelector('.main-wrap').innerHTML = group(text.category, 'categories', categoryOptions, expanded[0] ?? true) + group(text.brand, 'brands', brands, expanded[1] ?? true) + group(text.price, 'prices', priceOptions, expanded[2] ?? false);
         drawer.querySelectorAll('.filters-wrap:not(.close) .wrap').forEach(wrap => wrap.style.maxHeight = `${wrap.scrollHeight}px`);
+        if (focused) [...drawer.querySelectorAll('[data-filter]')].find(el => el.dataset.filter === focused[0] && el.dataset.value === focused[1])?.focus({preventScroll: true});
     };
     const selectedSet = type => state[type];
     const activeLabel = (type, value, lang) => type === 'categories' ? categoryName(value, lang) : type === 'prices' ? words[lang][value] : type === 'availability' ? words[lang][value] : brandName(value, lang);
@@ -172,7 +169,11 @@
     const context = lang => presetActive() && industryNames[lang]?.[industry] ? [words[lang].industries, '/pages/all-industries.html', industryNames[lang][industry]] : state.brands.size === 1 && !state.categories.size && !state.prices.size ? [words[lang].brands, '/pages/all-brands.html', brandName([...state.brands][0], lang)] : state.categories.size === 1 && !state.brands.size && !state.prices.size ? [words[lang].categories, '/pages/categories.html', categoryName([...state.categories][0], lang)] : [null, null, words[lang].all];
     const renderContext = () => {
         const lang = language(), [parent, href, label] = context(lang), target = document.querySelector('.breadcrumbs .content');
-        target.innerHTML = `<a href="/">${words[lang].home}</a><svg viewBox="0 0 5 8" fill="currentColor"><use href="#chevron-right"></use></svg>${parent ? `<a href="${href}">${parent}</a><svg viewBox="0 0 5 8" fill="currentColor"><use href="#chevron-right"></use></svg>` : ''}<a class="active">${escape(label)}</a>`;
+        const selected = state.categories.size === 1 ? [...state.categories][0] : '';
+        const selectedCategory = state.products.find(product => product.category?._id === categoryId(selected))?.category;
+        const categoryParent = parent === words[lang].categories ? selectedCategory?.parent : null;
+        const parentCrumb = categoryParent ? `<a href="/pages/all-products.html?category=${encodeURIComponent(categoryParent._id)}">${escape(localized(categoryParent.name, lang))}</a><svg viewBox="0 0 5 8" fill="currentColor"><use href="#chevron-right"></use></svg>` : '';
+        target.innerHTML = `<a href="/">${words[lang].home}</a><svg viewBox="0 0 5 8" fill="currentColor"><use href="#chevron-right"></use></svg>${parent ? `<a href="${href}">${parent}</a><svg viewBox="0 0 5 8" fill="currentColor"><use href="#chevron-right"></use></svg>` : ''}${parentCrumb}<a class="active">${escape(label)}</a>`;
         const heading = document.querySelector('.section-heading h1'); delete heading.dataset.i18n; heading.textContent = label; document.title = `${label} | ETR Tehnika`;
     };
     const syncURL = () => {
@@ -210,7 +211,7 @@
     document.addEventListener('etr:languagechange', () => { renderContext(); renderFilters(); render(); });
 
     renderContext(); renderFilters(); render();
-    const fields = `{_id,name,price,salePrice,isOnSale,isBestseller,"slug":slug.current,"image":images[0].asset->url,productSubtype,"brand":brand->{_id,name},"category":category->{_id,name,title,"parent":parent->{_id,name}},mainFeature,technicalInfo[]{table[]{language,value{rows[]{cells}}}}}`;
+    const fields = `{_id,name,price,salePrice,isOnSale,isBestseller,"slug":slug.current,"image":images[0].asset->url,productSubtype,"brand":brand->{_id,name},"category":category->{_id,name,title,order,"parent":parent->{_id,name,order}},mainFeature,technicalInfo[]{table[]{language,value{rows[]{cells}}}}}`;
     const query = `*[_type=="product"&&!(_id in path("drafts.**"))&&defined(slug.current)]|order(category->order asc,name asc)${fields}`;
     fetch(`https://jqlee81t.api.sanity.io/v2026-10-21/data/query/staging?query=${encodeURIComponent(query)}`)
         .then(response => { if (!response.ok) throw new Error(`Sanity HTTP ${response.status}`); return response.json(); })
