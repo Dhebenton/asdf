@@ -3,7 +3,7 @@
 From a checkout of the `pipedrive` branch, create an archive containing only the backend:
 
 ```bash
-git archive --format=tar --output=backend.tar HEAD backend/app.mjs backend/server.mjs
+tar --format=ustar --sort=name --mtime='UTC 1970-01-01' --owner=0 --group=0 --numeric-owner -cf backend.tar backend/app.mjs backend/server.mjs
 sha256sum backend.tar
 ```
 
