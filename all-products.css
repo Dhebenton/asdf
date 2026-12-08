@@ -276,9 +276,7 @@ body.filters-open {
 
           .filter-display {
                font-size: 10.5px;
-               display: none;
-
-                    height: 7px;
+               svg { height: 7px; }
                }
           }
      }
@@ -290,4 +288,10 @@ body.filters-open {
           width: 80svw;
      }
    
+}
+
+#shop-all-grid .act-filter-wrap { flex-wrap: wrap; }
+@media (max-width: 770px) {
+     #shop-all-grid .sticky-wrap .content { flex-wrap: wrap; gap: 12px; }
+     #shop-all-grid .sticky-wrap .content > .fr { flex-wrap: wrap; gap: 12px; }
 }

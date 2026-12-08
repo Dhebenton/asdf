@@ -605,12 +605,14 @@ body.nav-open {
           picture {
                grid-column: 1 / 3;
                padding: 1% 3%;
+               aspect-ratio: 2 / 1;
                opacity: .93;
                margin-bottom: var(--g20);
 
                img {
                     width: 100%;
                     height: 100%;
+                    object-fit: contain;
                }
           }
 

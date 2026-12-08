@@ -127,10 +127,10 @@
                     card.href = `/pages/all-products.html?category=${encodeURIComponent(category._id)}`;
                     const label = card.querySelector('span'), description = card.querySelector('h3');
                     label.removeAttribute('data-i18n'); description.removeAttribute('data-i18n');
-                    description.remove();
+                    description.textContent = category.name?.find(n => n.language === 'en')?.value || category._id;
                     const image = (data.result || []).find(product => product.category?._id === category._id && product.image)?.image;
                     if (image) card.querySelector('img').src = image;
-                    section.append(card); added.push([label,category]);
+                    section.append(card); added.push([label,category], [description,category]);
                     categoryCards.push({category, card, index: categoryCards.length});
                 }
                 categoryCards.sort((a,b) => (a.category?.order ?? Infinity) - (b.category?.order ?? Infinity) || a.index - b.index).forEach(({card}) => card && section.append(card));
