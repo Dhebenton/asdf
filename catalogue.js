@@ -5,7 +5,7 @@
     if (!container) return;
 
     const PROJECT_ID = 'jqlee81t';
-    const DATASET = 'production';
+    const DATASET = 'staging';
     const API_VERSION = '2026-10-21';
     const params = new URLSearchParams(window.location.search);
     const requestedCategories = (params.get('categories') || params.get('category') || '')
