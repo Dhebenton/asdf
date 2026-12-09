@@ -34,6 +34,36 @@
 
           let active = false;
           let product = null;
+          let products = [];
+          const selectionKey = 'etr-enquiry-machines';
+          const addMachine = enquiry.querySelector('.enquiry-add-machine');
+          const fileLabel = enquiry.querySelector('label[for="enquiry-files"]');
+          const fileInput = form.querySelector('#enquiry-files');
+          const sendEnquiry = window.ETREnquiries.createSender();
+
+          function translateNewControls() {
+               const labels = {
+                    en: ['Add another machine', 'Upload files (up to 10, 3 MB total)'],
+                    et: ['Lisa veel üks masin', 'Laadi üles failid (kuni 10, kokku 3 MB)'],
+                    ru: ['Добавить ещё одну машину', 'Загрузить файлы (до 10, всего 3 МБ)']
+               };
+               const [add, upload] = labels[document.documentElement.lang] || labels.en;
+               addMachine.textContent = add;
+               fileLabel.textContent = upload;
+          }
+
+          translateNewControls();
+          new MutationObserver(translateNewControls).observe(document.documentElement, {attributes: true, attributeFilter: ['lang']});
+
+          addMachine.addEventListener('click', event => {
+               try {
+                    sessionStorage.setItem(selectionKey, JSON.stringify(products));
+               } catch {
+                    event.preventDefault();
+                    formStatus.textContent = enquiryCopy().error;
+                    formStatus.hidden = false;
+               }
+          });
           let attachments = [];
           let previousFocus = null;
           let scrollPosition = 0;
@@ -217,20 +247,15 @@
           function renderEquipment() {
                equipmentList.replaceChildren();
 
-               equipmentSection.hidden = !product;
-
-               if (!product) return;
-
-               equipmentList.appendChild(
-                    createRemoveButton(product.name, () => {
-                         product = null;
+               equipmentSection.hidden = products.length === 0;
+               products.forEach(machine => {
+                    equipmentList.appendChild(createRemoveButton(machine.name, () => {
+                         products = products.filter(item => item !== machine);
+                         product = products.at(-1) || null;
                          renderEquipment();
-
-                         // A product enquiry cannot continue
-                         // without the selected equipment.
-                         closeEnquiry();
-                    })
-               );
+                         if (!product) closeEnquiry();
+                    }));
+               });
           }
 
           /* ============================================================
@@ -340,6 +365,14 @@
                }
 
                product = selectedProduct;
+               let saved = [];
+               try {
+                    const value = JSON.parse(sessionStorage.getItem(selectionKey) || '[]');
+                    if (Array.isArray(value)) saved = value;
+               } catch {
+                    // The current machine can still be submitted when browser storage is unavailable.
+               }
+               products = [...saved.filter(item => (item.slug || item.name) !== (product.slug || product.name)), product];
                attachments = getAttachments();
 
                renderEquipment();
@@ -497,6 +530,7 @@
 
                const payload = {
                     product: { ...product },
+                    products: [...products],
                     attachments: [...attachments],
 
                     customer: {
@@ -517,19 +551,9 @@
                formStatus.hidden = true;
 
                try {
-                    await window.ETRSupabase.insert('equipment_enquiries', {
-                         product_name: payload.product.name,
-                         product_slug: payload.product.slug || null,
-                         attachments: payload.attachments,
-                         first_name: payload.customer.firstName,
-                         last_name: payload.customer.lastName,
-                         email: payload.customer.email,
-                         phone: payload.customer.phone,
-                         purchasing_for: payload.customer.purchasingFor || null,
-                         payment_method: payload.customer.payment || null,
-                         message: payload.customer.message || null,
-                         page_url: payload.pageURL
-                    });
+                    const files = await window.ETREnquiries.encodeFiles([...fileInput.files]);
+                    await sendEnquiry('equipment', { ...payload, files });
+                    try { sessionStorage.removeItem(selectionKey); } catch {}
 
                     document.dispatchEvent(new CustomEvent('etrEnquirySubmit', { detail: payload }));
                     showSuccess();
@@ -556,6 +580,7 @@
                isOpen: () => active,
                getSelection: () => ({
                     product,
+                    products: [...products],
                     attachments: [...attachments]
                })
           };

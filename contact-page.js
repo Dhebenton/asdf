@@ -16,6 +16,8 @@
         ru: { send: 'Отправить сообщение', sending: 'Отправка…', error: 'Не удалось отправить сообщение. Пожалуйста, попробуйте ещё раз.' }
     })[document.documentElement.lang] || ({ send: 'Send Message', sending: 'Sending…', error: 'Unable to send your message. Please try again.' });
 
+    const sendEnquiry = window.ETREnquiries.createSender();
+
     form.addEventListener('submit', async event => {
         event.preventDefault();
         if (!form.reportValidity()) return;
@@ -34,13 +36,7 @@
         formStatus.hidden = true;
 
         try {
-            await window.ETRSupabase.insert('contact_enquiries', {
-                name: payload.name,
-                email: payload.email,
-                phone: payload.phone,
-                message: payload.message || null,
-                page_url: payload.pageURL
-            });
+            await sendEnquiry('contact', payload);
 
             document.dispatchEvent(new CustomEvent('etrContactSubmit', { detail: payload }));
             wrapper.classList.add('success');

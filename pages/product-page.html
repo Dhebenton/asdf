@@ -455,6 +455,7 @@
           <div class="selected-equipment">
                <h3>Selected Equipment</h3>
                <div class="fc f8 selected-equipment-list"></div>
+               <a class="enquiry-add-machine" href="/pages/all-products.html">Add another machine</a>
           </div>
 
           <div class="selected-attachments" hidden>
@@ -520,6 +521,10 @@
                     </div>
 
                     <div class="fc flex">
+                         <label for="enquiry-files">Upload files (up to 10, 3 MB total)</label>
+                         <input id="enquiry-files" type="file" name="files" multiple>
+                    </div>
+                    <div class="fc flex">
                          <label for="enquiry-message">Message</label>
                          <textarea id="enquiry-message" name="message" placeholder="Type your message here"></textarea>
                     </div>
@@ -546,10 +551,9 @@
           <script src="/info-table.js?v=20261123-3" defer></script>
           <script src="/slider.js?v=20261123-3" defer></script>
           <script src="/product-media-lightbox.js?v=20261123-3" defer></script>
-          <script src="/supabase-config.js?v=20261123-3" defer></script>
-          <script src="/supabase-client.js?v=20261123-3" defer></script>
+          <script src="/enquiry-client.js?v=20261209-1" defer></script>
           <script src="/product-page-cms.js?v=20261202-ru1" defer></script>
-          <script src="/product-enquiry.js?v=20261202-ru1" defer></script>
+          <script src="/product-enquiry.js?v=20261209-1" defer></script>
           <script src="/nav.js?v=20261202-ru3" defer></script>
 
           <script>
