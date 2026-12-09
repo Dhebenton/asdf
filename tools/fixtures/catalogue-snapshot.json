@@ -1,0 +1,1821 @@
+{
+ "note": "Snapshot of Sanity jqlee81t/production (published), 2026-12-09. Names replaced by slugs.",
+ "categories": [
+  {
+   "_id": "cat-ekskavaatorid",
+   "order": 10,
+   "name": [
+    {
+     "language": "et",
+     "value": "Ekskavaatorid"
+    },
+    {
+     "language": "en",
+     "value": "Excavators"
+    },
+    {
+     "language": "ru",
+     "value": "Экскаваторы"
+    }
+   ]
+  },
+  {
+   "_id": "cat-laadurid",
+   "order": 20,
+   "name": [
+    {
+     "language": "et",
+     "value": "Laadurid"
+    },
+    {
+     "language": "en",
+     "value": "Loaders"
+    },
+    {
+     "language": "ru",
+     "value": "Погрузчики"
+    }
+   ]
+  },
+  {
+   "_id": "cat-puidutoo",
+   "order": 30,
+   "name": [
+    {
+     "language": "et",
+     "value": "Puidu töötlemise masinad"
+    },
+    {
+     "language": "en",
+     "value": "Wood processing machines"
+    },
+    {
+     "language": "ru",
+     "value": "Деревообрабатывающие машины"
+    }
+   ]
+  },
+  {
+   "_id": "cat-pealesoiduteed",
+   "order": 40,
+   "name": [
+    {
+     "language": "et",
+     "value": "Pealesõiduteed"
+    },
+    {
+     "language": "en",
+     "value": "Loading ramps"
+    },
+    {
+     "language": "ru",
+     "value": "Погрузочные рампы"
+    }
+   ]
+  },
+  {
+   "_id": "cat-pinnasekaitsematid",
+   "order": 50,
+   "name": [
+    {
+     "language": "et",
+     "value": "Pinnasekaitsematid"
+    },
+    {
+     "language": "en",
+     "value": "Ground protection mats"
+    },
+    {
+     "language": "ru",
+     "value": "Защитные маты для грунта"
+    }
+   ]
+  },
+  {
+   "_id": "cat-generaatorid",
+   "order": 60,
+   "name": [
+    {
+     "language": "et",
+     "value": "Generaatorid"
+    },
+    {
+     "language": "en",
+     "value": "Generators"
+    },
+    {
+     "language": "ru",
+     "value": "Генераторы"
+    }
+   ]
+  },
+  {
+   "_id": "cat-murukarjed",
+   "order": 70,
+   "name": [
+    {
+     "language": "et",
+     "value": "Murukärjed"
+    },
+    {
+     "language": "en",
+     "value": "Grass pavers"
+    },
+    {
+     "language": "ru",
+     "value": "Газонные решётки"
+    }
+   ]
+  },
+  {
+   "_id": "cat-atv",
+   "order": 80,
+   "name": [
+    {
+     "language": "et",
+     "value": "ATV"
+    },
+    {
+     "language": "en",
+     "value": "ATV"
+    },
+    {
+     "language": "ru",
+     "value": "Квадроциклы"
+    }
+   ]
+  },
+  {
+   "_id": "cat-utv",
+   "order": 90,
+   "name": [
+    {
+     "language": "et",
+     "value": "UTV"
+    },
+    {
+     "language": "en",
+     "value": "UTV"
+    },
+    {
+     "language": "ru",
+     "value": "Мотовездеходы UTV"
+    }
+   ]
+  },
+  {
+   "_id": "cat-kompressorid",
+   "order": 100,
+   "name": [
+    {
+     "language": "et",
+     "value": "Kompressorid"
+    },
+    {
+     "language": "en",
+     "value": "Compressors"
+    },
+    {
+     "language": "ru",
+     "value": "Компрессоры"
+    }
+   ]
+  },
+  {
+   "_id": "cat-buldooserid",
+   "order": 110,
+   "name": [
+    {
+     "language": "et",
+     "value": "Buldooserid"
+    },
+    {
+     "language": "en",
+     "value": "Bulldozers"
+    },
+    {
+     "language": "ru",
+     "value": "Бульдозеры"
+    }
+   ]
+  },
+  {
+   "_id": "cat-kahveltostukid",
+   "order": 120,
+   "name": [
+    {
+     "language": "et",
+     "value": "Kahveltõstukid"
+    },
+    {
+     "language": "en",
+     "value": "Forklifts"
+    },
+    {
+     "language": "ru",
+     "value": "Вилочные погрузчики"
+    }
+   ]
+  },
+  {
+   "_id": "cat-tihendajad",
+   "order": 130,
+   "name": [
+    {
+     "language": "et",
+     "value": "Tihendajad"
+    },
+    {
+     "language": "en",
+     "value": "Compactors"
+    },
+    {
+     "language": "ru",
+     "value": "Уплотнители"
+    }
+   ]
+  },
+  {
+   "_id": "cat-teehoovlid",
+   "order": 140,
+   "name": [
+    {
+     "language": "et",
+     "value": "Teehöövlid"
+    },
+    {
+     "language": "en",
+     "value": "Motor graders"
+    },
+    {
+     "language": "ru",
+     "value": "Автогрейдеры"
+    }
+   ]
+  },
+  {
+   "_id": "cat-roomiklaadurid",
+   "order": 150,
+   "name": [
+    {
+     "language": "et",
+     "value": "Roomiklaadurid"
+    },
+    {
+     "language": "en",
+     "value": "Track loaders"
+    },
+    {
+     "language": "ru",
+     "value": "Гусеничные погрузчики"
+    }
+   ]
+  }
+ ],
+ "brands": [
+  {
+   "_id": "21adb1a6-d787-441d-8a96-539373c4d955",
+   "name": "Misc"
+  },
+  {
+   "_id": "279e44bc-e1ee-4d18-9808-d1ec6dd543da",
+   "name": "Berger Kraus"
+  },
+  {
+   "_id": "7ebfb4c3-3ac5-44bc-8f90-95cdd7a62fd7",
+   "name": "test"
+  },
+  {
+   "_id": "brand-aflatek",
+   "name": "Aflatek"
+  },
+  {
+   "_id": "brand-bertz",
+   "name": "Bertž"
+  },
+  {
+   "_id": "brand-castloaders",
+   "name": "Castloaders"
+  },
+  {
+   "_id": "brand-heracles",
+   "name": "Heracles"
+  },
+  {
+   "_id": "brand-lantzmann",
+   "name": "Lantzmann"
+  },
+  {
+   "_id": "brand-loncin",
+   "name": "Loncin"
+  },
+  {
+   "_id": "brand-shantui",
+   "name": "Shantui"
+  },
+  {
+   "_id": "brand-terra-grid",
+   "name": "Danrec"
+  }
+ ],
+ "products": [
+  {
+   "_id": "p000",
+   "slug": "bertz-n2",
+   "name": "bertz-n2",
+   "price": 7440,
+   "salePrice": null,
+   "isOnSale": false,
+   "brand": {
+    "_id": "brand-bertz"
+   },
+   "category": {
+    "_id": "cat-ekskavaatorid"
+   }
+  },
+  {
+   "_id": "p001",
+   "slug": "shantui-se12sr",
+   "name": "shantui-se12sr",
+   "price": 16740,
+   "salePrice": null,
+   "isOnSale": false,
+   "brand": {
+    "_id": "brand-shantui"
+   },
+   "category": {
+    "_id": "cat-ekskavaatorid"
+   }
+  },
+  {
+   "_id": "p002",
+   "slug": "shantui-se135",
+   "name": "shantui-se135",
+   "price": 101680,
+   "salePrice": null,
+   "isOnSale": false,
+   "brand": {
+    "_id": "brand-shantui"
+   },
+   "category": {
+    "_id": "cat-ekskavaatorid"
+   }
+  },
+  {
+   "_id": "p003",
+   "slug": "shantui-se17sr",
+   "name": "shantui-se17sr",
+   "price": 21080,
+   "salePrice": null,
+   "isOnSale": false,
+   "brand": {
+    "_id": "brand-shantui"
+   },
+   "category": {
+    "_id": "cat-ekskavaatorid"
+   }
+  },
+  {
+   "_id": "p004",
+   "slug": "shantui-se18sr",
+   "name": "shantui-se18sr",
+   "price": 24180,
+   "salePrice": null,
+   "isOnSale": true,
+   "brand": {
+    "_id": "brand-shantui"
+   },
+   "category": {
+    "_id": "cat-ekskavaatorid"
+   }
+  },
+  {
+   "_id": "p005",
+   "slug": "shantui-se20",
+   "name": "shantui-se20",
+   "price": 27900,
+   "salePrice": null,
+   "isOnSale": false,
+   "brand": {
+    "_id": "brand-shantui"
+   },
+   "category": {
+    "_id": "cat-ekskavaatorid"
+   }
+  },
+  {
+   "_id": "p006",
+   "slug": "shantui-se215",
+   "name": "shantui-se215",
+   "price": 153760,
+   "salePrice": null,
+   "isOnSale": false,
+   "brand": {
+    "_id": "brand-shantui"
+   },
+   "category": {
+    "_id": "cat-ekskavaatorid"
+   }
+  },
+  {
+   "_id": "p007",
+   "slug": "shantui-se27sr",
+   "name": "shantui-se27sr",
+   "price": 33480,
+   "salePrice": null,
+   "isOnSale": false,
+   "brand": {
+    "_id": "brand-shantui"
+   },
+   "category": {
+    "_id": "cat-ekskavaatorid"
+   }
+  },
+  {
+   "_id": "p008",
+   "slug": "shantui-se335",
+   "name": "shantui-se335",
+   "price": 223200,
+   "salePrice": null,
+   "isOnSale": false,
+   "brand": {
+    "_id": "brand-shantui"
+   },
+   "category": {
+    "_id": "cat-ekskavaatorid"
+   }
+  },
+  {
+   "_id": "p009",
+   "slug": "shantui-se36sr",
+   "name": "shantui-se36sr",
+   "price": 39680,
+   "salePrice": null,
+   "isOnSale": false,
+   "brand": {
+    "_id": "brand-shantui"
+   },
+   "category": {
+    "_id": "cat-ekskavaatorid"
+   }
+  },
+  {
+   "_id": "p010",
+   "slug": "shantui-se58sr",
+   "name": "shantui-se58sr",
+   "price": 60760,
+   "salePrice": null,
+   "isOnSale": false,
+   "brand": {
+    "_id": "brand-shantui"
+   },
+   "category": {
+    "_id": "cat-ekskavaatorid"
+   }
+  },
+  {
+   "_id": "p011",
+   "slug": "shantui-se85sr",
+   "name": "shantui-se85sr",
+   "price": 80600,
+   "salePrice": null,
+   "isOnSale": false,
+   "brand": {
+    "_id": "brand-shantui"
+   },
+   "category": {
+    "_id": "cat-ekskavaatorid"
+   }
+  },
+  {
+   "_id": "p012",
+   "slug": "cast-28t",
+   "name": "cast-28t",
+   "price": 29760,
+   "salePrice": null,
+   "isOnSale": false,
+   "brand": {
+    "_id": "brand-castloaders"
+   },
+   "category": {
+    "_id": "cat-laadurid"
+   }
+  },
+  {
+   "_id": "p013",
+   "slug": "cast-30t",
+   "name": "cast-30t",
+   "price": 31410.44,
+   "salePrice": null,
+   "isOnSale": false,
+   "brand": {
+    "_id": "brand-castloaders"
+   },
+   "category": {
+    "_id": "cat-laadurid"
+   }
+  },
+  {
+   "_id": "p014",
+   "slug": "cast-800-eco",
+   "name": "cast-800-eco",
+   "price": 48360,
+   "salePrice": null,
+   "isOnSale": false,
+   "brand": {
+    "_id": "brand-castloaders"
+   },
+   "category": {
+    "_id": "cat-laadurid"
+   }
+  },
+  {
+   "_id": "p015",
+   "slug": "cast-825d",
+   "name": "cast-825d",
+   "price": 31000,
+   "salePrice": null,
+   "isOnSale": false,
+   "brand": {
+    "_id": "brand-castloaders"
+   },
+   "category": {
+    "_id": "cat-laadurid"
+   }
+  },
+  {
+   "_id": "p016",
+   "slug": "cast-830d-carbon",
+   "name": "cast-830d-carbon",
+   "price": 37200,
+   "salePrice": null,
+   "isOnSale": false,
+   "brand": {
+    "_id": "brand-castloaders"
+   },
+   "category": {
+    "_id": "cat-laadurid"
+   }
+  },
+  {
+   "_id": "p017",
+   "slug": "cast-genesis-25hp",
+   "name": "cast-genesis-25hp",
+   "price": 28520,
+   "salePrice": null,
+   "isOnSale": false,
+   "brand": {
+    "_id": "brand-castloaders"
+   },
+   "category": {
+    "_id": "cat-laadurid"
+   }
+  },
+  {
+   "_id": "p018",
+   "slug": "cast-genesis-40xd",
+   "name": "cast-genesis-40xd",
+   "price": 47120,
+   "salePrice": null,
+   "isOnSale": false,
+   "brand": {
+    "_id": "brand-castloaders"
+   },
+   "category": {
+    "_id": "cat-laadurid"
+   }
+  },
+  {
+   "_id": "p019",
+   "slug": "cast-maxo-57hp-d-speed",
+   "name": "cast-maxo-57hp-d-speed",
+   "price": 59520,
+   "salePrice": null,
+   "isOnSale": false,
+   "brand": {
+    "_id": "brand-castloaders"
+   },
+   "category": {
+    "_id": "cat-laadurid"
+   }
+  },
+  {
+   "_id": "p020",
+   "slug": "cast-maxo-57hp-s-speed",
+   "name": "cast-maxo-57hp-s-speed",
+   "price": 54560,
+   "salePrice": null,
+   "isOnSale": false,
+   "brand": {
+    "_id": "brand-castloaders"
+   },
+   "category": {
+    "_id": "cat-laadurid"
+   }
+  },
+  {
+   "_id": "p021",
+   "slug": "heracles-h160",
+   "name": "heracles-h160",
+   "price": 21080,
+   "salePrice": null,
+   "isOnSale": false,
+   "brand": {
+    "_id": "brand-heracles"
+   },
+   "category": {
+    "_id": "cat-laadurid"
+   }
+  },
+  {
+   "_id": "p022",
+   "slug": "heracles-h160t",
+   "name": "heracles-h160t",
+   "price": 22692,
+   "salePrice": null,
+   "isOnSale": false,
+   "brand": {
+    "_id": "brand-heracles"
+   },
+   "category": {
+    "_id": "cat-laadurid"
+   }
+  },
+  {
+   "_id": "p023",
+   "slug": "heracles-h190",
+   "name": "heracles-h190",
+   "price": 27280,
+   "salePrice": null,
+   "isOnSale": false,
+   "brand": {
+    "_id": "brand-heracles"
+   },
+   "category": {
+    "_id": "cat-laadurid"
+   }
+  },
+  {
+   "_id": "p024",
+   "slug": "heracles-h190t",
+   "name": "heracles-h190t",
+   "price": 29140,
+   "salePrice": null,
+   "isOnSale": false,
+   "brand": {
+    "_id": "brand-heracles"
+   },
+   "category": {
+    "_id": "cat-laadurid"
+   }
+  },
+  {
+   "_id": "p025",
+   "slug": "heracles-h220",
+   "name": "heracles-h220",
+   "price": 29140,
+   "salePrice": null,
+   "isOnSale": false,
+   "brand": {
+    "_id": "brand-heracles"
+   },
+   "category": {
+    "_id": "cat-laadurid"
+   }
+  },
+  {
+   "_id": "p026",
+   "slug": "heracles-h280",
+   "name": "heracles-h280",
+   "price": 31000,
+   "salePrice": null,
+   "isOnSale": false,
+   "brand": {
+    "_id": "brand-heracles"
+   },
+   "category": {
+    "_id": "cat-laadurid"
+   }
+  },
+  {
+   "_id": "p027",
+   "slug": "heracles-h280t",
+   "name": "heracles-h280t",
+   "price": 36580,
+   "salePrice": null,
+   "isOnSale": false,
+   "brand": {
+    "_id": "brand-heracles"
+   },
+   "category": {
+    "_id": "cat-laadurid"
+   }
+  },
+  {
+   "_id": "p028",
+   "slug": "shantui-ctl75v",
+   "name": "shantui-ctl75v",
+   "price": 66960,
+   "salePrice": null,
+   "isOnSale": false,
+   "brand": {
+    "_id": "brand-shantui"
+   },
+   "category": {
+    "_id": "cat-laadurid"
+   }
+  },
+  {
+   "_id": "p029",
+   "slug": "lantzmann-bs460-mini",
+   "name": "lantzmann-bs460-mini",
+   "price": 2418,
+   "salePrice": null,
+   "isOnSale": false,
+   "brand": {
+    "_id": "brand-lantzmann"
+   },
+   "category": {
+    "_id": "cat-puidutoo"
+   }
+  },
+  {
+   "_id": "p030",
+   "slug": "lantzmann-bs660e",
+   "name": "lantzmann-bs660e",
+   "price": 3850,
+   "salePrice": null,
+   "isOnSale": false,
+   "brand": {
+    "_id": "brand-lantzmann"
+   },
+   "category": {
+    "_id": "cat-puidutoo"
+   }
+  },
+  {
+   "_id": "p031",
+   "slug": "lantzmann-bs660g",
+   "name": "lantzmann-bs660g",
+   "price": 3850,
+   "salePrice": null,
+   "isOnSale": false,
+   "brand": {
+    "_id": "brand-lantzmann"
+   },
+   "category": {
+    "_id": "cat-puidutoo"
+   }
+  },
+  {
+   "_id": "p032",
+   "slug": "lantzmann-bs790-lintsaeraami-haagis",
+   "name": "lantzmann-bs790-lintsaeraami-haagis",
+   "price": 3720,
+   "salePrice": null,
+   "isOnSale": false,
+   "brand": {
+    "_id": "brand-lantzmann"
+   },
+   "category": {
+    "_id": "cat-puidutoo"
+   }
+  },
+  {
+   "_id": "p033",
+   "slug": "lantzmann-bs790e",
+   "name": "lantzmann-bs790e",
+   "price": 4278,
+   "salePrice": null,
+   "isOnSale": false,
+   "brand": {
+    "_id": "brand-lantzmann"
+   },
+   "category": {
+    "_id": "cat-puidutoo"
+   }
+  },
+  {
+   "_id": "p034",
+   "slug": "lantzmann-bs790g",
+   "name": "lantzmann-bs790g",
+   "price": 4218,
+   "salePrice": null,
+   "isOnSale": false,
+   "brand": {
+    "_id": "brand-lantzmann"
+   },
+   "category": {
+    "_id": "cat-puidutoo"
+   }
+  },
+  {
+   "_id": "p035",
+   "slug": "lantzmann-bs910e-pro",
+   "name": "lantzmann-bs910e-pro",
+   "price": 9052,
+   "salePrice": null,
+   "isOnSale": false,
+   "brand": {
+    "_id": "brand-lantzmann"
+   },
+   "category": {
+    "_id": "cat-puidutoo"
+   }
+  },
+  {
+   "_id": "p036",
+   "slug": "lantzmann-bs910g-pro",
+   "name": "lantzmann-bs910g-pro",
+   "price": 9052,
+   "salePrice": null,
+   "isOnSale": false,
+   "brand": {
+    "_id": "brand-lantzmann"
+   },
+   "category": {
+    "_id": "cat-puidutoo"
+   }
+  },
+  {
+   "_id": "p037",
+   "slug": "lantzmann-chip-100-ge",
+   "name": "lantzmann-chip-100-ge",
+   "price": 1116,
+   "salePrice": null,
+   "isOnSale": false,
+   "brand": {
+    "_id": "brand-lantzmann"
+   },
+   "category": {
+    "_id": "cat-puidutoo"
+   }
+  },
+  {
+   "_id": "p038",
+   "slug": "lantzmann-chip-120-ge",
+   "name": "lantzmann-chip-120-ge",
+   "price": 1984,
+   "salePrice": null,
+   "isOnSale": false,
+   "brand": {
+    "_id": "brand-lantzmann"
+   },
+   "category": {
+    "_id": "cat-puidutoo"
+   }
+  },
+  {
+   "_id": "p039",
+   "slug": "lantzmann-logt3",
+   "name": "lantzmann-logt3",
+   "price": 4340,
+   "salePrice": null,
+   "isOnSale": false,
+   "brand": {
+    "_id": "brand-lantzmann"
+   },
+   "category": {
+    "_id": "cat-puidutoo"
+   }
+  },
+  {
+   "_id": "p040",
+   "slug": "lantzmann-proc12e",
+   "name": "lantzmann-proc12e",
+   "price": 7068,
+   "salePrice": null,
+   "isOnSale": false,
+   "brand": {
+    "_id": "brand-lantzmann"
+   },
+   "category": {
+    "_id": "cat-puidutoo"
+   }
+  },
+  {
+   "_id": "p041",
+   "slug": "lantzmann-proc12g",
+   "name": "lantzmann-proc12g",
+   "price": 6944,
+   "salePrice": null,
+   "isOnSale": false,
+   "brand": {
+    "_id": "brand-lantzmann"
+   },
+   "category": {
+    "_id": "cat-puidutoo"
+   }
+  },
+  {
+   "_id": "p042",
+   "slug": "lantzmann-proc20e-480-auto",
+   "name": "lantzmann-proc20e-480-auto",
+   "price": 9424,
+   "salePrice": null,
+   "isOnSale": false,
+   "brand": {
+    "_id": "brand-lantzmann"
+   },
+   "category": {
+    "_id": "cat-puidutoo"
+   }
+  },
+  {
+   "_id": "p043",
+   "slug": "lantzmann-proc20e",
+   "name": "lantzmann-proc20e",
+   "price": 8432,
+   "salePrice": null,
+   "isOnSale": false,
+   "brand": {
+    "_id": "brand-lantzmann"
+   },
+   "category": {
+    "_id": "cat-puidutoo"
+   }
+  },
+  {
+   "_id": "p044",
+   "slug": "lantzmann-proc20g-480-auto",
+   "name": "lantzmann-proc20g-480-auto",
+   "price": 9424,
+   "salePrice": null,
+   "isOnSale": false,
+   "brand": {
+    "_id": "brand-lantzmann"
+   },
+   "category": {
+    "_id": "cat-puidutoo"
+   }
+  },
+  {
+   "_id": "p045",
+   "slug": "lantzmann-proc20g",
+   "name": "lantzmann-proc20g",
+   "price": 8308,
+   "salePrice": null,
+   "isOnSale": false,
+   "brand": {
+    "_id": "brand-lantzmann"
+   },
+   "category": {
+    "_id": "cat-puidutoo"
+   }
+  },
+  {
+   "_id": "p046",
+   "slug": "lantzmann-proc20g-track-480-auto",
+   "name": "lantzmann-proc20g-track-480-auto",
+   "price": 12152,
+   "salePrice": null,
+   "isOnSale": false,
+   "brand": {
+    "_id": "brand-lantzmann"
+   },
+   "category": {
+    "_id": "cat-puidutoo"
+   }
+  },
+  {
+   "_id": "p047",
+   "slug": "lantzmann-proc20pto-480-auto",
+   "name": "lantzmann-proc20pto-480-auto",
+   "price": 9300,
+   "salePrice": null,
+   "isOnSale": false,
+   "brand": {
+    "_id": "brand-lantzmann"
+   },
+   "category": {
+    "_id": "cat-puidutoo"
+   }
+  },
+  {
+   "_id": "p048",
+   "slug": "lantzmann-proc30g-pro",
+   "name": "lantzmann-proc30g-pro",
+   "price": 21080,
+   "salePrice": null,
+   "isOnSale": false,
+   "brand": {
+    "_id": "brand-lantzmann"
+   },
+   "category": {
+    "_id": "cat-puidutoo"
+   }
+  },
+  {
+   "_id": "p049",
+   "slug": "lantzmann-sh3-saetera-teritaja",
+   "name": "lantzmann-sh3-saetera-teritaja",
+   "price": 868,
+   "salePrice": null,
+   "isOnSale": false,
+   "brand": {
+    "_id": "brand-lantzmann"
+   },
+   "category": {
+    "_id": "cat-puidutoo"
+   }
+  },
+  {
+   "_id": "p050",
+   "slug": "lantzmann-trail2000g-pro",
+   "name": "lantzmann-trail2000g-pro",
+   "price": 11160,
+   "salePrice": null,
+   "isOnSale": false,
+   "brand": {
+    "_id": "brand-lantzmann"
+   },
+   "category": {
+    "_id": "cat-puidutoo"
+   }
+  },
+  {
+   "_id": "p051",
+   "slug": "lantzmann-hudrauliline-laadimisramp",
+   "name": "lantzmann-hudrauliline-laadimisramp",
+   "price": 2356,
+   "salePrice": null,
+   "isOnSale": false,
+   "brand": {
+    "_id": "brand-lantzmann"
+   },
+   "category": {
+    "_id": "cat-puidutoo"
+   }
+  },
+  {
+   "_id": "p052",
+   "slug": "lantzmann-lisasiin-1200-mm-bs460g",
+   "name": "lantzmann-lisasiin-1200-mm-bs460g",
+   "price": 235.6,
+   "salePrice": null,
+   "isOnSale": false,
+   "brand": {
+    "_id": "brand-lantzmann"
+   },
+   "category": {
+    "_id": "cat-puidutoo"
+   }
+  },
+  {
+   "_id": "p053",
+   "slug": "lantzmann-lisasiin-2000-mm-bs660e-bs660g",
+   "name": "lantzmann-lisasiin-2000-mm-bs660e-bs660g",
+   "price": 446.4,
+   "salePrice": null,
+   "isOnSale": false,
+   "brand": {
+    "_id": "brand-lantzmann"
+   },
+   "category": {
+    "_id": "cat-puidutoo"
+   }
+  },
+  {
+   "_id": "p054",
+   "slug": "lantzmann-lisasiin-2000-mm-bs790e-bs790g",
+   "name": "lantzmann-lisasiin-2000-mm-bs790e-bs790g",
+   "price": 434,
+   "salePrice": null,
+   "isOnSale": false,
+   "brand": {
+    "_id": "brand-lantzmann"
+   },
+   "category": {
+    "_id": "cat-puidutoo"
+   }
+  },
+  {
+   "_id": "p055",
+   "slug": "lantzmann-lisasiin-2000-mm-bs910g-bs910e",
+   "name": "lantzmann-lisasiin-2000-mm-bs910g-bs910e",
+   "price": 1054,
+   "salePrice": null,
+   "isOnSale": false,
+   "brand": {
+    "_id": "brand-lantzmann"
+   },
+   "category": {
+    "_id": "cat-puidutoo"
+   }
+  },
+  {
+   "_id": "p056",
+   "slug": "lantzmann-palgitostuk",
+   "name": "lantzmann-palgitostuk",
+   "price": 2232,
+   "salePrice": null,
+   "isOnSale": false,
+   "brand": {
+    "_id": "brand-lantzmann"
+   },
+   "category": {
+    "_id": "cat-puidutoo"
+   }
+  },
+  {
+   "_id": "p057",
+   "slug": "alumiiniumist-pealesoiduteed-2-4-m",
+   "name": "alumiiniumist-pealesoiduteed-2-4-m",
+   "price": 620,
+   "salePrice": null,
+   "isOnSale": false,
+   "brand": {
+    "_id": "21adb1a6-d787-441d-8a96-539373c4d955"
+   },
+   "category": {
+    "_id": "cat-pealesoiduteed"
+   }
+  },
+  {
+   "_id": "p058",
+   "slug": "pinnasekaitsematt-2400-1200-15-mm",
+   "name": "pinnasekaitsematt-2400-1200-15-mm",
+   "price": 245.52,
+   "salePrice": null,
+   "isOnSale": false,
+   "brand": {
+    "_id": "21adb1a6-d787-441d-8a96-539373c4d955"
+   },
+   "category": {
+    "_id": "cat-pinnasekaitsematid"
+   }
+  },
+  {
+   "_id": "p059",
+   "slug": "pinnasekaitsematt-2400-1200-6-mm",
+   "name": "pinnasekaitsematt-2400-1200-6-mm",
+   "price": 124,
+   "salePrice": null,
+   "isOnSale": false,
+   "brand": {
+    "_id": "21adb1a6-d787-441d-8a96-539373c4d955"
+   },
+   "category": {
+    "_id": "cat-pinnasekaitsematid"
+   }
+  },
+  {
+   "_id": "p060",
+   "slug": "pinnasekaitsematt-3000-1000-18-mm",
+   "name": "pinnasekaitsematt-3000-1000-18-mm",
+   "price": 349.68,
+   "salePrice": null,
+   "isOnSale": false,
+   "brand": {
+    "_id": "21adb1a6-d787-441d-8a96-539373c4d955"
+   },
+   "category": {
+    "_id": "cat-pinnasekaitsematid"
+   }
+  },
+  {
+   "_id": "p061",
+   "slug": "pinnasekaitsematt-3000-1000-20-mm",
+   "name": "pinnasekaitsematt-3000-1000-20-mm",
+   "price": 359.6,
+   "salePrice": null,
+   "isOnSale": false,
+   "brand": {
+    "_id": "21adb1a6-d787-441d-8a96-539373c4d955"
+   },
+   "category": {
+    "_id": "cat-pinnasekaitsematid"
+   }
+  },
+  {
+   "_id": "p062",
+   "slug": "pinnasekaitsematt-3000-1000-22-mm",
+   "name": "pinnasekaitsematt-3000-1000-22-mm",
+   "price": 424.08,
+   "salePrice": null,
+   "isOnSale": false,
+   "brand": {
+    "_id": "21adb1a6-d787-441d-8a96-539373c4d955"
+   },
+   "category": {
+    "_id": "cat-pinnasekaitsematid"
+   }
+  },
+  {
+   "_id": "p063",
+   "slug": "pinnasekaitsematt-3000-1500-11-mm",
+   "name": "pinnasekaitsematt-3000-1500-11-mm",
+   "price": 291.4,
+   "salePrice": null,
+   "isOnSale": false,
+   "brand": {
+    "_id": "21adb1a6-d787-441d-8a96-539373c4d955"
+   },
+   "category": {
+    "_id": "cat-pinnasekaitsematid"
+   }
+  },
+  {
+   "_id": "p064",
+   "slug": "aflatek-dg10000se-pro",
+   "name": "aflatek-dg10000se-pro",
+   "price": 1674,
+   "salePrice": null,
+   "isOnSale": false,
+   "brand": {
+    "_id": "brand-aflatek"
+   },
+   "category": {
+    "_id": "cat-generaatorid"
+   }
+  },
+  {
+   "_id": "p065",
+   "slug": "aflatek-dg12000se-pro",
+   "name": "aflatek-dg12000se-pro",
+   "price": 2480,
+   "salePrice": null,
+   "isOnSale": false,
+   "brand": {
+    "_id": "brand-aflatek"
+   },
+   "category": {
+    "_id": "cat-generaatorid"
+   }
+  },
+  {
+   "_id": "p066",
+   "slug": "aflatek-dg7000se-pro",
+   "name": "aflatek-dg7000se-pro",
+   "price": 1426,
+   "salePrice": null,
+   "isOnSale": false,
+   "brand": {
+    "_id": "brand-aflatek"
+   },
+   "category": {
+    "_id": "cat-generaatorid"
+   }
+  },
+  {
+   "_id": "p067",
+   "slug": "aflatek-dgw80000se-ats",
+   "name": "aflatek-dgw80000se-ats",
+   "price": 13640,
+   "salePrice": null,
+   "isOnSale": false,
+   "brand": {
+    "_id": "brand-aflatek"
+   },
+   "category": {
+    "_id": "cat-generaatorid"
+   }
+  },
+  {
+   "_id": "p068",
+   "slug": "aflatek-dwg16500se-ats",
+   "name": "aflatek-dwg16500se-ats",
+   "price": 6696,
+   "salePrice": null,
+   "isOnSale": false,
+   "brand": {
+    "_id": "brand-aflatek"
+   },
+   "category": {
+    "_id": "cat-generaatorid"
+   }
+  },
+  {
+   "_id": "p069",
+   "slug": "aflatek-dwg28000se-ats",
+   "name": "aflatek-dwg28000se-ats",
+   "price": 7688,
+   "salePrice": null,
+   "isOnSale": false,
+   "brand": {
+    "_id": "brand-aflatek"
+   },
+   "category": {
+    "_id": "cat-generaatorid"
+   }
+  },
+  {
+   "_id": "p070",
+   "slug": "aflatek-gg10000e",
+   "name": "aflatek-gg10000e",
+   "price": 1054,
+   "salePrice": null,
+   "isOnSale": false,
+   "brand": {
+    "_id": "brand-aflatek"
+   },
+   "category": {
+    "_id": "cat-generaatorid"
+   }
+  },
+  {
+   "_id": "p071",
+   "slug": "aflatek-gg3000",
+   "name": "aflatek-gg3000",
+   "price": 434,
+   "salePrice": null,
+   "isOnSale": false,
+   "brand": {
+    "_id": "brand-aflatek"
+   },
+   "category": {
+    "_id": "cat-generaatorid"
+   }
+  },
+  {
+   "_id": "p072",
+   "slug": "aflatek-gg7500e-pro",
+   "name": "aflatek-gg7500e-pro",
+   "price": 992,
+   "salePrice": null,
+   "isOnSale": false,
+   "brand": {
+    "_id": "brand-aflatek"
+   },
+   "category": {
+    "_id": "cat-generaatorid"
+   }
+  },
+  {
+   "_id": "p073",
+   "slug": "terra-grid-e35",
+   "name": "terra-grid-e35",
+   "price": 7.44,
+   "salePrice": null,
+   "isOnSale": false,
+   "brand": {
+    "_id": "brand-terra-grid"
+   },
+   "category": {
+    "_id": "cat-murukarjed"
+   }
+  },
+  {
+   "_id": "p074",
+   "slug": "terra-grid-e35-marker-suur",
+   "name": "terra-grid-e35-marker-suur",
+   "price": 3.22,
+   "salePrice": null,
+   "isOnSale": false,
+   "brand": {
+    "_id": "brand-terra-grid"
+   },
+   "category": {
+    "_id": "cat-murukarjed"
+   }
+  },
+  {
+   "_id": "p075",
+   "slug": "terra-grid-e35-marker-vaike",
+   "name": "terra-grid-e35-marker-vaike",
+   "price": 1.18,
+   "salePrice": null,
+   "isOnSale": false,
+   "brand": {
+    "_id": "brand-terra-grid"
+   },
+   "category": {
+    "_id": "cat-murukarjed"
+   }
+  },
+  {
+   "_id": "p076",
+   "slug": "terra-grid-e35",
+   "name": "terra-grid-e35",
+   "price": 55.8,
+   "salePrice": null,
+   "isOnSale": false,
+   "brand": {
+    "_id": "brand-terra-grid"
+   },
+   "category": {
+    "_id": "cat-murukarjed"
+   }
+  },
+  {
+   "_id": "p077",
+   "slug": "terra-grid-rc40",
+   "name": "terra-grid-rc40",
+   "price": 22.32,
+   "salePrice": null,
+   "isOnSale": false,
+   "brand": {
+    "_id": "brand-terra-grid"
+   },
+   "category": {
+    "_id": "cat-murukarjed"
+   }
+  },
+  {
+   "_id": "p078",
+   "slug": "terra-grid-rc40-marker",
+   "name": "terra-grid-rc40-marker",
+   "price": 1.18,
+   "salePrice": null,
+   "isOnSale": false,
+   "brand": {
+    "_id": "brand-terra-grid"
+   },
+   "category": {
+    "_id": "cat-murukarjed"
+   }
+  },
+  {
+   "_id": "p079",
+   "slug": "loncin-xwolf-1000l-eps",
+   "name": "loncin-xwolf-1000l-eps",
+   "price": 9995,
+   "salePrice": null,
+   "isOnSale": false,
+   "brand": {
+    "_id": "brand-loncin"
+   },
+   "category": {
+    "_id": "cat-atv"
+   }
+  },
+  {
+   "_id": "p080",
+   "slug": "loncin-xwolf-1000l-mud-eps",
+   "name": "loncin-xwolf-1000l-mud-eps",
+   "price": 11900,
+   "salePrice": null,
+   "isOnSale": false,
+   "brand": {
+    "_id": "brand-loncin"
+   },
+   "category": {
+    "_id": "cat-atv"
+   }
+  },
+  {
+   "_id": "p081",
+   "slug": "loncin-xwolf-300",
+   "name": "loncin-xwolf-300",
+   "price": 3900,
+   "salePrice": null,
+   "isOnSale": false,
+   "brand": {
+    "_id": "brand-loncin"
+   },
+   "category": {
+    "_id": "cat-atv"
+   }
+  },
+  {
+   "_id": "p082",
+   "slug": "loncin-xwolf-550l-eps",
+   "name": "loncin-xwolf-550l-eps",
+   "price": 5490,
+   "salePrice": 5000,
+   "isOnSale": false,
+   "brand": {
+    "_id": "brand-loncin"
+   },
+   "category": {
+    "_id": "cat-atv"
+   }
+  },
+  {
+   "_id": "p083",
+   "slug": "loncin-xwolf-550l-eps-t3b-talvepakett",
+   "name": "loncin-xwolf-550l-eps-t3b-talvepakett",
+   "price": 5995,
+   "salePrice": null,
+   "isOnSale": false,
+   "brand": {
+    "_id": "brand-loncin"
+   },
+   "category": {
+    "_id": "cat-atv"
+   }
+  },
+  {
+   "_id": "p084",
+   "slug": "loncin-xwolf-550l-eps-work-combo",
+   "name": "loncin-xwolf-550l-eps-work-combo",
+   "price": 6995,
+   "salePrice": null,
+   "isOnSale": false,
+   "brand": {
+    "_id": "brand-loncin"
+   },
+   "category": {
+    "_id": "cat-atv"
+   }
+  },
+  {
+   "_id": "p085",
+   "slug": "loncin-xwolf-550s-eps",
+   "name": "loncin-xwolf-550s-eps",
+   "price": 6490,
+   "salePrice": null,
+   "isOnSale": false,
+   "brand": {
+    "_id": "brand-loncin"
+   },
+   "category": {
+    "_id": "cat-atv"
+   }
+  },
+  {
+   "_id": "p086",
+   "slug": "loncin-xwolf-700l-eps-t3b-3-in1-work-combo",
+   "name": "loncin-xwolf-700l-eps-t3b-3-in1-work-combo",
+   "price": 7995,
+   "salePrice": null,
+   "isOnSale": false,
+   "brand": {
+    "_id": "brand-loncin"
+   },
+   "category": {
+    "_id": "cat-atv"
+   }
+  },
+  {
+   "_id": "p087",
+   "slug": "loncin-xwolf-700l-eps-t3b-talvepakett",
+   "name": "loncin-xwolf-700l-eps-t3b-talvepakett",
+   "price": 7490,
+   "salePrice": null,
+   "isOnSale": false,
+   "brand": {
+    "_id": "brand-loncin"
+   },
+   "category": {
+    "_id": "cat-atv"
+   }
+  },
+  {
+   "_id": "p088",
+   "slug": "loncin-xwolf-700l-mud-eps-t3b-talvepakett",
+   "name": "loncin-xwolf-700l-mud-eps-t3b-talvepakett",
+   "price": 8990,
+   "salePrice": null,
+   "isOnSale": false,
+   "brand": {
+    "_id": "brand-loncin"
+   },
+   "category": {
+    "_id": "cat-atv"
+   }
+  },
+  {
+   "_id": "p089",
+   "slug": "loncin-xwolf-700l-muddy-eps-t3b-talvepakett",
+   "name": "loncin-xwolf-700l-muddy-eps-t3b-talvepakett",
+   "price": 7990,
+   "salePrice": null,
+   "isOnSale": false,
+   "brand": {
+    "_id": "brand-loncin"
+   },
+   "category": {
+    "_id": "cat-atv"
+   }
+  },
+  {
+   "_id": "p090",
+   "slug": "loncin-lx700u-2-eps",
+   "name": "loncin-lx700u-2-eps",
+   "price": 7995.52,
+   "salePrice": null,
+   "isOnSale": false,
+   "brand": {
+    "_id": "brand-loncin"
+   },
+   "category": {
+    "_id": "cat-utv"
+   }
+  },
+  {
+   "_id": "p091",
+   "slug": "aflatek-silent-10-1",
+   "name": "aflatek-silent-10-1",
+   "price": 148.8,
+   "salePrice": null,
+   "isOnSale": false,
+   "brand": {
+    "_id": "brand-aflatek"
+   },
+   "category": {
+    "_id": "cat-kompressorid"
+   }
+  },
+  {
+   "_id": "p092",
+   "slug": "aflatek-silent-100-3",
+   "name": "aflatek-silent-100-3",
+   "price": 508.4,
+   "salePrice": null,
+   "isOnSale": false,
+   "brand": {
+    "_id": "brand-aflatek"
+   },
+   "category": {
+    "_id": "cat-kompressorid"
+   }
+  },
+  {
+   "_id": "p093",
+   "slug": "aflatek-silent-6-1",
+   "name": "aflatek-silent-6-1",
+   "price": 142.6,
+   "salePrice": null,
+   "isOnSale": false,
+   "brand": {
+    "_id": "brand-aflatek"
+   },
+   "category": {
+    "_id": "cat-kompressorid"
+   }
+  },
+  {
+   "_id": "p094",
+   "slug": "aflatek-silentpro-10-1",
+   "name": "aflatek-silentpro-10-1",
+   "price": 210.8,
+   "salePrice": null,
+   "isOnSale": false,
+   "brand": {
+    "_id": "brand-aflatek"
+   },
+   "category": {
+    "_id": "cat-kompressorid"
+   }
+  },
+  {
+   "_id": "p095",
+   "slug": "aflatek-silentpro-100-3",
+   "name": "aflatek-silentpro-100-3",
+   "price": 746.48,
+   "salePrice": null,
+   "isOnSale": false,
+   "brand": {
+    "_id": "brand-aflatek"
+   },
+   "category": {
+    "_id": "cat-kompressorid"
+   }
+  },
+  {
+   "_id": "p096",
+   "slug": "aflatek-silentpro-300-6",
+   "name": "aflatek-silentpro-300-6",
+   "price": 1488,
+   "salePrice": null,
+   "isOnSale": false,
+   "brand": {
+    "_id": "brand-aflatek"
+   },
+   "category": {
+    "_id": "cat-kompressorid"
+   }
+  },
+  {
+   "_id": "p097",
+   "slug": "aflatek-silentpro-50-1-up",
+   "name": "aflatek-silentpro-50-1-up",
+   "price": 316.2,
+   "salePrice": null,
+   "isOnSale": false,
+   "brand": {
+    "_id": "brand-aflatek"
+   },
+   "category": {
+    "_id": "cat-kompressorid"
+   }
+  },
+  {
+   "_id": "p098",
+   "slug": "shantui-dh10m",
+   "name": "shantui-dh10m",
+   "price": null,
+   "salePrice": null,
+   "isOnSale": false,
+   "brand": {
+    "_id": "brand-shantui"
+   },
+   "category": {
+    "_id": "cat-buldooserid"
+   }
+  },
+  {
+   "_id": "p099",
+   "slug": "shantui-dh13m",
+   "name": "shantui-dh13m",
+   "price": null,
+   "salePrice": null,
+   "isOnSale": false,
+   "brand": {
+    "_id": "brand-shantui"
+   },
+   "category": {
+    "_id": "cat-buldooserid"
+   }
+  },
+  {
+   "_id": "p100",
+   "slug": "shantui-sfe20-li",
+   "name": "shantui-sfe20-li",
+   "price": null,
+   "salePrice": null,
+   "isOnSale": false,
+   "brand": {
+    "_id": "brand-shantui"
+   },
+   "category": {
+    "_id": "cat-kahveltostukid"
+   }
+  },
+  {
+   "_id": "p101",
+   "slug": "shantui-sr07",
+   "name": "shantui-sr07",
+   "price": null,
+   "salePrice": null,
+   "isOnSale": false,
+   "brand": {
+    "_id": "brand-shantui"
+   },
+   "category": {
+    "_id": "cat-tihendajad"
+   }
+  },
+  {
+   "_id": "p102",
+   "slug": "shantui-srd017",
+   "name": "shantui-srd017",
+   "price": null,
+   "salePrice": null,
+   "isOnSale": false,
+   "brand": {
+    "_id": "brand-shantui"
+   },
+   "category": {
+    "_id": "cat-tihendajad"
+   }
+  },
+  {
+   "_id": "p103",
+   "slug": "shantui-srd03",
+   "name": "shantui-srd03",
+   "price": null,
+   "salePrice": null,
+   "isOnSale": false,
+   "brand": {
+    "_id": "brand-shantui"
+   },
+   "category": {
+    "_id": "cat-tihendajad"
+   }
+  },
+  {
+   "_id": "p104",
+   "slug": "shantui-srk03",
+   "name": "shantui-srk03",
+   "price": null,
+   "salePrice": null,
+   "isOnSale": false,
+   "brand": {
+    "_id": "brand-shantui"
+   },
+   "category": {
+    "_id": "cat-tihendajad"
+   }
+  },
+  {
+   "_id": "p105",
+   "slug": "shantui-srk04",
+   "name": "shantui-srk04",
+   "price": null,
+   "salePrice": null,
+   "isOnSale": false,
+   "brand": {
+    "_id": "brand-shantui"
+   },
+   "category": {
+    "_id": "cat-tihendajad"
+   }
+  },
+  {
+   "_id": "p106",
+   "slug": "shantui-sg15-c6",
+   "name": "shantui-sg15-c6",
+   "price": null,
+   "salePrice": null,
+   "isOnSale": false,
+   "brand": {
+    "_id": "brand-shantui"
+   },
+   "category": {
+    "_id": "cat-teehoovlid"
+   }
+  }
+ ]
+}

@@ -4,9 +4,9 @@
           <meta charset="utf-8">
           <meta name="viewport" content="width=device-width, initial-scale=1">
           <link rel="icon" type="image/svg+xml" href="/assets/public/favicon/favicon.svg">
-          <link rel="stylesheet" href="/styles.css?v=20261202-ru1">
-          <link rel="stylesheet" href="/breakpoint.css?v=20261202-ru1">
-          <link rel="stylesheet" href="/all-products.css">
+          <link rel="stylesheet" href="/styles.css?v=20261209-lang2">
+          <link rel="stylesheet" href="/breakpoint.css?v=20261209-pg2">
+          <link rel="stylesheet" href="/all-products.css?v=20261209-pg1">
           <link rel="stylesheet" href="/pages.css">
           <title data-i18n-title="catalogueMetaTitle">All Equipment | ETR Tehnika</title>
           <meta name="description" content="Browse ETR Tehnika machinery and filter equipment by category, brand and price." data-i18n-content="catalogueMetaDescription">
@@ -34,6 +34,9 @@
                <symbol id="chevron-right" viewBox="0 0 5 8">
                     <path d="M0 7.40864.624277 8 4.22268 4.59136 3.59841 4l-.43686.41382z"></path>
                     <path d="M4.22268 4.59136 4.84696 4l-.62428-.59136L3.59841 4zM0 .591357 3.16155 3.58618 3.59841 4l.62427-.59136L.624277 0z"></path>
+               </symbol>
+               <symbol id="filters" viewBox="0 0 11 11">
+                    <path d="M0 1.83333H3.05556M3.05556 1.83333H11M3.05556 1.83333V0M3.05556 1.83333V3.66667M0 5.5H7.94444M7.94444 5.5H11M7.94444 5.5V3.66667M7.94444 5.5V7.33333M0 9.16667H4.27778M4.27778 9.16667H11M4.27778 9.16667V7.33333M4.27778 9.16667V11" fill="none" stroke="currentColor"/>
                </symbol>
                <symbol id="check" viewBox="0 0 7 6">
                     <path d="M2.64273 5.67885 0 3.04905l.694739-.70854 1.947991 1.9485L6.30526 0 7 .694919z"/>
@@ -191,26 +194,30 @@
                          </div>
                     </div>
                </div>
-               <button class="button" data-i18n="applyFilters">Apply Filters</button>
+               <div class="foot">
+                    <button class="button" data-i18n="applyFilters">Apply Filters</button>
+               </div>
           </div>
 
           <section class="ch grey-section g52" id="shop-all-grid">
                <div class="sticky-wrap">
                     <div class="content fr jsb">
-                         <button class="button" id="show-filters" type="button" data-i18n="showFilters">Show Filters</button>
-                         <div class="fr g32">
-                              <div class="fr act-filter-wrap g6">
-                                   <button class="filter-display fr g10">
-                                        <svg viewBox="0 0 9 9" fill="currentColor">
-                                             <use href="#plus"></use>
-                                        </svg>
-                                        Excavators
-                                   </button>
-                              </div>
-                              <span class="ammount">14 Equipment</span>
+                         <div class="fr g8 quick-filters">
+                              <button class="button fr g10" id="show-filters" type="button">
+                                   <svg width="11" height="11" viewBox="0 0 11 11" aria-hidden="true"><use href="#filters"></use></svg>
+                                   <span data-i18n="showFilters">Show Filters</span>
+                              </button>
+                              <div id="quick-category" class="quick-filter"></div>
+                              <div id="quick-brands" class="quick-filter"></div>
                          </div>
+                         <div id="catalogue-sort"></div>
                     </div>
                     <div class="bottom"></div>
+               </div>
+               <div class="active-filters" id="active-filters" aria-hidden="true" inert>
+                    <div class="inner">
+                         <div class="fr act-filter-wrap g6"></div>
+                    </div>
                </div>
                <div class="fc g36">
                     <div class="shop-all-grid" id="catalogue-products">
@@ -321,10 +328,7 @@
                               </div>
                          </a>
                     </div>
-                    <div class="fr jsb align as">
-                         <span class="load-ammount">Loaded 3 of 17 equipment</span>
-                          <button class="button" id="catalogue-load-more" type="button" data-i18n="loadMore">Load More</button>
-                    </div>
+                    <div class="pagination fr" id="catalogue-pagination" role="navigation" aria-label="Pagination" hidden></div>
                </div>
           </section>
 
@@ -419,9 +423,13 @@
                </div>
           </footer>
 
-     <script src="/listing-pages.js?v=20261202-ru1" defer></script>
-     <script src="/catalogue-page.js?v=20261202-ru2" defer></script>
-     <script src="/nav.js?v=20261202-ru3" defer></script>
+     <script src="/listing-pages.js?v=20261209-cats1" defer></script>
+     <script src="/catalogue-filters.js?v=20261209-cats1" defer></script>
+     <script src="/catalogue-specs.js?v=20261209-specs1" defer></script>
+     <script src="/dropdown.js?v=20261209-nocount" defer></script>
+     <script src="/pagination.js?v=20261209-pg1" defer></script>
+     <script src="/catalogue-page.js?v=20261209-round1" defer></script>
+     <script src="/nav.js?v=20261209-otsi1" defer></script>
 
        <script>
 /* Legacy map code is intentionally disabled on the catalogue page.

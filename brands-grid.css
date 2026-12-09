@@ -1,0 +1,19 @@
+#brands-section .brands-wrap {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  width: 100%;
+  margin: 0;
+  gap: 4px;
+}
+#brands-section .brands-wrap .brand {
+  height: 64px;
+  background: #f2f2f2;
+  border-radius: 2px;
+}
+#brands-section .brands-wrap .brand img { opacity: .9; filter: none; max-width: 100%; }
+#brands-section .brands-wrap .brand img.danrec { width: 86px; }
+#brands-section .brands-wrap .brand img.bertz { width: 67px; filter: brightness(0); }
+#brands-section .brands-wrap .brand:focus-visible { outline: 2px solid var(--blue); outline-offset: 2px; }
+@media (max-width: 770px) {
+  #brands-section .brands-wrap { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+}

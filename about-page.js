@@ -43,19 +43,6 @@
             phoneHref: '+3725547367',
             phone: '+372 5547367',
             email: 'Maris.Ristal@etrtehnika.ee'
-        },
-        {
-            name: 'Ave Pärn',
-            image: '/assets/Ave.png',
-            teamKey: 'teamProductSales',
-            team: 'Product & Sales',
-            descriptionKey: 'teamAveDescription',
-            description: 'Ave Pärn handles product and sales enquiries, assisting customers with equipment selection, information, and purchase arrangements.',
-            roleKey: 'teamProductSalesRole',
-            role: 'Product & Sales Manager',
-            phoneHref: '+3725571526',
-            phone: '+372 5571526',
-            email: 'Ave.parn@etrtehnika.ee'
         }
     ];
 

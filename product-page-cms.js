@@ -26,7 +26,11 @@
           'cat-pealesoiduteed': 'access-ramps',
           'cat-pinnasekaitsematid': 'protection-mats',
           'cat-puidutoo': 'woodworking',
-          'cat-utv': 'utvs'
+          'cat-utv': 'utvs',
+          'cat-buldooserid': 'bulldozers',
+          'cat-kahveltostukid': 'forklifts',
+          'cat-tihendajad': 'compactors',
+          'cat-teehoovlid': 'motor-graders'
      });
 
      const CATEGORY_FILTER_ALIASES = Object.freeze({
@@ -80,6 +84,7 @@
                alt,
                "url": asset->url
           },
+          "thumbnail": thumbnails.asset->url,
           "brochure": brochure.asset->{
                url,
                originalFilename,
@@ -363,9 +368,8 @@
      function formatPrice(amount) {
           return typeof amount === 'number' && Number.isFinite(amount)
                ? `€${new Intl.NumberFormat(currentLanguage() === 'et' ? 'et-EE' : currentLanguage() === 'ru' ? 'ru-RU' : 'en-IE', {
-                    minimumFractionDigits: 2,
-                    maximumFractionDigits: 2
-               }).formatToParts(amount).map(part => part.type === 'decimal' ? '.' : part.value).join('')}`
+                    maximumFractionDigits: 0
+               }).format(amount)}`
                : productWords().priceOnRequest;
      }
 
@@ -500,17 +504,6 @@
                     opacity: 1;
                }
 
-               @media (prefers-reduced-motion: reduce) {
-                    .etr-skeleton,
-                    main.prod .image-wrap.etr-image-loading::after {
-                         animation: none;
-                    }
-
-                    main.prod .image-wrap .etr-product-image,
-                    main.prod .image-wrap.etr-image-loading::after {
-                         transition-duration: 0ms;
-                    }
-               }
           `;
 
           document.head.appendChild(style);
@@ -572,7 +565,9 @@
 
           if (!imageWrap) return;
 
-          const url = product.images?.find(item => item.url)?.url;
+          // Prefer the product's Sanity thumbnail; fall back to the first gallery image.
+          const thumbnail = /^https:\/\//i.test(product.thumbnail || '') ? product.thumbnail : '';
+          const url = thumbnail || product.images?.find(item => item.url)?.url;
 
           if (!url) {
                imageWrap.classList.add('etr-image-loaded');
@@ -621,14 +616,14 @@
         SPECIFICATIONS
      ============================================================ */
 
-     function getSpecGroups(product) {
+     function getSpecGroups(product, language = currentLanguage()) {
           const groups = [];
 
           for (const [groupIndex, group] of (product.technicalInfo || []).entries()) {
                const tables = group.tables || [];
 
                const table =
-                    tables.find(item => item.language === currentLanguage() && item.rows?.length) ||
+                    tables.find(item => item.language === language && item.rows?.length) ||
                     tables.find(item => item.language === 'et' && item.rows?.length) ||
                     tables.find(item => item.language === 'en' && item.rows?.length) ||
                     tables.find(item => item.rows?.length);
@@ -637,7 +632,7 @@
 
                const rows = [];
 
-               for (const row of table.rows || []) {
+               for (const [rowIndex, row] of (table.rows || []).entries()) {
                     const [firstCell, secondCell] = row.cells || [];
                     const firstValue = String(firstCell ?? '').trim();
                     const secondValue = String(secondCell ?? '').trim();
@@ -651,7 +646,7 @@
                     if (
                          value && (
                               ['n a', 'none', 'null'].includes(normalize(value)) ||
-                              value === '-'
+                              /^[-–—]$/.test(value)
                          )
                     ) {
                          continue;
@@ -660,7 +655,9 @@
                     rows.push({
                          label,
                          value,
-                         valueOnly
+                         valueOnly,
+                         // Source position: the same row in another language's table.
+                         position: `${groupIndex}:${rowIndex}:${table.rows.length}`
                     });
                }
 
@@ -675,26 +672,36 @@
           return groups;
      }
 
-     function getSpecs(product) {
-          return getSpecGroups(product)
+     function getSpecs(product, language) {
+          return getSpecGroups(product, language)
                .flatMap(group => group.rows)
                .filter(spec => spec.label && spec.value);
      }
 
      function getHeroStats(product, specs) {
-          const words = productWords();
           const selected = [];
           const used = new Set();
+          const shownValues = new Set();
+
+          // Numbers identify a value across formats ("118 kW" and "118" are the same stat).
+          const valueKey = value => (String(value).match(/\d+(?:[.,]\d+)?/g) || []).join('|') || normalize(value);
+
+          const add = spec => {
+               if (!spec || selected.length >= 3) return;
+               if (used.has(normalize(spec.label)) || shownValues.has(valueKey(spec.value))) return;
+
+               selected.push(spec);
+               used.add(normalize(spec.label));
+               shownValues.add(valueKey(spec.value));
+          };
 
           const feature = product.mainFeature;
 
           if (feature?.value && localized(feature.label)) {
-               selected.push({
+               add({
                     label: localized(feature.label),
                     value: String(feature.value)
                });
-
-               used.add(normalize(localized(feature.label)));
           }
 
           const preferred = [
@@ -715,38 +722,33 @@
                'travel speed'
           ];
 
+          // Preferred labels are English: find the row in the English table, then show
+          // the same row from the current language's table (only when the tables line up).
+          const english = currentLanguage() === 'en' ? specs : getSpecs(product, 'en');
+          // The main feature's English label, so its table row is not repeated in another unit.
+          const featureLabel = normalize(Array.isArray(feature?.label)
+               ? feature.label.find(item => item.language === 'en')?.value
+               : feature?.label);
+          const local = spec => currentLanguage() === 'en'
+               ? spec
+               : specs.find(item => item.position === spec.position);
+
           for (const name of preferred) {
                if (selected.length >= 3) break;
 
-               const candidate = specs.find(spec => {
-                    return normalize(spec.label) === name &&
-                         !used.has(normalize(spec.label));
-               });
+               const match = english.find(spec => normalize(spec.label) === name && name !== featureLabel);
 
-               if (!candidate) continue;
-
-               selected.push(candidate);
-               used.add(normalize(candidate.label));
+               add(match && local(match));
           }
 
           for (const spec of specs) {
                if (selected.length >= 3) break;
-
-               if (used.has(normalize(spec.label))) continue;
                if (spec.value.length > 50) continue;
 
-               selected.push(spec);
-               used.add(normalize(spec.label));
+               add(spec);
           }
 
-          while (selected.length < 3) {
-               selected.push({
-                    label: words.specification,
-                    value: words.toBeConfirmed
-               });
-          }
-
-          return selected.slice(0, 3);
+          return selected;
      }
 
      /* ============================================================
@@ -789,6 +791,7 @@
                product.salePrice < product.price;
 
           const price = onSale ? product.salePrice : product.price;
+          const hasPrice = typeof price === 'number' && Number.isFinite(price);
 
           if (content) {
                content.innerHTML = `
@@ -800,7 +803,7 @@
 
                     <p class="sub">${escapeHTML(description)}</p>
 
-                    <div class="fr price-wrap${onSale ? ' promotion' : ''}">
+                    <div class="fr price-wrap${onSale ? ' promotion' : ''}${hasPrice ? '' : ' on-request'}">
                          <p>
                               ${escapeHTML(formatPrice(price))}
                               ${onSale ? `
@@ -809,7 +812,7 @@
                                    </s>
                               ` : ''}
                          </p>
-                         <span>${words.vat}</span>
+                         ${hasPrice ? `<span>${words.vat}</span>` : ''}
                     </div>
 
                     ${getHeroStats(product, specs).map(spec => `
@@ -1377,7 +1380,7 @@ function renderMedia(product) {
                grid.innerHTML = attachments.slice(0, visible).map(item => `
                     <div class="attachment card" data-addon="${escapeHTML(item.key)}">
                          <img
-                              src="${escapeHTML(item.image || '/assets/avatar.png')}"
+                              src="${escapeHTML(item.image || '/assets/placeholder-1.png')}"
                               alt="${escapeHTML(item.name)}"
                               loading="lazy"
                               decoding="async"
@@ -1595,9 +1598,7 @@ function renderMedia(product) {
 
                window.scrollTo({
                     top: Math.max(0, top),
-                    behavior: matchMedia('(prefers-reduced-motion: reduce)').matches
-                         ? 'instant'
-                         : 'smooth'
+                    behavior: 'smooth'
                });
 
                history.replaceState(null, '', selector);

@@ -47,6 +47,11 @@ main {
                }
           }
 
+          /* "Price on request": muted, no VAT line */
+          .price-wrap.on-request p {
+               color: var(--text);
+          }
+
           h1 {
                font-size: 18px;
                line-height: 1.5;
@@ -498,13 +503,6 @@ body.media-lightbox-open {
      .media-lightbox-button {
           width: 38px;
           height: 38px;
-     }
-}
-
-@media (prefers-reduced-motion: reduce) {
-     .media-enlarge-button,
-     .media-lightbox-button {
-          transition: none;
      }
 }
 
@@ -1088,6 +1086,32 @@ label {
 }
 
 @media (max-width: 770px) {
+     /* Main product image: full-bleed, flush with the top; smaller gap below. */
+     main.prod.ch {
+          padding-top: 0;
+          padding-inline: 0 !important;
+
+          .content-wrap {
+               padding-inline: var(--ch);
+          }
+
+          .image-wrap {
+               margin-bottom: calc(var(--g32) - var(--g60));
+               border-radius: 0;
+          }
+     }
+
+     /* Main product image: natural aspect ratio once loaded (no crop, no stretch). */
+     main.prod .image-wrap.etr-image-loaded:has(.etr-product-image) {
+          aspect-ratio: auto;
+          min-height: 0;
+
+          picture, img {
+               width: 100%;
+               height: auto;
+          }
+     }
+
       /* ============================================================
           MEET THE TEAM
      ============================================================ */

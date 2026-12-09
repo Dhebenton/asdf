@@ -4,8 +4,10 @@
           <meta charset="utf-8">
           <meta name="viewport" content="width=device-width, initial-scale=1">
           <link rel="icon" type="image/svg+xml" href="/assets/public/favicon/favicon.svg">
-          <link rel="stylesheet" href="/styles.css?v=20261202-ru1">
-          <link rel="stylesheet" href="/breakpoint.css?v=20261202-ru1">
+          <link rel="stylesheet" href="/styles.css?v=20261209-lang2">
+          <link rel="stylesheet" href="/breakpoint.css?v=20261209-pg2">
+          <link rel="stylesheet" href="/service-map.css">
+          <link rel="stylesheet" href="/brands-grid.css">
           <title>ETR Tehnika</title>
           <meta name="description" content="">
           <link href="https://unpkg.com/maplibre-gl@5.12.0/dist/maplibre-gl.css" rel="stylesheet">
@@ -45,10 +47,10 @@
                     <div class="links-wrap">
                          <div class="links fr g24">
                               <a href="/pages/all-products.html" data-i18n="navMachinery">Machinery</a>
+                              <a href="/pages/categories.html" data-i18n="navCategories">Categories</a>
                               <a href="/pages/all-brands.html" data-i18n="navBrands">Brands</a>
                               <a href="/pages/all-industries.html" data-i18n="navIndustries">Industries</a>
                               <a href="/pages/service-warranty.html" data-i18n="navServicing">Servicing</a>
-                              <a href="/pages/about.html" data-i18n="navAbout">About Us</a>
                               <a href="/pages/contact.html" data-i18n="navContact">Contact</a>
                          </div>
                     </div>
@@ -84,11 +86,11 @@
                     </div>
                     <div class="link fc">
                          <a href="/pages/all-products.html" data-i18n="navMachinery">Machinery</a>
+                         <a href="/pages/categories.html" data-i18n="navCategories">Categories</a>
                          <a href="/pages/all-brands.html" data-i18n="navBrands">Brands</a>
                          <a href="/pages/all-industries.html" data-i18n="navIndustries">Industries</a>
                          <a href="/pages/service-warranty.html" data-i18n="navServicing">Servicing</a>
                          <a href="/pages/financing-options.html" data-i18n="navFinance">Finance</a>
-                         <a href="/pages/about.html" data-i18n="navAbout">About Us</a>
                          <a href="/pages/contact.html" data-i18n="navContact">Contact</a>
                     </div>
                     <a href="/pages/contact.html" class="button" data-i18n="navMessage">Send Us A Message</a>
@@ -168,23 +170,23 @@
                     <svg class="mobile-yes" viewBox="0 0 5 8" fill="currentColor"><use href="#chevron-right"></use></svg>
                </div>
           </a>
-          <a href="/pages/all-products.html?category=utvs" class="card">
-               <picture>
-                    <img src="/assets/utv-category.avif" loading="lazy" decoding="async">
-               </picture>
-               <span data-i18n="categoryUtvs">UTVs</span>
-               <h3 data-i18n="categoryUtvsDescription">Transport, Work & Utility</h3>
-               <div class="arrow fr jc">
-                    <svg class="mobile-no" viewBox="0 0 11 7" fill="currentColor"><use href="#arrow-right"></use></svg>
-                    <svg class="mobile-yes" viewBox="0 0 5 8" fill="currentColor"><use href="#chevron-right"></use></svg>
-               </div>
-          </a>
           <a href="/pages/all-products.html?category=atvs" class="card">
                <picture>
                     <img src="/assets/atv-category.avif" loading="lazy" decoding="async">
                </picture>
                <span data-i18n="categoryAtvs">ATVs</span>
                <h3 data-i18n="categoryAtvsDescription">All-Terrain Work & Exploration</h3>
+               <div class="arrow fr jc">
+                    <svg class="mobile-no" viewBox="0 0 11 7" fill="currentColor"><use href="#arrow-right"></use></svg>
+                    <svg class="mobile-yes" viewBox="0 0 5 8" fill="currentColor"><use href="#chevron-right"></use></svg>
+               </div>
+          </a>
+          <a href="/pages/all-products.html?category=bulldozers" class="card">
+               <picture>
+                    <img src="/assets/bulldozer-category.webp" loading="lazy" decoding="async">
+               </picture>
+               <span data-i18n="categoryBulldozers">Bulldozers</span>
+               <h3 data-i18n="categoryBulldozersDescription">Earthmoving, Grading &amp; Clearing</h3>
                <div class="arrow fr jc">
                     <svg class="mobile-no" viewBox="0 0 11 7" fill="currentColor"><use href="#arrow-right"></use></svg>
                     <svg class="mobile-yes" viewBox="0 0 5 8" fill="currentColor"><use href="#chevron-right"></use></svg>
@@ -201,15 +203,15 @@
                     <svg class="mobile-yes" viewBox="0 0 5 8" fill="currentColor"><use href="#chevron-right"></use></svg>
                </div>
           </a>
-          <a href="/pages/all-products.html?category=generators" class="card">
+          <a href="/pages/all-products.html?category=forklifts" class="card">
                <picture>
-                    <img src="/assets/generator-category.avif" loading="lazy" decoding="async">
+                    <img src="/assets/forklift-category.webp" loading="lazy" decoding="async">
                </picture>
-               <span data-i18n="categoryGenerators">Generators</span>
-               <h3 data-i18n="categoryGeneratorsDescription">Reliable Power Anywhere</h3>
+               <span data-i18n="categoryForklifts">Forklifts</span>
+               <h3 data-i18n="categoryForkliftsDescription">Lifting, Loading &amp; Warehousing</h3>
                <div class="arrow fr jc">
-                    <svg class="mobile-yes" viewBox="0 0 5 8" fill="currentColor"><use href="#chevron-right"></use></svg>
                     <svg class="mobile-no" viewBox="0 0 11 7" fill="currentColor"><use href="#arrow-right"></use></svg>
+                    <svg class="mobile-yes" viewBox="0 0 5 8" fill="currentColor"><use href="#chevron-right"></use></svg>
                </div>
           </a>
      </section>
@@ -220,14 +222,14 @@
                <a href="/pages/all-products.html?brand=Aflatek" class="brand fr jc" data-i18n-aria-label="brandAflatekLabel" aria-label="Browse Aflatek products">
                     <img class="aflatek" src="/assets/aflatek.svg" alt="Aflatek" decoding="async" loading="lazy" />
                </a>
-               <a href="/pages/all-products.html?brand=Heracles" class="brand no-tablet fr jc" data-i18n-aria-label="brandHeraclesLabel" aria-label="Browse Heracles products">
+               <a href="/pages/all-products.html?brand=Heracles" class="brand fr jc" data-i18n-aria-label="brandHeraclesLabel" aria-label="Browse Heracles products">
                     <img class="heracles" src="/assets/heracles.svg" alt="Heracles" decoding="async" loading="lazy" />
                </a>
                <a href="/pages/all-products.html?brand=Lantzmann" class="brand fr jc" data-i18n-aria-label="brandLantzmannLabel" aria-label="Browse Lantzmann products">
                     <img class="lantzman" src="/assets/lantzman.svg" alt="Lantzmann" decoding="async" loading="lazy" />
                </a>
-               <a href="/pages/all-products.html?brand=Geoworks" class="brand fr jc" data-i18n-aria-label="brandGeoworksLabel" aria-label="Browse Geoworks products">
-                    <img class="geoworks" src="/assets/geoworks.svg" alt="Geoworks" decoding="async" loading="lazy" />
+               <a href="/pages/all-products.html?brand=Danrec" class="brand fr jc" data-i18n-aria-label="brandDanrecLabel" aria-label="Browse Danrec products">
+                    <img class="danrec" src="/assets/danrec.svg" alt="Danrec" decoding="async" loading="lazy" />
                </a>
                <a href="/pages/all-products.html?brand=Shantui" class="brand fr jc" data-i18n-aria-label="brandShantuiLabel" aria-label="Browse Shantui products">
                     <img class="shantui" src="/assets/shantui.svg" alt="Shantui" decoding="async" loading="lazy" />
@@ -237,6 +239,9 @@
                </a>
                <a href="/pages/all-products.html?brand=Castloaders" class="brand fr jc" data-i18n-aria-label="brandCastloadersLabel" aria-label="Browse Castloaders products">
                     <img class="castloaders" src="/assets/castloaders.svg" alt="Castloaders" decoding="async" loading="lazy" />
+               </a>
+               <a href="/pages/all-products.html?brand=Bert%C5%BE" class="brand fr jc" aria-label="Bert&#382;">
+                    <img class="bertz" src="/assets/bertz-white.svg" alt="Bert&#382;" decoding="async" loading="lazy" />
                </a>
           </div>
      </section>
@@ -432,7 +437,7 @@
                               <p data-i18n="industryAgricultureProducts">Loaders, ATVs, UTVs, access ramps</p>
                               <svg class="yes-hmobile" viewBox="0 0 5 8" fill="currentColor"><use href="#chevron-right"></use></svg>
                          </a>
-                         <a href="/pages/all-products.html?categories=wood-chippers,loaders,utvs,generators" class="black-card">
+                         <a href="/pages/all-products.html?categories=woodworking,loaders,utvs,generators" class="black-card">
                               <div class="image-wrap fc">
                                    <picture>
                                         <img src="/assets/forest-ind.avif" loading="lazy" decocding="async">
@@ -452,7 +457,7 @@
                               <p data-i18n="industryInfrastructureProducts">Excavators, compressors, generators, protection mats</p>
                               <svg class="yes-hmobile" viewBox="0 0 5 8" fill="currentColor"><use href="#chevron-right"></use></svg>
                          </a>
-                         <a href="/pages/all-products.html?categories=mini-excavators,compact-loaders,atvs,ground-reinforcement" class="black-card">
+                         <a href="/pages/all-products.html?categories=excavators,loaders,atvs,ground-reinforcement" class="black-card">
                               <div class="image-wrap fc">
                                    <picture>
                                         <img src="/assets/lawn-ind.avif" loading="lazy" decoding="async">
@@ -493,11 +498,12 @@
                <div class="fr topp jsb">
                     <h2 data-i18n="shopHeading">Shop By Category</h2>
                     <div class="g6">
-                         <button class="tab active" data-category="excavators" data-i18n="shopExcavators">Excavators</button>
-                         <button class="tab" data-category="loaders" data-i18n="shopLoaders">Loaders</button>
-                         <button class="tab" data-category="bandsaw" data-i18n="shopBandsaws">Bandsaw Frames</button>
-                         <button class="tab" data-category="utvs" data-i18n="shopUtvs">UTV</button>
-                         <button class="tab" data-category="atvs" data-i18n="shopAtvs">ATV</button>
+                         <button class="tab active" data-category="excavators" data-i18n="categoryExcavators">Excavators</button>
+                         <button class="tab" data-category="loaders" data-i18n="categoryLoaders">Loaders</button>
+                         <button class="tab" data-category="atvs" data-i18n="categoryAtvs">ATVs</button>
+                         <button class="tab" data-category="bulldozers" data-i18n="categoryBulldozers">Bulldozers</button>
+                         <button class="tab" data-category="woodworking" data-i18n="categoryWoodworking">Woodworking</button>
+                         <button class="tab" data-category="forklifts" data-i18n="categoryForklifts">Forklifts</button>
                     </div>
                </div>
                <div data-slider data-slider-breakpoint="1024" class="fc slider g36">
@@ -621,10 +627,7 @@
                          <div class="progress-indicator fr">
                          </div>
                     </div>
-                    <div class="fr no-tablet jsb align as">
-                         <span class="load-ammount">Loading equipment…</span>
-                         <button class="button small grey" data-i18n="loadMore">Load More</button>
-                    </div>
+                    <div class="pagination fr no-tablet" id="shop-pagination" role="navigation" aria-label="Pagination" hidden></div>
                </div>
           </section>
 
@@ -749,35 +752,6 @@
                     </div>
                     <div class="fc bot g10">
                          <h3>Maris Ristal</h3>
-                         <p class="position" data-i18n="teamProductSalesRole">Product & Sales Manager</p>
-                    </div>
-               </div>
-               <div class="tra teams-card">
-                    <div class="image-wrap fr">
-                         <img src="/assets/Ave.png" alt="Ave Pärn" loading="lazy" decoding="async" />
-                         <div class="cover tra fc">
-                              <div class="fr jsb">
-                                   <span class="position" data-i18n="teamProductSales">Product & Sales</span>
-                                   <div class="icon tra fr jc">
-                                        <svg viewBox="0 0 9 9" fill="currentColor"><use href="#plus"></use></svg>
-                                   </div>
-                              </div>
-                              <p class="name heading">Ave Pärn</p>
-                              <p class="des" data-i18n="teamAveDescription">Ave Pärn handles product and sales enquiries, assisting customers with equipment selection, information, and purchase arrangements.</p>
-                              <div class="contact-wrap fr g16">
-                                   <div class="heading fc g16">
-                                        <span class="heading" data-i18n="phoneLabel">Phone:</span>
-                                        <span class="heading" data-i18n="emailLabel">Email:</span>
-                                   </div>
-                                   <div class="fc g16">
-                                        <a href="tel:+3725571526" class="ans">+372 5571526</a>
-                                        <a href="mailto:Ave.parn@etrtehnika.ee" class="ans">Ave.parn@etrtehnika.ee</a>
-                                   </div>
-                              </div>
-                         </div>
-                    </div>
-                    <div class="fc bot g10">
-                         <h3>Ave Pärn</h3>
                          <p class="position" data-i18n="teamProductSalesRole">Product & Sales Manager</p>
                     </div>
                </div>
@@ -962,7 +936,13 @@
           </section>
 
           <section id="coverage-section" class="ch fc jsb">
-               <div id="estonia-map" class="fs"></div>
+               <div id="estonia-map" class="fs">
+                    <div id="coverage-map"></div>
+                    <div class="coverage-panel-locations">
+                         <div class="coverage-location"><span class="coverage-symbol coverage-symbol-office" aria-hidden="true"></span><h3 data-i18n="headOffice">Head Office</h3></div>
+                         <div class="coverage-location"><span class="coverage-symbol" aria-hidden="true"></span><h3 data-i18n="mobileService">Mobile Service</h3></div>
+                    </div>
+               </div>
 
                <div class="coverage-card fc">
                     <h2 data-i18n="coverageHeading">Full Service Coverage Across Estonia</h2>
@@ -975,6 +955,7 @@
                     <p data-i18n="officeAddress">Läike tee 1, Peetri Rae Parish, 75312 Harju County, Estonia</p>
                </div>
           </section>
+
 
           <!-- <section id="articles" class="fc c g52">
                <div class="fr jsb top">
@@ -1068,356 +1049,11 @@
      <script src="slider.js?v=20261123-3" defer></script>
      <script src="faq.js?v=20261123-3" defer></script>
      <script src="points.js?v=20261123-3" defer></script>
-     <script src="nav.js?v=20261204-team1" defer></script>
-     <script src="promotions.js?v=20261202-ru2" defer></script>
+     <script src="nav.js?v=20261209-otsi1" defer></script>
+     <script src="catalogue-filters.js?v=20261209-cats1" defer></script>
+     <script src="pagination.js?v=20261209-pg1" defer></script>
+     <script src="promotions.js?v=20261209-round1" defer></script>
 
-       <script>
-     
-
-
-
-const pageBlur = document.querySelector('.page-blur');
-const mapContainer = document.getElementById('estonia-map');
-
-const map = new maplibregl.Map({
-    container: 'estonia-map',
-    style: 'https://tiles.openfreemap.org/styles/dark',
-    center: [24.8, 58.8],
-    zoom: 6,
-    minZoom: 4.5,
-    maxZoom: 15,
-    scrollZoom: false,
-    attributionControl: false,
-    pitchWithRotate: false,
-    dragRotate: false
-});
-
-// Map active state
-function setMapActive(active) {
-    mapContainer.classList.toggle('active', active);
-    pageBlur?.classList.toggle('active', active);
-
-    if (active) {
-        map.scrollZoom.enable();
-    } else {
-        map.scrollZoom.disable();
-    }
-}
-
-// Fix missing OpenFreeMap circle sprite
-map.on('styleimagemissing', (e) => {
-    if (e.id !== 'circle-11' || map.hasImage(e.id)) {
-        return;
-    }
-
-    const size = 22;
-    const data = new Uint8Array(size * size * 4);
-
-    for (let y = 0; y < size; y++) {
-        for (let x = 0; x < size; x++) {
-            const distance = Math.hypot(
-                x - size / 2 + 0.5,
-                y - size / 2 + 0.5
-            );
-
-            const i = (y * size + x) * 4;
-
-            data[i] = 150;
-            data[i + 1] = 150;
-            data[i + 2] = 153;
-            data[i + 3] = distance < 5 ? 255 : 0;
-        }
-    }
-
-    map.addImage(e.id, {
-        width: size,
-        height: size,
-        data
-    });
-});
-
-// Map controls
-map.addControl(
-    new maplibregl.NavigationControl({
-        showCompass: false
-    }),
-    'bottom-right'
-);
-
-map.addControl(
-    new maplibregl.AttributionControl({
-        compact: true,
-        customAttribution: 'Estonia boundary: geoBoundaries'
-    }),
-    'bottom-left'
-);
-
-// ETR location
-const etrAddress =
-    'Läike tee 1, Peetri, Rae Parish, 75312 Harju County, Estonia';
-
-const etrCoordinates = [24.817, 59.397];
-
-const googleMapsURL =
-    'https://www.google.com/maps/search/?api=1&query=' +
-    encodeURIComponent(etrAddress);
-
-// Position Estonia
-function positionEstonia() {
-    const mobile = window.innerWidth < 768;
-    const width = mapContainer.clientWidth;
-
-    map.fitBounds(
-        [
-            [21.3, 57.4],
-            [28.3, 59.9]
-        ],
-        {
-            padding: mobile
-                ? {
-                    top: 230,
-                    right: 20,
-                    bottom: 30,
-                    left: 20
-                }
-                : {
-                    top: 65,
-                    right: 65,
-                    bottom: 65,
-                    left: Math.round(width * 0.38)
-                },
-            maxZoom: 7.5,
-            duration: 0
-        }
-    );
-}
-
-// Map styling
-map.on('load', () => {
-
-    map.getStyle().layers.forEach(layer => {
-        const id = layer.id.toLowerCase();
-
-        const source = (
-            layer['source-layer'] || ''
-        ).toLowerCase();
-
-        // Keep country and regional borders
-        if (
-            /boundary|border|admin|disputed/.test(id) ||
-            /boundary/.test(source)
-        ) {
-            map.setLayoutProperty(
-                layer.id,
-                'visibility',
-                'visible'
-            );
-
-            if (layer.type === 'line') {
-                map.setPaintProperty(
-                    layer.id,
-                    'line-color',
-                    '#303032'
-                );
-
-                map.setPaintProperty(
-                    layer.id,
-                    'line-opacity',
-                    0.8
-                );
-            }
-
-            return;
-        }
-
-        // Land background
-        if (layer.type === 'background') {
-            map.setPaintProperty(
-                layer.id,
-                'background-color',
-                '#414143'
-            );
-        }
-
-        // Water
-        if (
-            layer.type === 'fill' &&
-            /water|ocean|sea|lake/.test(id)
-        ) {
-            map.setPaintProperty(
-                layer.id,
-                'fill-color',
-                '#242428'
-            );
-        }
-
-        // Hide roads and transport lines
-        if (
-            layer.type === 'line' &&
-            /road|highway|transport|rail|ferry/.test(id)
-        ) {
-            map.setLayoutProperty(
-                layer.id,
-                'visibility',
-                'none'
-            );
-        }
-
-        // Labels
-        if (
-            layer.type === 'symbol' &&
-            layer.layout?.['text-field']
-        ) {
-            if (
-                layer.paint?.['text-color'] !== undefined
-            ) {
-                map.setPaintProperty(
-                    layer.id,
-                    'text-color',
-                    '#969699'
-                );
-            }
-        }
-    });
-
-    // Estonia boundary source
-    map.addSource('estonia-boundary', {
-        type: 'geojson',
-        data: 'https://www.geoboundaries.org/data/snapshots/1c423398df24ddf6e730b116567d2181c9782778d0459c3f3b76ca2f9f12b6bc/gbOpen/EST/ADM0/geoBoundaries-EST-ADM0_simplified.geojson'
-    });
-
-    // Keep map labels above the highlight
-    const firstSymbol = map.getStyle().layers.find(
-        layer => layer.type === 'symbol'
-    );
-
-    const beforeLayer = firstSymbol?.id;
-
-    // Subtle blue country highlight
-    map.addLayer({
-        id: 'estonia-highlight',
-        type: 'fill',
-        source: 'estonia-boundary',
-        paint: {
-            'fill-color': '#7299E8',
-            'fill-opacity': 0.22
-        }
-    }, beforeLayer);
-
-    // Soft blue country outline
-    map.addLayer({
-        id: 'estonia-outline',
-        type: 'line',
-        source: 'estonia-boundary',
-        paint: {
-            'line-color': '#7299E8',
-            'line-opacity': 0.45,
-            'line-width': 1
-        }
-    }, beforeLayer);
-
-    // Set initial map position
-    positionEstonia();
-
-    // Blue ETR location marker
-    const marker = new maplibregl.Marker({
-        color: '#2563EB',
-        scale: 1.1
-    })
-        .setLngLat(etrCoordinates)
-        .addTo(map);
-
-    const markerElement = marker.getElement();
-
-    markerElement.style.cursor = 'pointer';
-    markerElement.title = 'View ETR on Google Maps';
-
-    markerElement.setAttribute(
-        'aria-label',
-        'View ETR location on Google Maps'
-    );
-
-    // Open Google Maps when marker is clicked
-    markerElement.addEventListener('click', (e) => {
-        e.stopPropagation();
-
-        window.open(
-            googleMapsURL,
-            '_blank',
-            'noopener,noreferrer'
-        );
-    });
-
-    // Keyboard accessibility
-    markerElement.setAttribute('tabindex', '0');
-    markerElement.setAttribute('role', 'link');
-
-    markerElement.addEventListener('keydown', (e) => {
-        if (e.key === 'Enter' || e.key === ' ') {
-            e.preventDefault();
-
-            window.open(
-                googleMapsURL,
-                '_blank',
-                'noopener,noreferrer'
-            );
-        }
-    });
-});
-
-// Report map errors
-map.on('error', (e) => {
-    console.error('MapLibre error:', e.error || e);
-});
-
-// Activate map when clicked
-mapContainer.addEventListener('click', (e) => {
-    e.stopPropagation();
-    setMapActive(true);
-});
-
-// Close map when clicking blur
-pageBlur?.addEventListener('click', (e) => {
-    e.stopPropagation();
-    setMapActive(false);
-});
-
-// Close map when clicking outside
-document.addEventListener('click', (e) => {
-    if (
-        !mapContainer.contains(e.target) &&
-        e.target !== pageBlur
-    ) {
-        setMapActive(false);
-    }
-});
-
-// Disable map when leaving
-mapContainer.addEventListener('mouseleave', () => {
-    map.scrollZoom.disable();
-});
-
-// Close with Escape
-document.addEventListener('keydown', (e) => {
-    if (e.key === 'Escape') {
-        setMapActive(false);
-    }
-});
-
-// Responsive resizing
-let resizeTimer;
-
-window.addEventListener('resize', () => {
-    clearTimeout(resizeTimer);
-
-    resizeTimer = setTimeout(() => {
-        map.resize();
-        positionEstonia();
-    }, 150);
-});
-
-
-
-</script>
+     <script src="service-map.js" defer></script>
 </body>
 </html>

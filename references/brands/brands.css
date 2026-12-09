@@ -1,0 +1,51 @@
+.brands-section {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  padding-block: 100px;
+  gap: 40px;
+}
+
+.brands-section h2 {
+  margin: 0;
+  font-size: 17.5px;
+  font-weight: 450;
+  font-stretch: var(--headings-stretch);
+  line-height: 100%;
+  letter-spacing: 0;
+  text-transform: capitalize;
+  color: #0a0a0a;
+}
+
+.brands-grid {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  align-self: stretch;
+  gap: 4px;
+}
+
+.brands-grid a {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  height: 64px;
+  background: #f2f2f2;
+  border-radius: 2px;
+}
+
+.brands-grid img {
+  opacity: 0.9;
+}
+
+.brands-grid .bertz {
+  transform: translateY(-1px);
+}
+
+.brands-grid a:focus-visible {
+  outline: 2px solid #0a0a0a;
+  outline-offset: 2px;
+}
+@media (max-width: 700px) {
+  .brands-grid { grid-template-columns: repeat(2, 1fr); }
+  .brands-section { height: auto; }
+}

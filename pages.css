@@ -335,6 +335,9 @@
 
           .icon {
                width: 21px;
+               height: 21px;
+               flex: 0 0 21px;
+               padding: 0;
                border-radius: 50px;
                background-color: #E6E6E6;
                color: var(--subheading);
@@ -466,4 +469,8 @@
                font-size: 11px;
           }
      }
+}
+#brands-grid-section .danrec.logo {
+     width: 86px;
+     filter: brightness(0) invert(1);
 }

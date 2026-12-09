@@ -1,0 +1,61 @@
+#coverage-section {
+  position: relative;
+  height: 800px;
+}
+
+#coverage-map {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  margin: 0;
+  padding: 0;
+}
+
+.coverage-map-pin {
+  position: relative;
+  display: block;
+  width: 24px;
+  aspect-ratio: 41 / 47;
+  background-color: #cf2023;
+  mask: url("pair-05.svg") center / contain no-repeat;
+  pointer-events: none;
+}
+
+.coverage-map-pin__dot {
+  position: absolute;
+  top: 6px;
+  left: 50%;
+  width: 8.4px;
+  aspect-ratio: 1;
+  border-radius: 50%;
+  background-color: #fff;
+  transform: translateX(-50%);
+}
+
+#coverage-section .maplibregl-ctrl-attrib {
+  padding: 0 5px 4px;
+  background: transparent;
+  box-shadow: none;
+  color: #5f5f5f;
+  font-size: 8px;
+  line-height: 120%;
+}
+
+#coverage-section .maplibregl-ctrl-attrib a {
+  color: inherit;
+}
+
+/* Approved minimal map legend. */
+.coverage-location{display:flex;align-items:flex-start;gap:12px}
+.coverage-location h3{font-size:12px;font-weight:480;line-height:1.3;color:var(--panel-ink)}
+.coverage-location p{font-size:11.5px;line-height:1.5;color:var(--panel-secondary);margin-top:3px}
+.coverage-symbol{width:12px;aspect-ratio:41 / 47;background:#cf2023;mask:url("pair-05.svg") center/contain no-repeat;flex:none;position:relative;margin-top:2px}
+.coverage-symbol-office::after{content:"";position:absolute;left:50%;top:3px;transform:translateX(-50%);width:4px;aspect-ratio:1;border-radius:50%;background:#fff}
+#coverage-section>.coverage-panel-locations{--panel-ink:#fafafa;--panel-secondary:#aaa;position:absolute;z-index:3;right:52px;bottom:52px;display:grid;grid-template-columns:1fr 1fr;gap:24px;width:auto;background:transparent;pointer-events:auto}
+#coverage-section>.coverage-panel-locations .coverage-location{gap:8px}
+#coverage-section>.coverage-panel-locations h3,#coverage-section>.coverage-panel-locations p{margin:0;text-transform:none}
+#coverage-section>.coverage-panel-locations p{display:none}
+@media(max-width:700px){
+  #coverage-section>.coverage-panel-locations{left:24px;right:auto;bottom:24px;gap:12px;padding-top:12px}
+}

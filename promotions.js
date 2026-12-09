@@ -11,9 +11,9 @@
     const fields = `{
         _id, name, price, salePrice, isBestseller, isOnSale,
         "slug": slug.current,
-        "image": images[0].asset->url,
+        "image": coalesce(thumbnails.asset->url, images[0].asset->url),
         "brand": brand->{name},
-        "category": category->{name, title, "slug": slug.current},
+        "category": category->{_id, name, title, "slug": slug.current},
         cardDescription,
         mainFeature,
         technicalInfo[]{table[]{language, value{rows[]{cells}}}}
@@ -35,12 +35,10 @@
             priceOnRequest: 'Price on request',
             learnMore: 'Learn More',
             enquire: 'Enquire',
-            loading: 'Loading equipment…',
             empty: 'No promotional equipment is available right now.',
             error: 'Promotional equipment could not be loaded.',
             shopEmpty: 'No equipment is available in this category.',
-            shopError: 'Equipment could not be loaded.',
-            loadedOf: (loaded, total) => `Loaded ${loaded} of ${total} equipment`
+            shopError: 'Equipment could not be loaded.'
         },
         et: {
             promotion: 'Pakkumine',
@@ -48,12 +46,10 @@
             priceOnRequest: 'Hind päringul',
             learnMore: 'Vaata lähemalt',
             enquire: 'Küsi pakkumist',
-            loading: 'Laadin tehnikat…',
             empty: 'Hetkel ei ole kampaaniatooteid saadaval.',
             error: 'Kampaaniatooteid ei õnnestunud laadida.',
             shopEmpty: 'Selles kategoorias pole tehnikat saadaval.',
-            shopError: 'Tehnika laadimine ebaõnnestus.',
-            loadedOf: (loaded, total) => `Laaditud ${loaded}/${total}`
+            shopError: 'Tehnika laadimine ebaõnnestus.'
         },
         ru: {
             promotion: 'Акция',
@@ -61,12 +57,10 @@
             priceOnRequest: 'Цена по запросу',
             learnMore: 'Подробнее',
             enquire: 'Запросить предложение',
-            loading: 'Загрузка техники…',
             empty: 'Сейчас акционная техника недоступна.',
             error: 'Не удалось загрузить акционную технику.',
             shopEmpty: 'В этой категории нет доступной техники.',
-            shopError: 'Не удалось загрузить технику.',
-            loadedOf: (loaded, total) => `Показано ${loaded} из ${total}`
+            shopError: 'Не удалось загрузить технику.'
         }
     };
 
@@ -208,8 +202,8 @@
 
     const formatPrice = (value, selected) => typeof value === 'number'
         ? new Intl.NumberFormat(selected === 'et' ? 'et-EE' : selected === 'ru' ? 'ru-RU' : 'en-IE', {
-            style: 'currency', currency: 'EUR', minimumFractionDigits: 2, maximumFractionDigits: 2
-        }).formatToParts(value).map(part => part.type === 'decimal' ? '.' : part.value).join('')
+            style: 'currency', currency: 'EUR', maximumFractionDigits: 0
+        }).format(value)
         : copy[selected].priceOnRequest;
 
     const createCard = (product, selected) => {
@@ -241,7 +235,7 @@
                     <div class="tagss fr"><span>${escapeHTML(brand)}</span><span>/</span><span>${escapeHTML(category)}</span></div>
                     <div class="product-heading fr jsb">
                         <h3>${escapeHTML(product.name)}</h3>
-                        <p class="price">${escapeHTML(formatPrice(shownPrice, selected))}</p>
+                        <p class="price${typeof shownPrice === 'number' ? '' : ' on-request'}">${escapeHTML(formatPrice(shownPrice, selected))}</p>
                     </div>
                     ${specsHTML ? `<div class="fr stats-wrap">${specsHTML}</div>` : ''}
                     <div class="card-actions fr g16">
@@ -254,16 +248,22 @@
         `;
     };
 
+    // Loading skeleton with the product card's structure (same as the catalogue).
+    const skeletonLine = '<span class="sk-line"></span>';
+    const skeletonCard = `<div class="product card skeleton" aria-hidden="true"><div class="image-wrap"><span class="sk-image"></span></div><div class="content fc"><span class="sk-line sk-tag"></span><div class="product-heading fr jsb"><span class="sk-line sk-title"></span><span class="sk-line sk-price"></span></div><div class="fr stats-wrap">${`<div class="stat">${skeletonLine}${skeletonLine}</div>`.repeat(3)}</div><div class="card-actions fr g16">${skeletonLine}${skeletonLine}</div></div></div>`;
+    const skeletons = count => skeletonCard.repeat(Math.max(1, count));
+
     let products = [];
     let loadFailed = false;
     let loading = true;
 
-    const render = () => {
+    const render = (reveal = false) => {
         const selected = currentLanguage();
         container.setAttribute('aria-busy', String(loading));
+        container.classList.toggle('is-revealing', reveal && !loading);
 
         if (loading) {
-            container.innerHTML = `<p class="products-message">${escapeHTML(copy[selected].loading)}</p>`;
+            container.innerHTML = skeletons(4);
         } else if (loadFailed) {
             container.innerHTML = `<p class="products-message">${escapeHTML(copy[selected].error)}</p>`;
         } else if (!products.length) {
@@ -292,7 +292,7 @@
         }
 
         loading = false;
-        render();
+        render(true);
     };
 
     const initializeShop = () => {
@@ -301,87 +301,84 @@
         if (!section || !grid) return;
 
         const tabs = [...section.querySelectorAll('.tab[data-category]')];
-        const counter = section.querySelector('.load-ammount');
-        const loadMore = section.querySelector('.align .button');
+        const pagination = section.querySelector('#shop-pagination');
         const slider = grid.closest('[data-slider]');
-        const mobileMedia = window.matchMedia('(max-width: 774px)');
-        const batchSize = 3;
-        const mobileLimit = 9;
+        const filters = window.ETRCatalogueFilters;
+        const PAGE_SIZE = 6;
+        // Same breakpoint as .no-tablet / .yes-tablet: the slider replaces pagination
+        // there and shows the first page only.
+        const sliderMedia = window.matchMedia('(max-width: 1080px)');
         let shopProducts = [];
         let activeCategory = tabs.find(tab => tab.classList.contains('active'))?.dataset.category || 'excavators';
-        let visibleCount = batchSize;
+        let page = 1;
         let failed = false;
         let shopLoading = true;
+        let revealTimer;
 
-        const categoryText = product => normalize([
-            localized(product.category?.name),
-            localized(product.category?.title),
-            product.category?.slug,
-            product.name
-        ].filter(Boolean).join(' '));
+        // Tabs use the catalogue's category keys, matched against the Sanity category _id.
+        const filteredProducts = () => shopProducts.filter(product => filters.categoryKey(product.category?._id) === activeCategory);
 
-        const categoryAliases = {
-            excavators: ['excavator', 'ekskavaator', 'экскаватор'],
-            loaders: ['loader', 'laadur', 'погрузчик'],
-            bandsaw: ['bandsaw', 'band saw', 'sawmill', 'saeraam', 'saekaat', 'ленточная пилорама', 'пилорама'],
-            utvs: ['utv', 'side by side', 'side-by-side', 'utility vehicle', 'утилитарный транспорт'],
-            atvs: ['atv', 'quad', 'квадроцикл']
-        };
-
-        const filteredProducts = () => shopProducts.filter(product =>
-            (categoryAliases[activeCategory] || []).some(term => categoryText(product).includes(normalize(term)))
-        );
-
-        const renderShop = (resetSlider = false) => {
+        // reveal: brief skeleton, then fade the cards in (initial load, tab and page changes).
+        const renderShop = (resetSlider = false, reveal = false) => {
             const selected = currentLanguage();
             const filtered = filteredProducts();
-            const limit = mobileMedia.matches ? mobileLimit : visibleCount;
-            const shown = filtered.slice(0, limit);
+            const sliding = sliderMedia.matches;
+            const totalPages = sliding ? 1 : Math.max(1, Math.ceil(filtered.length / PAGE_SIZE));
+            page = Math.min(page, totalPages);
+            const shown = filtered.slice((page - 1) * PAGE_SIZE, page * PAGE_SIZE);
+            const html = failed ? `<p class="shop-empty">${escapeHTML(copy[selected].shopError)}</p>`
+                : !shown.length ? `<p class="shop-empty">${escapeHTML(copy[selected].shopEmpty)}</p>`
+                : shown.map(product => createCard(product, selected)).join('');
+            const paint = () => {
+                grid.innerHTML = html;
+                grid.classList.toggle('is-revealing', reveal);
+                grid.removeAttribute('aria-busy');
+                if (resetSlider && slider) document.dispatchEvent(new CustomEvent('sliderReset', { detail: { container: slider } }));
+                document.dispatchEvent(new CustomEvent('productsLoaded', { detail: { container: grid } }));
+            };
 
+            clearTimeout(revealTimer);
             if (shopLoading) {
-                grid.innerHTML = `<p class="shop-empty">${escapeHTML(copy[selected].loading)}</p>`;
-            } else if (failed) {
-                grid.innerHTML = `<p class="shop-empty">${escapeHTML(copy[selected].shopError)}</p>`;
-            } else if (!shown.length) {
-                grid.innerHTML = `<p class="shop-empty">${escapeHTML(copy[selected].shopEmpty)}</p>`;
+                grid.innerHTML = skeletons(3);
+                grid.setAttribute('aria-busy', 'true');
+            } else if (reveal && !grid.querySelector('.skeleton')) {
+                grid.innerHTML = skeletons(shown.length);
+                grid.setAttribute('aria-busy', 'true');
+                revealTimer = setTimeout(paint, 150);
             } else {
-                grid.innerHTML = shown.map(product => createCard(product, selected)).join('');
+                paint();
             }
 
-            const loaded = Math.min(limit, filtered.length);
-            if (counter) counter.textContent = shopLoading ? copy[selected].loading : copy[selected].loadedOf(loaded, filtered.length);
-
-            if (loadMore) {
-                const hasMore = !shopLoading && !failed && !mobileMedia.matches && visibleCount < filtered.length;
-                loadMore.hidden = !hasMore;
-                loadMore.style.display = hasMore ? '' : 'none';
-            }
-
-            if (resetSlider && slider) {
-                document.dispatchEvent(new CustomEvent('sliderReset', { detail: { container: slider } }));
-            }
-            document.dispatchEvent(new CustomEvent('productsLoaded', { detail: { container: grid } }));
+            window.ETRPagination?.render(pagination, page, shopLoading || failed ? 0 : totalPages, window.ETRPagination.LABELS[selected]);
         };
 
         tabs.forEach(tab => {
             tab.setAttribute('aria-pressed', String(tab.dataset.category === activeCategory));
             tab.addEventListener('click', () => {
                 activeCategory = tab.dataset.category;
-                visibleCount = batchSize;
+                page = 1;
                 tabs.forEach(button => {
                     const active = button === tab;
                     button.classList.toggle('active', active);
                     button.setAttribute('aria-pressed', String(active));
                 });
-                renderShop(true);
+                renderShop(true, true);
             });
         });
 
-        loadMore?.addEventListener('click', () => {
-            visibleCount += batchSize;
-            renderShop();
+        pagination?.addEventListener('click', event => {
+            const button = event.target.closest('[data-page]');
+            if (!button || button.disabled) return;
+            const next = Number(button.dataset.page);
+            if (!next || next === page) return;
+            page = next;
+            renderShop(true, true);
+            // Bring the top of the grid back into view if it has scrolled out.
+            const top = grid.getBoundingClientRect().top;
+            if (top < 0) window.scrollTo({ top: top + window.scrollY - 24, behavior: 'smooth' });
         });
-        mobileMedia.addEventListener('change', () => renderShop(true));
+        window.ETRPagination?.mobile.addEventListener('change', () => renderShop());
+        sliderMedia.addEventListener('change', () => { page = 1; renderShop(true); });
         document.addEventListener('etr:languagechange', () => renderShop(true));
 
         const allProductsQuery = `*[
@@ -407,11 +404,11 @@
             })
             .finally(() => {
                 shopLoading = false;
-                renderShop(true);
+                renderShop(true, true);
             });
     };
 
-    document.addEventListener('etr:languagechange', render);
+    document.addEventListener('etr:languagechange', () => render());
     initializeShop();
     load();
 })();

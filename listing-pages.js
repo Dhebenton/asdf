@@ -26,7 +26,11 @@
                 ['categoryCompressors', 'categoryCompressorsDescription', '/pages/all-products.html?category=compressors'],
                 ['categoryGrasshoppers', 'categoryGrasshoppersDescription', '/pages/all-products.html?category=ground-reinforcement'],
                 ['categoryAccessRamps', 'categoryAccessRampsDescription', '/pages/all-products.html?category=access-ramps'],
-                ['categoryProtectionMats', 'categoryProtectionMatsDescription', '/pages/all-products.html?category=protection-mats']
+                ['categoryProtectionMats', 'categoryProtectionMatsDescription', '/pages/all-products.html?category=protection-mats'],
+                ['categoryBulldozers', 'categoryBulldozersDescription', '/pages/all-products.html?category=bulldozers'],
+                ['categoryForklifts', 'categoryForkliftsDescription', '/pages/all-products.html?category=forklifts'],
+                ['categoryCompactors', 'categoryCompactorsDescription', '/pages/all-products.html?category=compactors'],
+                ['categoryMotorGraders', 'categoryMotorGradersDescription', '/pages/all-products.html?category=motor-graders']
             ]
         },
         'all-industries.html': {
@@ -35,9 +39,9 @@
             cards: [
                 ['industryConstruction', 'industryConstructionProducts', '/pages/all-products.html?industry=construction&categories=excavators,loaders,compressors,generators'],
                 ['industryAgriculture', 'industryAgricultureProducts', '/pages/all-products.html?industry=agriculture&categories=loaders,atvs,utvs,access-ramps'],
-                ['industryForestry', 'industryForestryProducts', '/pages/all-products.html?industry=forestry&categories=wood-chippers,loaders,utvs,generators'],
+                ['industryForestry', 'industryForestryProducts', '/pages/all-products.html?industry=forestry&categories=woodworking,loaders,utvs,generators'],
                 ['industryInfrastructure', 'industryInfrastructureProducts', '/pages/all-products.html?industry=infrastructure&categories=excavators,compressors,generators,protection-mats'],
-                ['industryLandscaping', 'industryLandscapingProducts', '/pages/all-products.html?industry=landscaping&categories=mini-excavators,compact-loaders,atvs,ground-reinforcement'],
+                ['industryLandscaping', 'industryLandscapingProducts', '/pages/all-products.html?industry=landscaping&categories=excavators,loaders,atvs,ground-reinforcement'],
                 ['industryTransport', 'industryTransportProducts', '/pages/all-products.html?industry=transport&categories=loaders,utvs,access-ramps,protection-mats']
             ]
         },
@@ -49,7 +53,7 @@
                 [null, 'brandHeraclesDescription', '/pages/all-products.html?brand=Heracles'],
                 [null, 'brandLoncinDescription', '/pages/all-products.html?brand=Loncin'],
                 [null, 'brandLantzmannDescription', '/pages/all-products.html?brand=Lantzmann'],
-                [null, 'brandGeoworksDescription', '/pages/all-products.html?brand=Geoworks'],
+                [null, 'brandDanrecDescription', '/pages/all-products.html?brand=Danrec'],
                 [null, 'brandBertzDescription', '/pages/all-products.html?brand=Bert%C5%BE'],
                 [null, 'brandCastloadersDescription', '/pages/all-products.html?brand=Castloaders'],
                 [null, 'brandAflatekDescription', '/pages/all-products.html?brand=Aflatek']
@@ -65,10 +69,10 @@
                 <a href="/" class="fr logo" aria-label="ETR Tehnika home"><svg viewBox="0 0 101 14" fill="currentColor"><use href="#logo"></use></svg></a>
                 <div class="links-wrap"><div class="links fr g24">
                     <a href="/pages/all-products.html" data-i18n="navMachinery">Machinery</a>
+                    <a href="/pages/categories.html" data-i18n="navCategories">Categories</a>
                     <a href="/pages/all-brands.html" data-i18n="navBrands">Brands</a>
                     <a href="/pages/all-industries.html" data-i18n="navIndustries">Industries</a>
                     <a href="/pages/service-warranty.html" data-i18n="navServicing">Servicing</a>
-                    <a href="/pages/about.html" data-i18n="navAbout">About Us</a>
                     <a href="/pages/contact.html" data-i18n="navContact">Contact</a>
                 </div></div>
                 <div class="fr g14"><button id="language-switcher" class="fr jc" type="button" aria-label="Choose language" aria-haspopup="true" aria-expanded="false" aria-controls="language-select"><svg viewBox="0 0 13 13" fill="currentColor"><use href="#globe"></use></svg></button></div>
@@ -79,7 +83,7 @@
         <div class="background-blur"></div>
         <div class="nav-menu-tablet ch yes-tablet" id="mobile-navigation" role="dialog" aria-modal="true" aria-label="Main navigation"><div class="wrap">
             <div class="top fr jsb"><a href="/" class="fr logo" aria-label="ETR Tehnika home"><svg viewBox="0 0 101 14" fill="currentColor"><use href="#logo"></use></svg></a><button class="icon close-bt" type="button" aria-label="Close navigation"><svg viewBox="0 0 9 9" fill="currentColor"><use href="#plus"></use></svg></button></div>
-            <div class="link fc"><a href="/pages/all-products.html" data-i18n="navMachinery">Machinery</a><a href="/pages/all-brands.html" data-i18n="navBrands">Brands</a><a href="/pages/all-industries.html" data-i18n="navIndustries">Industries</a><a href="/pages/service-warranty.html" data-i18n="navServicing">Servicing</a><a href="/pages/financing-options.html" data-i18n="navFinance">Finance</a><a href="/pages/about.html" data-i18n="navAbout">About Us</a><a href="/pages/contact.html" data-i18n="navContact">Contact</a></div>
+            <div class="link fc"><a href="/pages/all-products.html" data-i18n="navMachinery">Machinery</a><a href="/pages/categories.html" data-i18n="navCategories">Categories</a><a href="/pages/all-brands.html" data-i18n="navBrands">Brands</a><a href="/pages/all-industries.html" data-i18n="navIndustries">Industries</a><a href="/pages/service-warranty.html" data-i18n="navServicing">Servicing</a><a href="/pages/financing-options.html" data-i18n="navFinance">Finance</a><a href="/pages/contact.html" data-i18n="navContact">Contact</a></div>
             <a href="/pages/contact.html" class="button" data-i18n="navMessage">Send Us A Message</a>
         </div></div>`;
 
