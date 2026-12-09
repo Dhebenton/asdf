@@ -6,7 +6,7 @@
     font-family: 'Archivo';
     src: url('assets/Archivo.woff2') format('woff2');
     font-weight: 390 720;
-    font-stretch: 101% 115%;
+    font-stretch: 99.5% 115%;
     font-style: normal;
     font-display: swap;
 }
@@ -53,8 +53,8 @@ body::-webkit-scrollbar {
 
     --gmultiplier: 1;
 
-     --stretch: 105%;
-     --letter-spacing: 0em;
+     --stretch: 104.5%;
+     --letter-spacing: -0.005em;
      --heading-height: 1.75;
      --body-height: 1.9;
 
@@ -100,9 +100,9 @@ body::-webkit-scrollbar {
     margin: 0;
     padding: 0;
     font-family: 'Archivo';
-    font-stretch: 101%;
+    font-stretch: 99.5%;
     line-height: 1;
-    letter-spacing: 0.015em;
+    letter-spacing: 0.005em;
 }
 
 html[lang="ru"] *,
@@ -280,6 +280,7 @@ h2, .h2 {
 ============================================================ */
 
 nav {
+     --nav-text: color-mix(in srgb, var(--subheading) 75%, var(--subheading-main));
      position: relative;
      top: 0;
      left: 0;
@@ -304,11 +305,12 @@ nav {
           }
 
           .links-wrap .links a {
-               font-size: 12px;
+               font-size: 12.5px;
+               line-height: 12px;
                padding: 18px 1px;
-               color: #707070;
+               color: var(--nav-text);
                border-bottom: 1px solid hsl(0, 0%, 0%, .0);
-               font-weight: 480;
+               font-weight: 500;
 
                &:hover {
                     color: var(--heading);
@@ -338,7 +340,11 @@ nav {
 
                &#language-switcher {
                     margin-right: -5px;
-                     color: #707070;
+                    color: var(--nav-text);
+
+                    svg {
+                         transform: scale(1.1);
+                    }
                }
           }
      }
@@ -371,9 +377,10 @@ nav {
                text-align: left;
                padding: 8px;
                width: 100%;
-               font-size: 12.5px;
+               font-size: 13px;
+               line-height: 12.5px;
                font-weight: 450;
-               color: var(--text);
+               color: var(--nav-text);
                
                &:hover {
                     background-color: hsl(0, 0%, 0%, .04);
@@ -457,8 +464,10 @@ body.home-page nav {
 
           a {
                padding: var(--g16) 0;
-               font-size: 12px;
-               color: var(--heading);
+               font-size: 12.5px;
+               line-height: 12px;
+               font-weight: 425;
+               color: var(--black-background);
                border-top: 1px solid var(--stroke);
                
           }
