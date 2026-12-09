@@ -55,7 +55,7 @@
           h1 {
                font-size: 15px;
                font-weight: 460;
-               color: var(--headings);
+               color: var(--heading);
           }
      }
 }
@@ -87,7 +87,7 @@
      h3 {
           font-size: 15px;
           font-weight: 480;
-          color: var(--headings);
+          color: var(--heading);
      }
 
      .list {
@@ -105,40 +105,7 @@
      }
 }
 
-/* ============================================================
-   MEET THE TEAM
-============================================================ */
 
-.first.meet-the-team {
-     padding-top: 0px;
-     padding-bottom: var(--cv);
-
-     .team-grid {
-          display: grid;
-          grid-template-columns: repeat(3, 1fr);
-          gap: var(--g24);
-
-          .team-card {
-
-               img {
-                    width: 100%;
-               }
-               .name {
-                    padding-top: var(--g14);
-                    padding-bottom: var(--g10);
-                    font-size: 13px;
-                    font-weight: 470;
-                    color: var(--headings);
-               }
-
-               .pos {
-                    font-size: 12px;
-                    font-weight: 440;
-                    color: var(--text);
-               }
-          }
-     }
-}
 
 /* ============================================================
    ABOUT HERO
@@ -222,23 +189,7 @@
           }
      }
 
-     /* ============================================================
-          MEET THE TEAM
-     ============================================================ */
 
-     .first.meet-the-team {
-          .team-grid {
-               .team-card {
-                    .name {
-                         font-size: 12px;
-                    }
-
-                    .pos {
-                         font-size: 11px;
-                    }
-               }
-          }
-     }
 
 }
 
@@ -319,25 +270,7 @@
           }
      }
 
-     /* ============================================================
-          MEET THE TEAM
-     ============================================================ */
 
-     .first.meet-the-team {
-          .team-grid {
-               width: 100%;
-               grid-template-columns: 1fr;
-               .team-card {
-                    .name {
-                         font-size: 12px;
-                    }
-
-                    .pos {
-                         font-size: 11px;
-                    }
-               }
-          }
-     }
 
      /* ============================================================
      ABOUT HERO

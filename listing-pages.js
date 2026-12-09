@@ -63,32 +63,8 @@
     const config = configs[page];
     if (!config) return;
 
-    const nav = `
-        <nav class="tra">
-            <div class="content ch fr g44">
-                <a href="/" class="fr logo" aria-label="ETR Tehnika home"><svg viewBox="0 0 101 14" fill="currentColor"><use href="#logo"></use></svg></a>
-                <div class="links-wrap"><div class="links fr g24">
-                    <a href="/pages/all-products.html" data-i18n="navMachinery">Machinery</a>
-                    <a href="/pages/categories.html" data-i18n="navCategories">Categories</a>
-                    <a href="/pages/all-brands.html" data-i18n="navBrands">Brands</a>
-                    <a href="/pages/all-industries.html" data-i18n="navIndustries">Industries</a>
-                    <a href="/pages/service-warranty.html" data-i18n="navServicing">Servicing</a>
-                    <a href="/pages/contact.html" data-i18n="navContact">Contact</a>
-                </div></div>
-                <div class="fr g14"><button id="language-switcher" class="fr jc" type="button" aria-label="Choose language" aria-haspopup="true" aria-expanded="false" aria-controls="language-select"><svg viewBox="0 0 13 13" fill="currentColor"><use href="#globe"></use></svg></button></div>
-                <button class="yes-tablet menu-button" type="button" aria-expanded="false" aria-label="Open navigation" aria-controls="mobile-navigation"><svg xmlns="http://www.w3.org/2000/svg" width="16" height="12" fill="none" viewBox="0 0 16 12"><path fill="#010204" d="M16 0H0v1.37143h16zM16 5.02857H0V6.4h16zM16 10.0571H0v1.3715h16z"></path></svg></button>
-            </div>
-            <div class="language-select tra" id="language-select" aria-hidden="true"><button type="button" data-language="en" lang="en">English</button><button class="active" type="button" data-language="et" lang="et">Eesti</button><button type="button" data-language="ru" lang="ru">Русский</button></div>
-        </nav>
-        <div class="background-blur"></div>
-        <div class="nav-menu-tablet ch yes-tablet" id="mobile-navigation" role="dialog" aria-modal="true" aria-label="Main navigation"><div class="wrap">
-            <div class="top fr jsb"><a href="/" class="fr logo" aria-label="ETR Tehnika home"><svg viewBox="0 0 101 14" fill="currentColor"><use href="#logo"></use></svg></a><button class="icon close-bt" type="button" aria-label="Close navigation"><svg viewBox="0 0 9 9" fill="currentColor"><use href="#plus"></use></svg></button></div>
-            <div class="link fc"><a href="/pages/all-products.html" data-i18n="navMachinery">Machinery</a><a href="/pages/categories.html" data-i18n="navCategories">Categories</a><a href="/pages/all-brands.html" data-i18n="navBrands">Brands</a><a href="/pages/all-industries.html" data-i18n="navIndustries">Industries</a><a href="/pages/service-warranty.html" data-i18n="navServicing">Servicing</a><a href="/pages/financing-options.html" data-i18n="navFinance">Finance</a><a href="/pages/contact.html" data-i18n="navContact">Contact</a></div>
-            <a href="/pages/contact.html" class="button" data-i18n="navMessage">Send Us A Message</a>
-        </div></div>`;
 
     const breadcrumbs = document.querySelector('.breadcrumbs');
-    if (!document.querySelector('nav')) breadcrumbs?.insertAdjacentHTML('beforebegin', nav);
     const breadcrumbLinks = breadcrumbs?.querySelectorAll('a');
     if (breadcrumbLinks?.[0]) {
         breadcrumbLinks[0].href = '/';
@@ -144,17 +120,4 @@
         button.dataset.i18n = 'speakExpert';
     }
 
-    const footer = document.querySelector('footer');
-    if (footer) footer.outerHTML = `
-        <footer class="background-black ch">
-            <a href="/" class="logo fr"><svg viewBox="0 0 101 14" fill="currentColor"><use href="#logo"></use></svg></a>
-            <div class="links-wrap fr as g100">
-                <div class="links tra fc g12"><h3 data-i18n="footerEquipment">Equipment</h3><a href="/pages/all-products.html?category=excavators" data-i18n="shopExcavators">Excavators</a><a href="/pages/all-products.html?category=generators" data-i18n="categoryGenerators">Generators</a><a href="/pages/all-products.html?category=loaders" data-i18n="shopLoaders">Loaders</a><a href="/pages/categories.html" data-i18n="footerAllCategories">All Categories</a></div>
-                <div class="links mobile-no tra fc g12"><h3 data-i18n="navBrands">Brands</h3><a href="/pages/all-products.html?brand=Shantui">Shantui</a><a href="/pages/all-products.html?brand=Heracles">Heracles</a><a href="/pages/all-products.html?brand=Lantzmann">Lantzmann</a><a href="/pages/all-brands.html" data-i18n="footerAllBrands">All Brands</a></div>
-                <div class="links tra fc g12"><h3 data-i18n="footerResources">Resources</h3><a href="/pages/service-warranty.html" data-i18n="footerService">Service & Warranty</a><a href="/pages/financing-options.html" data-i18n="footerFinancing">Financing Options</a><a href="/pages/trade-in-options.html" data-i18n="footerTradeIn">Trade-In Options</a></div>
-                <div class="links tra fc g12"><h3>ETR</h3><a href="/pages/about.html" data-i18n="footerAbout">About ETR</a><a href="/pages/contact.html" data-i18n="footerContact">Contact Us</a><a href="/pages/contact.html" data-i18n="footerLocation">Our Location</a></div>
-            </div>
-            <div class="socials-wrap fr g28"><a href="https://www.facebook.com/ETRTEHNIKA" class="fr" target="_blank" rel="noopener noreferrer"><img src="/assets/facebook.svg" alt="Facebook"></a><a href="https://www.youtube.com/@ETRTEHNIKA" class="fr" target="_blank" rel="noopener noreferrer"><img class="youtube" src="/assets/youtube.svg" alt="YouTube"></a></div>
-            <div class="seperator fr jsb"><span data-i18n="footerCopyright">© 2026 ETR Tehnika. All rights reserved.</span></div>
-        </footer>`;
 })();
