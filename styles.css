@@ -931,6 +931,8 @@ body.nav-open {
           img {
                height: auto;
                width: 100%;
+               aspect-ratio: 363 / 443;
+               object-fit: cover;
           }
 
           .cover {
