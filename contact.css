@@ -203,6 +203,9 @@
      .position, .name, .des, .contact-wrap {
           opacity: 1;
      }
+     .icon {
+          opacity: 0;
+     }
 }
 
 @media (max-width: 1200px) {

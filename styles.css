@@ -939,9 +939,15 @@ body.nav-open {
                position: absolute;
                inset: 4px;
                background-color: transparent;
-               padding: var(--g16);
+               padding: var(--g24) var(--g16);
                .position {
                     display: none;
+               }
+
+               > .fr:first-child {
+                    position: absolute;
+                    top: var(--g16);
+                    right: var(--g16);
                }
                
                .icon {
@@ -960,7 +966,6 @@ body.nav-open {
                }
 
                .name {
-                    margin-top: var(--g24);
                     margin-bottom: var(--g12);
                     font-size: 13px;
                     font-weight: 450;
@@ -1020,6 +1025,10 @@ body.nav-open {
 
                     .position, .name, .des, .contact-wrap {
                          opacity: 1;
+                    }
+
+                    .icon {
+                         opacity: 0;
                     }
                }
           }
