@@ -1,28 +1,32 @@
-# ETR Tehnika
+# CLAUDE.md
 
 ## Scope
-- Work only on `daniilveylorn/ETR-Tehnika:side`.
-- `live` is the operational baseline; merge only after testing and approval.
-- Never modify reference repositories or production.
-
-## References (read-only)
-- `ETR-Tehnika:live` — existing functionality and visual identity.
-- `daniilveylorn/etr-codex:main` — Figma redesign.
-- `etr-codex:responsive` — responsive reference.
-- `etr-codex:ai-design`, `etr-codex:temp/catalogue-filter-variants`, `daniilveylorn/temp-etr` — experiments.
-- `Dhebenton/asdf` — original production repository.
+- Repository: daniilveylorn/ETR.
+- Work exclusively on the slight-changes branch.
+- Handle one task at a time.
+- Wait for instructions before starting or proceeding.
+- Never merge into main or deploy.
 
 ## Implementation
-- Improve the live site incrementally, one component at a time.
-- Use the redesign for layout, proportions and hierarchy, not pixel-perfect replication.
-- Retain existing blue brand identity; use Archivo globally.
-- Derive dimensions, spacing and styling from existing site conventions.
-- Reuse components, classes and design tokens; inspect existing code before editing.
-- Use semantic, accessible, responsive markup and minimal CSS. Remove redundant Figma wrappers and unnecessary absolute positioning.
-- Preserve Sanity integration, translations, stable ID-based filtering and existing business functionality.
-- Never invent Sanity fields, mappings or filter logic. Clarify unknown data structures.
-- Avoid unrelated refactors, dependencies and unsolicited styling.
+- Make small, targeted adjustments.
+- Maintain ETR's existing visual identity.
+- Reuse existing CSS, components and design tokens.
+- Avoid generic AI-generated styling, unnecessary refactoring and unrelated changes.
+- Preserve existing functionality and responsive behaviour.
+- Investigate bugs before implementing fixes.
+- Test each adjustment before reporting completion.
 
-## Verification
-- Run applicable existing checks and browser-test affected functionality.
-- Keep diffs focused; report changes, test results and blockers concisely.
+## Tools and Efficiency
+- Use ripgrep for text and file searches.
+- Prefer ast-grep for structural code searches.
+- Use RTK for supported terminal commands.
+- Minimise unnecessary file reads and token consumption.
+
+## Communication
+- Keep responses extremely concise.
+- Be direct and objective.
+- Never use em dashes.
+- Avoid filler and repetition.
+- Do not jump ahead or expand the task.
+- Ask if essential information is missing.
+- Never claim successful implementation or testing without verification.
