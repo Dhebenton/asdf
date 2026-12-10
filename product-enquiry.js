@@ -37,19 +37,15 @@
           let products = [];
           const selectionKey = 'etr-enquiry-machines';
           const addMachine = enquiry.querySelector('.enquiry-add-machine');
-          const fileLabel = enquiry.querySelector('label[for="enquiry-files"]');
-          const fileInput = form.querySelector('#enquiry-files');
           const sendEnquiry = window.ETREnquiries.createSender();
 
           function translateNewControls() {
                const labels = {
-                    en: ['Add another machine', 'Upload files (up to 10, 3 MB total)'],
-                    et: ['Lisa veel üks masin', 'Laadi üles failid (kuni 10, kokku 3 MB)'],
-                    ru: ['Добавить ещё одну машину', 'Загрузить файлы (до 10, всего 3 МБ)']
+                    en: 'Add another machine',
+                    et: 'Lisa veel üks masin',
+                    ru: 'Добавить ещё одну машину'
                };
-               const [add, upload] = labels[document.documentElement.lang] || labels.en;
-               addMachine.textContent = add;
-               fileLabel.textContent = upload;
+               addMachine.textContent = labels[document.documentElement.lang] || labels.en;
           }
 
           translateNewControls();
@@ -551,8 +547,7 @@
                formStatus.hidden = true;
 
                try {
-                    const files = await window.ETREnquiries.encodeFiles([...fileInput.files]);
-                    await sendEnquiry('equipment', { ...payload, files });
+                    await sendEnquiry('equipment', { ...payload, files: [] });
                     try { sessionStorage.removeItem(selectionKey); } catch {}
 
                     document.dispatchEvent(new CustomEvent('etrEnquirySubmit', { detail: payload }));
