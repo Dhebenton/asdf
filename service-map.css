@@ -10,7 +10,7 @@
 .coverage-map-pin {
   position: relative;
   display: block;
-  width: 24px;
+  width: 23px;
   aspect-ratio: 41 / 47;
   background-color: var(--blue);
   mask: url("references/service-map/pair-05.svg") center / contain no-repeat;
@@ -26,6 +26,15 @@
   border-radius: 50%;
   background-color: #fff;
   transform: translate(-50%, -50%);
+}
+
+.coverage-map-city-label {
+  padding-top: 7px;
+  color: #bbb;
+  font-size: clamp(9px, 1vw, 11px);
+  font-weight: 450;
+  white-space: nowrap;
+  pointer-events: none;
 }
 
 #coverage-section .maplibregl-ctrl-attrib {
@@ -61,5 +70,5 @@
 }
 
 @media (max-width: 1079px) {
-  .coverage-map-pin { width: clamp(16px, 2.5vw, 20px); }
+  .coverage-map-pin { width: clamp(15px, calc(2.5vw - 1px), 19px); }
 }
