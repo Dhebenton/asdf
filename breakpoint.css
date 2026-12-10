@@ -112,7 +112,8 @@
                }
 
                .links-wrap .links a {
-                    font-size: 11px;
+                    font-size: 11.5px;
+                    line-height: 11px;
                     padding: 17px 1px;
                }
 
@@ -129,22 +130,8 @@
           .language-select {
                width: 120px;
                button {
-                    text-align: left;
-                    padding: 8px;
-                    width: 100%;
-                    font-size: 11px;
-                    font-weight: 450;
-                    color: var(--text);
-                    
-                    &:hover {
-                         background-color: hsl(0, 0%, 0%, .04);
-                         color: var(--heading);
-                         text-decoration: underline;
-                    }
-
-                    &.active {
-                         color: var(--heading);
-                    }
+                    font-size: 11.5px;
+                    line-height: 11px;
                }
           }
      }
@@ -1214,45 +1201,41 @@
                max-width: 290px;
 
                .cover {
-                    .position {
-                         font-size: 10.5px;
-                    }
-                    
                     .icon {
-                         height: 22px;
+                         height: 26px;
 
                          svg {
-                              height: 9px;
+                              height: 11px;
                          }
                     }
 
                     .name {
-                         font-size: 12px;
+                         font-size: 12.5px;
                     }
 
                     .des {
-                         font-size: 10.5px;
+                         font-size: 11.5px;
                     }
 
                     .contact-wrap {
                          opacity: 0;
                          .heading {
-                              font-size: 11px;
+                              font-size: 11.5px;
                          }
 
                          a {
-                              font-size: 11px;
+                              font-size: 11.5px;
                          }
                     }
                }
 
                .bot {
                     h3 {
-                         font-size: 11.5px;
+                         font-size: 12px;
                     }
 
                     .position {
-                         font-size: 11.5px;
+                         font-size: 12px;
                     }
                }
           }

@@ -6,26 +6,31 @@ if (coverageMapContainer && window.maplibregl) {
     [21.7, 57.45],
     [28.25, 59.85],
   ];
+  const tallinnVanOffset = 26;
   const coverageLocations = [
     {
       coordinates: [24.7536, 59.437],
       variant: "head-office",
       offset: [0, 0],
+      label: "Tallinn",
+      labelOffset: [tallinnVanOffset / 2, 0],
     },
     {
       coordinates: [24.7536, 59.437],
       variant: "service-van",
-      offset: [26, 0],
+      offset: [tallinnVanOffset, 0],
     },
     {
       coordinates: [24.4971, 58.3859],
       variant: "service-van",
       offset: [0, 0],
+      label: "Pärnu",
     },
     {
       coordinates: [26.729, 58.378],
       variant: "service-van",
       offset: [0, 0],
+      label: "Tartu",
     },
   ];
   const coverageMapLeftContentReserve = 0.25;
@@ -94,7 +99,7 @@ if (coverageMapContainer && window.maplibregl) {
   coverageMap.keyboard.disableRotation();
 
   const coverageMarkers = [];
-  coverageLocations.forEach(({ coordinates, variant, offset }) => {
+  coverageLocations.forEach(({ coordinates, variant, offset, label, labelOffset = offset }) => {
     const pin = document.createElement("span");
     pin.className = `coverage-map-pin coverage-map-pin--${variant}`;
     pin.setAttribute("aria-hidden", "true");
@@ -109,11 +114,27 @@ if (coverageMapContainer && window.maplibregl) {
       .setLngLat(coordinates)
       .addTo(coverageMap);
     coverageMarkers.push({ marker, offset });
+
+    if (label) {
+      const cityLabel = document.createElement("span");
+      cityLabel.className = "coverage-map-city-label";
+      cityLabel.textContent = label;
+      cityLabel.setAttribute("role", "img");
+      cityLabel.setAttribute("aria-label", label);
+
+      const labelMarker = new maplibregl.Marker({ element: cityLabel, anchor: "top", offset: labelOffset })
+        .setLngLat(coordinates)
+        .addTo(coverageMap);
+      coverageMarkers.push({ marker: labelMarker, offset: labelOffset, labelPin: pin });
+    }
   });
 
   const updateMarkerOffsets = () => {
     const scale = window.innerWidth < 1080 ? Math.min(20, Math.max(16, window.innerWidth * 0.025)) / 24 : 1;
-    coverageMarkers.forEach(({ marker, offset }) => marker.setOffset(offset.map(value => value * scale)));
+    coverageMarkers.forEach(({ marker, offset: [x, y], labelPin }) => {
+      // Include the pin's layout offset as well as its projected map position.
+      marker.setOffset([x * scale, y * scale + (labelPin?.offsetTop ?? 0)]);
+    });
   };
   updateMarkerOffsets();
 

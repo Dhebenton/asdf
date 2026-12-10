@@ -19,18 +19,18 @@
             cards: [
                 ['categoryExcavators', 'categoryExcavatorsDescription', '/pages/all-products.html?category=excavators'],
                 ['categoryLoaders', 'categoryLoadersDescription', '/pages/all-products.html?category=loaders'],
+                ['categoryBulldozers', 'categoryBulldozersDescription', '/pages/all-products.html?category=bulldozers'],
+                ['categoryMotorGraders', 'categoryMotorGradersDescription', '/pages/all-products.html?category=motor-graders'],
+                ['categoryCompactors', 'categoryCompactorsDescription', '/pages/all-products.html?category=compactors'],
+                ['categoryForklifts', 'categoryForkliftsDescription', '/pages/all-products.html?category=forklifts'],
                 ['categoryUtvs', 'categoryUtvsDescription', '/pages/all-products.html?category=utvs'],
                 ['categoryAtvs', 'categoryAtvsDescription', '/pages/all-products.html?category=atvs'],
                 ['categoryWoodworking', 'categoryWoodworkingDescription', '/pages/all-products.html?category=woodworking'],
                 ['categoryGenerators', 'categoryGeneratorsDescription', '/pages/all-products.html?category=generators'],
                 ['categoryCompressors', 'categoryCompressorsDescription', '/pages/all-products.html?category=compressors'],
-                ['categoryGrasshoppers', 'categoryGrasshoppersDescription', '/pages/all-products.html?category=ground-reinforcement'],
                 ['categoryAccessRamps', 'categoryAccessRampsDescription', '/pages/all-products.html?category=access-ramps'],
-                ['categoryProtectionMats', 'categoryProtectionMatsDescription', '/pages/all-products.html?category=protection-mats'],
-                ['categoryBulldozers', 'categoryBulldozersDescription', '/pages/all-products.html?category=bulldozers'],
-                ['categoryForklifts', 'categoryForkliftsDescription', '/pages/all-products.html?category=forklifts'],
-                ['categoryCompactors', 'categoryCompactorsDescription', '/pages/all-products.html?category=compactors'],
-                ['categoryMotorGraders', 'categoryMotorGradersDescription', '/pages/all-products.html?category=motor-graders']
+                ['categoryGrasshoppers', 'categoryGrasshoppersDescription', '/pages/all-products.html?category=ground-reinforcement'],
+                ['categoryProtectionMats', 'categoryProtectionMatsDescription', '/pages/all-products.html?category=protection-mats']
             ]
         },
         'all-industries.html': {
